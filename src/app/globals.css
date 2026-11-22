@@ -1,0 +1,6 @@
+:root { color-scheme: light; --background: #f7f8fc; --text: #17213b; --muted: #5a647a; --accent: #4358cf; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+::selection { background: #dfe5ff; }
