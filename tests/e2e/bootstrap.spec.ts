@@ -6,6 +6,6 @@ test("главная объясняет назначение и текущую �
   await expect(page).toHaveTitle(/ВузМост/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Выберите программы для перевода" })).toBeVisible();
-  await expect(page.getByText("Это план пользовательского сценария. Сравнение пока недоступно.", { exact: true })).toBeVisible();
+  await expect(page.getByText("В каталоге — подготовленные демонстрационные планы.", { exact: false })).toBeVisible();
   await expect(page.getByText("Решение о перезачёте принимает принимающий университет.", { exact: false })).toBeVisible();
 });

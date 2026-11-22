@@ -4,6 +4,8 @@ import {
   programDetailsResponseSchema,
   programsResponseSchema,
   universitiesResponseSchema,
+  comparisonResponseSchema,
+  type ComparisonRequest,
 } from "@/contracts/schemas";
 
 export class ApiClientError extends Error {
@@ -13,10 +15,10 @@ export class ApiClientError extends Error {
   }
 }
 
-async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal): Promise<T> {
+async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal, payload?: ComparisonRequest): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, { signal, cache: "no-store", headers: { Accept: "application/json" } });
+    response = await fetch(path, { signal, cache: "no-store", headers: { Accept: "application/json", ...(payload ? { "Content-Type": "application/json" } : {}) }, ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}) });
   } catch (error) {
     if (signal?.aborted) throw error;
     throw new ApiClientError("Не удалось связаться с сервером. Проверьте соединение и повторите запрос.");
@@ -46,6 +48,7 @@ async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSign
 }
 
 export const catalogApi = {
+  compare: (payload: ComparisonRequest, signal?: AbortSignal) => request("/api/comparisons", comparisonResponseSchema, signal, payload),
   universities: (signal?: AbortSignal) => request("/api/universities", universitiesResponseSchema, signal),
   programs: (universityId: string, signal?: AbortSignal) => request(
     `/api/programs?${new URLSearchParams({ universityId })}`, programsResponseSchema, signal,
