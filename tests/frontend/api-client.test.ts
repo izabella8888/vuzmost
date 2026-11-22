@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { catalogApi } from "../../src/lib/api-client";
 import { catalogExamples } from "../../src/contracts/examples";
+import type { ComparisonRequest } from "../../src/contracts/schemas";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -51,5 +52,25 @@ describe("Клиент каталога", () => {
     const abort = new DOMException("Aborted", "AbortError");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abort));
     await expect(catalogApi.universities(controller.signal)).rejects.toBe(abort);
+  });
+});
+
+describe("Клиент сравнения", () => {
+  const payload: ComparisonRequest = { sourceProgramId: "program-a", targetProgramId: "program-b", targetSemester: 1, mode: "local", completedCourses: [] };
+  it("отправляет JSON через POST, проверяет ответ и передаёт отмену", async () => {
+    const response = { mode: "local", rows: [], summary: { total: 0, possible_match: 0, review_required: 0, not_found: 0 } };
+    const fetch = vi.fn().mockResolvedValue(Response.json(response));
+    vi.stubGlobal("fetch", fetch);
+    const controller = new AbortController();
+    expect(await catalogApi.compare(payload, controller.signal)).toEqual(response);
+    expect(fetch).toHaveBeenCalledWith("/api/comparisons", expect.objectContaining({ method: "POST", body: JSON.stringify(payload), signal: controller.signal, headers: expect.objectContaining({ "Content-Type": "application/json" }) }));
+  });
+  it("не принимает неполный результат за успешное сравнение", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ mode: "local", rows: [] })));
+    await expect(catalogApi.compare(payload)).rejects.toThrow("Формат данных сервера");
+  });
+  it("передаёт ошибку сравнения без выдуманного результата", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } }, { status: 503 })));
+    await expect(catalogApi.compare(payload)).rejects.toThrow("База данных недоступна.");
   });
 });

@@ -16,13 +16,14 @@ type Props = {
   description: string;
   universities: University[];
   catalogStatus: "loading" | "ready" | "error";
+  onChange: (details: ProgramDetails | null) => void;
 };
 
 const levels: Record<Program["level"], string> = {
   bachelor: "Бакалавриат", specialist: "Специалитет", master: "Магистратура",
 };
 
-export default function ProgramSelector({ id, title, description, universities, catalogStatus }: Props) {
+export default function ProgramSelector({ id, title, description, universities, catalogStatus, onChange }: Props) {
   const [universityId, setUniversityId] = useState("");
   const [programId, setProgramId] = useState("");
   const [programs, setPrograms] = useState<LoadState<Program[]>>({ status: "idle" });
@@ -54,13 +55,15 @@ export default function ProgramSelector({ id, title, description, universities, 
         throw new Error("Сервер вернул другую программу. Повторите запрос.");
       }
       setDetails({ status: "ready", data: response });
+      onChange(response);
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) setDetails({ status: "error", message: error instanceof Error ? error.message : "Не удалось загрузить дисциплины." });
     });
     return () => controller.abort();
-  }, [programId, universityId, detailsAttempt, catalogStatus]);
+  }, [programId, universityId, detailsAttempt, catalogStatus, onChange]);
 
   function selectUniversity(value: string) {
+    onChange(null);
     setUniversityId(value);
     setProgramId("");
     setPrograms({ status: value ? "loading" : "idle" });
@@ -79,6 +82,7 @@ export default function ProgramSelector({ id, title, description, universities, 
       </select>
       <label className={styles.label} htmlFor={`${id}-program`}>Образовательная программа</label>
       <select id={`${id}-program`} value={programId} disabled={catalogStatus !== "ready" || programs.status !== "ready" || programs.data.length === 0} onChange={(event) => {
+        onChange(null);
         setProgramId(event.target.value);
         setDetails({ status: event.target.value ? "loading" : "idle" });
       }}>

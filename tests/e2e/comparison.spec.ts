@@ -1,0 +1,92 @@
+import { expect, test, type Page } from "@playwright/test";
+import plans from "../../data/demo-catalog.json";
+import type { ComparisonRequest, ComparisonResponse } from "../../src/contracts/schemas";
+
+async function selectPlans(page: Page) {
+  await page.route("**/api/universities", (route) => route.fulfill({ json: { items: plans.map((plan) => plan.university) } }));
+  await page.route("**/api/programs?**", (route) => route.fulfill({ json: { items: plans.filter((plan) => plan.university.id === new URL(route.request().url()).searchParams.get("universityId")).map((plan) => plan.program) } }));
+  await page.route("**/api/programs/*", (route) => {
+    const plan = plans.find((plan) => route.request().url().endsWith(plan.program.id))!;
+    return route.fulfill({ json: { program: plan.program, courses: plan.courses } });
+  });
+  await page.goto("/");
+  await page.locator("#source-university").selectOption("uni-a");
+  await page.locator("#source-program").selectOption("program-a");
+  await page.locator("#target-university").selectOption("uni-b");
+  await page.locator("#target-program").selectOption("program-b");
+  await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toBeEnabled();
+}
+
+const response: ComparisonResponse = {
+  mode: "local", summary: { total: 1, possible_match: 1, review_required: 0, not_found: 0 },
+  rows: [{ target: { id: "b-math", name: "Математический анализ", semester: 1, hours: 144 }, match: { kind: "catalog", id: "a-math", name: "Математический анализ", hours: 144 }, category: "possible_match", explanations: ["Названия совпадают."], warnings: [] }],
+};
+
+test("предметы уходят по контракту; результат скрывается при изменении, блоки независимы", async ({ page }) => {
+  let sent: ComparisonRequest | undefined;
+  await page.route("**/api/comparisons", (route) => { sent = route.request().postDataJSON(); return route.fulfill({ json: response }); });
+  await selectPlans(page);
+  await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByLabel("Название дисциплины", { exact: true }).fill("Введение в программирование");
+  await page.getByRole("button", { name: "Добавить дисциплину", exact: true }).click();
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
+  expect(sent).toMatchObject({ sourceProgramId: "program-a", targetProgramId: "program-b", targetSemester: 1, mode: "local", completedCourses: [{ kind: "catalog", courseId: "a-math" }, { kind: "manual", name: "Введение в программирование", hours: null, topics: [] }] });
+  await page.getByLabel("Сравнить план по семестр включительно").selectOption("2");
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
+  await page.locator("#target-university").selectOption("");
+  await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toBeDisabled();
+  await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
+  await expect(page.getByRole("list", { name: "Добавленные вручную предметы" })).toContainText("Введение в программирование");
+  await page.locator("#target-university").selectOption("uni-b");
+  await page.locator("#target-program").selectOption("program-b");
+  await page.locator("#source-university").selectOption("");
+  await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toHaveCount(0);
+  await expect(page.locator("#target-program")).toHaveValue("program-b");
+});
+
+test("ошибка допускает повтор без потери предметов; пустой список допустим", async ({ page }) => {
+  let fail = true;
+  let sent: ComparisonRequest | undefined;
+  await page.route("**/api/comparisons", (route) => {
+    sent = route.request().postDataJSON();
+    return fail ? route.fulfill({ status: 503, json: { error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } } }) : route.fulfill({ json: response });
+  });
+  await selectPlans(page);
+  await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  const form = page.getByRole("region", { name: "Что вы уже изучили?", exact: true });
+  await expect(form.getByRole("alert")).toContainText("База данных недоступна.");
+  await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
+  fail = false;
+  await page.getByRole("checkbox", { name: /Математический анализ/ }).uncheck();
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
+  expect(sent?.completedCourses).toEqual([]);
+  await expect(form.getByRole("alert")).toHaveCount(0);
+});
+
+test("отменённый ответ не возвращает старую таблицу и не блокирует повтор", async ({ page }) => {
+  let release: (() => void) | undefined;
+  let first = true;
+  await page.route("**/api/comparisons", async (route) => {
+    if (first) {
+      first = false;
+      await new Promise<void>((resolve) => { release = resolve; });
+    }
+    await route.fulfill({ json: response }).catch(() => {}); // Запрос может быть отменён браузером.
+  });
+  await selectPlans(page);
+  const checkbox = page.getByRole("checkbox", { name: /Математический анализ/ });
+  const button = page.getByRole("button", { name: "Сравнить дисциплины" });
+  await checkbox.check();
+  await button.click();
+  await expect.poll(() => Boolean(release)).toBe(true);
+  await checkbox.uncheck();
+  await checkbox.check();
+  await expect(button).toBeEnabled();
+  release!();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
+  await button.click();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
+});
