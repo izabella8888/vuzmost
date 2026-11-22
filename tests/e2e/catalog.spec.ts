@@ -47,15 +47,15 @@ test("два выбора независимы; смена вуза убирае
 });
 
 test("недоступный API не создаёт вымышленные данные; повтор восстанавливает каталог", async ({ page }) => {
-  let requests = 0;
+  let unavailable = true;
   await page.route("**/api/universities", async (route) => {
-    requests += 1;
-    if (requests === 1) await route.fulfill({ status: 503, json: { error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } } });
+    if (unavailable) await route.fulfill({ status: 503, json: { error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } } });
     else await route.fulfill({ json: { items: [a.university] } });
   });
   await page.goto("/");
   await expect(page.getByRole("alert")).toContainText("База данных недоступна.");
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeDisabled();
+  unavailable = false;
   await page.getByRole("button", { name: "Повторить загрузку каталога" }).click();
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeEnabled();
   await expect(page.getByRole("alert")).toHaveCount(0);
