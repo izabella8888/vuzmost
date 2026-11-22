@@ -53,12 +53,13 @@ test("недоступный API не создаёт вымышленные да
     else await route.fulfill({ json: { items: [a.university] } });
   });
   await page.goto("/");
-  await expect(page.getByRole("alert")).toContainText("База данных недоступна.");
+  const catalog = page.getByRole("region", { name: "Выберите программы для перевода" });
+  await expect(catalog.getByRole("alert")).toContainText("База данных недоступна.");
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeDisabled();
   unavailable = false;
   await page.getByRole("button", { name: "Повторить загрузку каталога" }).click();
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeEnabled();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(catalog.getByRole("alert")).toHaveCount(0);
 });
 
 test("пустой каталог показан явно", async ({ page }) => {
