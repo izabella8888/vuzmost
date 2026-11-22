@@ -55,14 +55,15 @@ test("ошибка допускает повтор без потери пред�
   await selectPlans(page);
   await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
-  await expect(page.getByRole("alert")).toContainText("База данных недоступна.");
+  const form = page.getByRole("region", { name: "Что вы уже изучили?", exact: true });
+  await expect(form.getByRole("alert")).toContainText("База данных недоступна.");
   await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
   fail = false;
   await page.getByRole("checkbox", { name: /Математический анализ/ }).uncheck();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
   expect(sent?.completedCourses).toEqual([]);
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(form.getByRole("alert")).toHaveCount(0);
 });
 
 test("отменённый ответ не возвращает старую таблицу и не блокирует повтор", async ({ page }) => {
