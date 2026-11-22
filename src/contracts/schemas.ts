@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Нужен стабильный строковый идентификатор.");
 const textSchema = z.string().trim().min(1);
+const hoursSchema = z.number().int().positive().nullable();
 
 export const universitySchema = z.object({ id: idSchema, name: textSchema }).strict();
 export const programSchema = z.object({
@@ -27,7 +28,7 @@ export const courseSchema = z.object({
   programId: idSchema,
   name: textSchema,
   semester: z.number().int().min(1).max(12),
-  hours: z.number().int().positive().nullable(),
+  hours: hoursSchema,
   topics: z.array(textSchema),
   outcomes: z.array(textSchema),
 }).strict();
@@ -68,9 +69,58 @@ export const errorResponseSchema = z.object({ error: z.object({
   message: textSchema,
 }).strict() }).strict();
 
+const completedCourseKindSchema = z.enum(["catalog", "manual"]);
+const completedCourseSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("catalog"), courseId: idSchema }).strict(),
+  z.object({
+    kind: z.literal("manual"),
+    id: idSchema,
+    name: textSchema,
+    hours: hoursSchema,
+    topics: z.array(textSchema),
+  }).strict(),
+]);
+
+export const comparisonRequestSchema = z.object({
+  sourceProgramId: idSchema,
+  targetProgramId: idSchema,
+  targetSemester: z.number().int().min(1).max(12),
+  mode: z.literal("local"),
+  completedCourses: z.array(completedCourseSchema),
+}).strict().superRefine(({ completedCourses }, ctx) => {
+  const used = new Set<string>();
+  completedCourses.forEach((course, index) => {
+    const key = course.kind === "catalog" ? `catalog:${course.courseId}` : `manual:${course.id}`;
+    if (used.has(key)) {
+      ctx.addIssue({ code: "custom", path: ["completedCourses", index], message: "Пройденная дисциплина повторяется." });
+    }
+    used.add(key);
+  });
+});
+
+const comparisonCategorySchema = z.enum(["possible_match", "review_required", "not_found"]);
+export const comparisonResponseSchema = z.object({
+  mode: z.literal("local"),
+  rows: z.array(z.object({
+    target: courseSchema.pick({ id: true, name: true, semester: true, hours: true }),
+    match: courseSchema.pick({ id: true, name: true, hours: true }).extend({ kind: completedCourseKindSchema }).nullable(),
+    category: comparisonCategorySchema,
+    explanations: z.array(textSchema).min(1),
+    warnings: z.array(textSchema),
+  }).strict()),
+  summary: z.object({
+    total: z.number().int().nonnegative(),
+    possible_match: z.number().int().nonnegative(),
+    review_required: z.number().int().nonnegative(),
+    not_found: z.number().int().nonnegative(),
+  }).strict(),
+}).strict();
+
 export type University = z.infer<typeof universitySchema>;
 export type Program = z.infer<typeof programSchema>;
 export type Course = z.infer<typeof courseSchema>;
 export type Curriculum = z.infer<typeof curriculumSchema>;
 export type ProgramDetails = z.infer<typeof programDetailsResponseSchema>;
 export type ApiError = z.infer<typeof errorResponseSchema>;
+export type ComparisonRequest = z.infer<typeof comparisonRequestSchema>;
+export type ComparisonResponse = z.infer<typeof comparisonResponseSchema>;
