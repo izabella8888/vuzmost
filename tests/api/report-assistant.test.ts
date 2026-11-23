@@ -49,16 +49,19 @@ describe("Агент отчёта", () => {
       .mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
       .mockResolvedValueOnce(call("get_report_row", target.id))
       .mockResolvedValueOnce(call("get_course_topics", target.id))
-      .mockResolvedValueOnce(Response.json({ choices: [{ finish_reason: "stop", message: { content: "Уточните темы в учебном отделе." } }] }));
+      .mockResolvedValueOnce(Response.json({ choices: [{ finish_reason: "stop", message: { content: "Какие темы нужно уточнить?" } }] }));
     vi.stubGlobal("fetch", fetchMock);
 
     const response = await question(context);
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({
-      answer: "Уточните темы в учебном отделе.",
+    const result = await response.json();
+    expect(result).toMatchObject({
       tools: ["get_report_row", "get_course_topics"],
       facts: [{ name: target.name, category: "review_required", missingHours: 36, completedHours: 108, targetHours: 144 }],
     });
+    expect(result.answer).toContain("Линейная алгебра. Часть тем совпала. Разница — 36 часов.");
+    expect(result.answer).toContain("Собственные значения");
+    expect(result.answer).toContain("Вопрос для учебного отдела\nКакие темы нужно уточнить?");
     const sent = JSON.parse(fetchMock.mock.calls[3][1].body);
     expect(sent.function_call).toBe("none");
     expect(sent.messages).toContainEqual(expect.objectContaining({ role: "assistant", functions_state_id: "state-id" }));
