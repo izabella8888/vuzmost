@@ -51,19 +51,11 @@ export async function getGigaChatJson(
 ): Promise<unknown> {
   const schema = z.toJSONSchema(outputSchema, { target: "draft-7" });
   delete schema.$schema;
-  const result = await postJson(completionUrl, {
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "GigaChat-2-Max",
-      max_tokens: maxTokens,
-      response_format: { type: "json_schema", schema, strict: true },
-      messages: [{ role: "system", content: prompt }, { role: "user", content: input }],
-    }),
-  }, "Сравнение тем", signal);
+  const result = await getGigaChatReply(token, {
+    max_tokens: maxTokens,
+    response_format: { type: "json_schema", schema, strict: true },
+    messages: [{ role: "system", content: prompt }, { role: "user", content: input }],
+  }, signal);
   const completion = completionSchema.safeParse(result);
   if (!completion.success) throw new Error("GigaChat вернул неполный ответ или неожиданный формат.");
   try {
@@ -71,4 +63,15 @@ export async function getGigaChatJson(
   } catch {
     throw new Error("Ответ модели не удалось прочитать как JSON.");
   }
+}
+
+export function getGigaChatReply(token: string, payload: Record<string, unknown>, signal: AbortSignal) {
+  return postJson(completionUrl, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ ...payload, model: "GigaChat-2-Max" }),
+  }, "Сравнение тем", signal);
 }

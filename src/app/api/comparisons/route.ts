@@ -1,7 +1,8 @@
-import { comparisonRequestSchema } from "@/contracts/schemas";
+import { comparisonRequestSchema, type ComparisonResponse } from "@/contracts/schemas";
 import { catalogError, catalogJson, readProgram, withCatalog } from "@/server/catalog";
 import { compareCourses, type CompletedCourse } from "@/server/compare-courses";
 import { compareTopicsByMeaning } from "@/server/semantic-comparison";
+import { addReportContext } from "@/server/report-context";
 
 export async function POST(request: Request) {
   if (new URL(request.url).searchParams.size > 0) return catalogError(400);
@@ -39,11 +40,17 @@ export async function POST(request: Request) {
   if (inputs instanceof Response) return inputs;
 
   const { targets, completed } = inputs;
+  const credentials = request.headers.get("X-Vuzmost-Assistant") === "1"
+    ? process.env.GIGACHAT_CREDENTIALS?.trim()
+    : undefined;
+  const respond = (result: ComparisonResponse) => catalogJson(
+    credentials ? addReportContext(result, targets, completed, credentials) : result,
+  );
   if (mode === "local" || !targets.some((course) => course.topics.length) || !completed.some((course) => course.topics.length)) {
-    return catalogJson(compareCourses(targets, completed));
+    return respond(compareCourses(targets, completed));
   }
 
   const semanticMatches = await compareTopicsByMeaning(targets, completed, request.signal);
-  if (semanticMatches) return catalogJson(compareCourses(targets, completed, semanticMatches));
-  return catalogJson({ ...compareCourses(targets, completed), mode: "local_fallback" });
+  if (semanticMatches) return respond(compareCourses(targets, completed, semanticMatches));
+  return respond({ ...compareCourses(targets, completed), mode: "local_fallback" });
 }

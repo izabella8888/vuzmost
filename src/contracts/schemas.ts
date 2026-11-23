@@ -99,8 +99,10 @@ export const comparisonRequestSchema = z.object({
 });
 
 const comparisonCategorySchema = z.enum(["possible_match", "review_required", "not_found"]);
+export const assistantContextMaxLength = 64_000;
 export const comparisonResponseSchema = z.object({
   mode: z.enum(["local", "hybrid", "local_fallback"]),
+  assistantContext: z.string().max(assistantContextMaxLength).optional(),
   rows: z.array(z.object({
     target: courseSchema.pick({ id: true, name: true, semester: true, hours: true }),
     match: courseSchema.pick({ id: true, name: true, hours: true }).extend({ kind: completedCourseKindSchema }).nullable(),
@@ -116,6 +118,23 @@ export const comparisonResponseSchema = z.object({
   }).strict(),
 }).strict();
 
+export const reportQuestionSchema = z.object({
+  context: z.string().min(1).max(assistantContextMaxLength),
+  question: z.string().trim().min(1).max(500),
+}).strict();
+
+export const reportAnswerSchema = z.object({
+  answer: textSchema,
+  tools: z.array(z.enum(["get_report_row", "get_course_topics"])).max(2),
+  facts: z.array(z.object({
+    name: textSchema,
+    category: comparisonCategorySchema,
+    targetHours: hoursSchema,
+    completedHours: hoursSchema,
+    missingHours: z.int().nonnegative().nullable(),
+  }).strict()).max(2),
+}).strict();
+
 export type University = z.infer<typeof universitySchema>;
 export type Program = z.infer<typeof programSchema>;
 export type Course = z.infer<typeof courseSchema>;
@@ -124,3 +143,5 @@ export type ProgramDetails = z.infer<typeof programDetailsResponseSchema>;
 export type ApiError = z.infer<typeof errorResponseSchema>;
 export type ComparisonRequest = z.infer<typeof comparisonRequestSchema>;
 export type ComparisonResponse = z.infer<typeof comparisonResponseSchema>;
+export type ReportQuestion = z.infer<typeof reportQuestionSchema>;
+export type ReportAnswer = z.infer<typeof reportAnswerSchema>;

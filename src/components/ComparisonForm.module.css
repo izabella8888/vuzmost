@@ -49,4 +49,13 @@
 .review_required { background: #fff3d5; color: #73520e; }
 .not_found { background: #f1f2f6; color: #515a6c; }
 .warning { color: #73520e; }
+.assistant { border-top: 1px solid #e0e5f0; margin-top: 24px; padding-top: 16px; overflow-wrap: anywhere; }
+.assistant h3 { margin: 0 0 8px; }
+.assistantForm { display: grid; gap: 8px; max-width: 620px; }
+.assistantForm label { font-size: 14px; font-weight: 700; }
+.assistantForm textarea { width: 100%; min-width: 0; padding: 12px; border: 1px solid #bcc5da; border-radius: 8px; color: var(--text); font: inherit; resize: vertical; }
+.assistantForm button { justify-self: start; }
+.assistantAnswer { background: #f5f6fb; border-radius: 10px; margin-top: 12px; padding: 12px 16px; }
+.assistantAnswer p { white-space: pre-wrap; margin-top: 0; }
+.assistantAnswer summary { cursor: pointer; color: var(--accent); }
 @media (max-width: 760px) { .courses, .fields { grid-template-columns: 1fr; } .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .section { padding: 22px 18px; } }

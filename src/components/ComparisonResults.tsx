@@ -1,6 +1,7 @@
 import type { ComparisonResponse } from "@/contracts/schemas";
 import type { Ref } from "react";
 import styles from "./ComparisonForm.module.css";
+import ReportAssistant from "./ReportAssistant";
 
 const labels = { possible_match: "Возможное совпадение", review_required: "Требуется проверка", not_found: "Соответствие не найдено" };
 const modeDescriptions: Record<ComparisonResponse["mode"], string> = {
@@ -41,5 +42,6 @@ export default function ComparisonResults({ result, headingRef, context }: Props
       </table>
     </div>}
     <p className={styles.hint}>Решение о перезачёте принимает принимающий университет. Обсудите результаты с его учебным отделом.</p>
+    {result.assistantContext && <ReportAssistant key={result.assistantContext} context={result.assistantContext} />}
   </section>;
 }

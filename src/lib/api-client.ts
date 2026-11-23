@@ -5,7 +5,9 @@ import {
   programsResponseSchema,
   universitiesResponseSchema,
   comparisonResponseSchema,
+  reportAnswerSchema,
   type ComparisonRequest,
+  type ReportQuestion,
 } from "@/contracts/schemas";
 
 export class ApiClientError extends Error {
@@ -15,16 +17,31 @@ export class ApiClientError extends Error {
   }
 }
 
-async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal, payload?: ComparisonRequest): Promise<T> {
+async function request<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  signal?: AbortSignal,
+  payload?: ComparisonRequest | ReportQuestion,
+  prepareAssistant = false,
+): Promise<T> {
   const operation = new AbortController();
   const cancel = () => operation.abort(signal?.reason);
   signal?.addEventListener("abort", cancel, { once: true });
   if (signal?.aborted) cancel();
   let timedOut = false;
-  const timeoutSeconds = payload?.mode === "hybrid" ? 45 : 15;
+  const timeoutSeconds = payload && ("question" in payload || payload.mode === "hybrid") ? 45 : 15;
   const timer = setTimeout(() => { timedOut = true; operation.abort(); }, timeoutSeconds * 1_000);
   try {
-    const response = await fetch(path, { signal: operation.signal, cache: "no-store", headers: { Accept: "application/json", ...(payload ? { "Content-Type": "application/json" } : {}) }, ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}) });
+    const response = await fetch(path, {
+      signal: operation.signal,
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        ...(payload ? { "Content-Type": "application/json" } : {}),
+        ...(prepareAssistant ? { "X-Vuzmost-Assistant": "1" } : {}),
+      },
+      ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}),
+    });
     let body: unknown;
     try {
       body = await response.json();
@@ -60,7 +77,10 @@ async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSign
 }
 
 export const catalogApi = {
-  compare: (payload: ComparisonRequest, signal?: AbortSignal) => request("/api/comparisons", comparisonResponseSchema, signal, payload),
+  compare: (payload: ComparisonRequest, signal?: AbortSignal, prepareAssistant = false) =>
+    request("/api/comparisons", comparisonResponseSchema, signal, payload, prepareAssistant),
+  askAboutReport: (payload: ReportQuestion, signal?: AbortSignal) =>
+    request("/api/comparisons/assistant", reportAnswerSchema, signal, payload),
   universities: (signal?: AbortSignal) => request("/api/universities", universitiesResponseSchema, signal),
   programs: (universityId: string, signal?: AbortSignal) => request(
     `/api/programs?${new URLSearchParams({ universityId })}`, programsResponseSchema, signal,

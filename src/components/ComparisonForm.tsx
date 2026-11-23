@@ -70,7 +70,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
     }, { once: true });
     setResult({ signature, status: "loading" });
     try {
-      const data = await catalogApi.compare(payload, requestController.signal);
+      const data = await catalogApi.compare(payload, requestController.signal, true);
       if (!requestController.signal.aborted) setResult({ signature, status: "ready", data });
     } catch (error) {
       if (!requestController.signal.aborted) setResult({ signature, status: "error", message: error instanceof Error ? error.message : "Не удалось сравнить дисциплины." });
