@@ -3,6 +3,7 @@ import type { ComparisonResponse, Course } from "@/contracts/schemas";
 
 type ComparisonRow = ComparisonResponse["rows"][number];
 export type CompletedCourse = NonNullable<ComparisonRow["match"]> & Pick<Course, "topics">;
+export type SemanticMatches = ReadonlyMap<number, ReadonlyMap<number, ReadonlySet<number>>>;
 
 type Candidate = {
   targetIndex: number;
@@ -30,21 +31,40 @@ function compareNames(sourceName: string, targetName: string) {
   return common / (new Set([...source, ...target]).size || 1);
 }
 
-function comparePair(source: CompletedCourse, target: Course, targetIndex: number): Candidate | null {
+function comparePair(
+  source: CompletedCourse,
+  target: Course,
+  targetIndex: number,
+  semanticTopics?: ReadonlySet<number>,
+): Candidate | null {
   const nameSimilarity = compareNames(source.name, target.name);
   const sourceTopics = new Set(source.topics.map(normalize).filter(Boolean));
   const targetTopics = new Set(target.topics.map(normalize).filter(Boolean));
-  const commonTopics = [...targetTopics].filter((topic) => sourceTopics.has(topic)).length;
+  const matchedTopics = new Set([...targetTopics].filter((topic) => sourceTopics.has(topic)));
+  const exactMatches = matchedTopics.size;
+  for (const index of semanticTopics ?? []) {
+    const topic = normalize(target.topics[index]);
+    if (topic) matchedTopics.add(topic);
+  }
+  const commonTopics = matchedTopics.size;
+  const semanticMatchAdded = commonTopics > exactMatches;
   const topicCoverage = commonTopics / (targetTopics.size || 1);
   const sameName = Boolean(normalize(source.name)) && normalize(source.name) === normalize(target.name);
   const similarName = nameSimilarity >= 0.6;
 
-  if (!similarName && !(commonTopics >= 2 && topicCoverage >= 0.5)) return null;
+  if (!similarName && !semanticMatchAdded && !(commonTopics >= 2 && topicCoverage >= 0.5)) return null;
 
   const explanations: string[] = [];
   const warnings: string[] = [];
   if (sameName) explanations.push("Названия совпадают.");
   else if (similarName) explanations.push("Названия похожи.");
+  if (semanticMatchAdded) {
+    const topicNames = target.topics.filter((topic) => {
+      const normalized = normalize(topic);
+      return matchedTopics.has(normalized) && !sourceTopics.has(normalized);
+    });
+    explanations.push(`ИИ нашёл близкие по смыслу темы ${[...new Set(topicNames)].map((topic) => `«${topic}»`).join(", ")}.`);
+  }
 
   if (sourceTopics.size === 0 || targetTopics.size === 0) {
     warnings.push("Для одной или обеих дисциплин темы не указаны.");
@@ -73,11 +93,15 @@ function comparePair(source: CompletedCourse, target: Course, targetIndex: numbe
   };
 }
 
-export function compareCourses(targetCourses: Course[], completedCourses: CompletedCourse[]): ComparisonResponse {
+export function compareCourses(
+  targetCourses: Course[],
+  completedCourses: CompletedCourse[],
+  semanticMatches?: SemanticMatches,
+): ComparisonResponse {
   const candidates: Candidate[] = [];
   targetCourses.forEach((target, index) => {
-    for (const source of completedCourses) {
-      const candidate = comparePair(source, target, index);
+    for (const [sourceIndex, source] of completedCourses.entries()) {
+      const candidate = comparePair(source, target, index, semanticMatches?.get(index)?.get(sourceIndex));
       if (candidate) candidates.push(candidate);
     }
   });
@@ -130,5 +154,5 @@ export function compareCourses(targetCourses: Course[], completedCourses: Comple
       warnings: [],
     };
   });
-  return { mode: "local", rows, summary };
+  return { mode: semanticMatches ? "hybrid" : "local", rows, summary };
 }

@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import plans from "../../data/demo-catalog.json";
 import { seedCatalog } from "../../scripts/seed-catalog";
 import { POST } from "../../src/app/api/comparisons/route";
@@ -27,7 +27,10 @@ beforeAll(() => {
   const path = join(directory, "catalog.sqlite");
   seedCatalog(path, plans);
   vi.stubEnv("VUZMOST_DB_PATH", path);
+  vi.stubEnv("GIGACHAT_CREDENTIALS", "");
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 afterAll(() => {
   vi.unstubAllEnvs();
@@ -73,7 +76,7 @@ describe("POST /api/comparisons", () => {
       { ...payload, completedCourses: [payload.completedCourses[0], payload.completedCourses[0]] },
       { ...payload, completedCourses: [{ kind: "catalog", courseId: "b-math" }] },
       { ...payload, targetSemester: 9 },
-      { ...payload, mode: "hybrid" },
+      { ...payload, mode: "local_fallback" },
     ]) {
       const response = await compare(input);
       expect(response.status).toBe(400);
@@ -82,5 +85,63 @@ describe("POST /api/comparisons", () => {
     const unknownProgram = await compare({ ...payload, targetProgramId: "program-missing" });
     expect(unknownProgram.status).toBe(404);
     expect(await unknownProgram.json()).toMatchObject({ error: { code: "NOT_FOUND" } });
+  });
+
+  it("добавляет смысловые совпадения, сохраняя проверку часов на сервере", async () => {
+    vi.stubEnv("GIGACHAT_CREDENTIALS", "test-key");
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
+      .mockResolvedValueOnce(Response.json({ choices: [{
+        finish_reason: "stop",
+        message: { content: JSON.stringify({ pairs: [{
+          targetCourse: 1, sourceCourse: 0,
+          topics: [{ target: 0, source: 0 }, { target: 1, source: 1 }, { target: 2, source: 2 }],
+        }] }) },
+      }] }));
+    vi.stubGlobal("fetch", fetch);
+
+    const response = await compare({
+      ...payload, mode: "hybrid",
+      completedCourses: [{ kind: "manual", id: "manual-2", name: "Математический анализ", hours: 108,
+        topics: ["Пределы функций и их непрерывность", "Нахождение производных", "Вычисление интегралов"] }],
+    });
+    expect(response.status).toBe(200);
+    const result = comparisonResponseSchema.parse(await response.json());
+    expect(result.mode).toBe("hybrid");
+    expect(result.rows[1]).toMatchObject({ category: "review_required", match: { id: "manual-2", hours: 108 } });
+    expect(result.rows[1].explanations.join(" ")).toContain("ИИ нашёл близкие по смыслу темы");
+    expect(result.rows[1].warnings.join(" ")).toContain("36");
+    expect(fetch).toHaveBeenCalledTimes(2);
+    const message = JSON.parse(JSON.parse(fetch.mock.calls[1][1].body).messages[1].content);
+    expect(Object.keys(message.source[0]).sort()).toEqual(["name", "topics"]);
+    expect(Object.keys(message.target[0]).sort()).toEqual(["name", "topics"]);
+  });
+
+  it("возвращает локальные строки, если провайдер вернул неверный индекс", async () => {
+    vi.stubEnv("GIGACHAT_CREDENTIALS", "test-key");
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
+      .mockResolvedValueOnce(Response.json({ choices: [{
+        finish_reason: "stop",
+        message: { content: '{"pairs":[{"targetCourse":1,"sourceCourse":0,"topics":[{"target":0,"source":99}]}]}' },
+      }] }));
+    vi.stubGlobal("fetch", fetch);
+
+    const baseline = await (await compare(payload)).json();
+    expect(fetch).not.toHaveBeenCalled();
+    const response = await compare({ ...payload, mode: "hybrid" });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ...baseline, mode: "local_fallback" });
+  });
+
+  it("не обращается к провайдеру при отсутствии тем или ключа", async () => {
+    vi.stubEnv("GIGACHAT_CREDENTIALS", "");
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const missingKey = await compare({ ...payload, mode: "hybrid" });
+    expect(await missingKey.json()).toMatchObject({ mode: "local_fallback" });
+    const empty = await compare({ ...payload, mode: "hybrid", completedCourses: [] });
+    expect(await empty.json()).toMatchObject({ mode: "local", summary: { not_found: 3 } });
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
