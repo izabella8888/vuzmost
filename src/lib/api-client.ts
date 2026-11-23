@@ -16,35 +16,46 @@ export class ApiClientError extends Error {
 }
 
 async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal, payload?: ComparisonRequest): Promise<T> {
-  let response: Response;
+  const operation = new AbortController();
+  const cancel = () => operation.abort(signal?.reason);
+  signal?.addEventListener("abort", cancel, { once: true });
+  if (signal?.aborted) cancel();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; operation.abort(); }, 15_000);
   try {
-    response = await fetch(path, { signal, cache: "no-store", headers: { Accept: "application/json", ...(payload ? { "Content-Type": "application/json" } : {}) }, ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}) });
+    const response = await fetch(path, { signal: operation.signal, cache: "no-store", headers: { Accept: "application/json", ...(payload ? { "Content-Type": "application/json" } : {}) }, ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}) });
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch (error) {
+      if (operation.signal.aborted) throw error;
+      throw new ApiClientError(
+        response.status === 404
+          ? "Каталог пока недоступен. Серверные маршруты ещё не подключены или адрес не найден."
+          : "Сервер вернул ответ, который не удалось прочитать. Повторите запрос.",
+        response.status,
+      );
+    }
+    operation.signal.throwIfAborted();
+    if (!response.ok) {
+      const error = errorResponseSchema.safeParse(body);
+      throw new ApiClientError(
+        error.success ? error.data.error.message : "Не удалось загрузить данные. Повторите запрос позже.",
+        response.status,
+      );
+    }
+    const result = schema.safeParse(body);
+    if (!result.success) throw new ApiClientError("Формат данных сервера не соответствует контракту. Попробуйте обновить данные.");
+    return result.data;
   } catch (error) {
     if (signal?.aborted) throw error;
+    if (timedOut) throw new ApiClientError("Сервер не ответил за 15 секунд. Повторите запрос.");
+    if (error instanceof ApiClientError) throw error;
     throw new ApiClientError("Не удалось связаться с сервером. Проверьте соединение и повторите запрос.");
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", cancel);
   }
-
-  let body: unknown;
-  try {
-    body = await response.json();
-  } catch {
-    throw new ApiClientError(
-      response.status === 404
-        ? "Каталог пока недоступен. Серверные маршруты ещё не подключены или адрес не найден."
-        : "Сервер вернул ответ, который не удалось прочитать. Повторите запрос.",
-      response.status,
-    );
-  }
-  if (!response.ok) {
-    const error = errorResponseSchema.safeParse(body);
-    throw new ApiClientError(
-      error.success ? error.data.error.message : "Не удалось загрузить данные. Повторите запрос позже.",
-      response.status,
-    );
-  }
-  const result = schema.safeParse(body);
-  if (!result.success) throw new ApiClientError("Формат данных сервера не соответствует каталогу. Попробуйте обновить данные.");
-  return result.data;
 }
 
 export const catalogApi = {

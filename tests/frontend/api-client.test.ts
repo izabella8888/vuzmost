@@ -3,7 +3,7 @@ import { catalogApi } from "../../src/lib/api-client";
 import { catalogExamples } from "../../src/contracts/examples";
 import type { ComparisonRequest } from "../../src/contracts/schemas";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("Клиент каталога", () => {
   it("загружает и проверяет список вузов без кэширования", async () => {
@@ -18,7 +18,7 @@ describe("Клиент каталога", () => {
     vi.stubGlobal("fetch", fetch);
     const controller = new AbortController();
     await catalogApi.programs("uni-a", controller.signal);
-    expect(fetch).toHaveBeenCalledWith("/api/programs?universityId=uni-a", expect.objectContaining({ signal: controller.signal }));
+    expect(fetch).toHaveBeenCalledWith("/api/programs?universityId=uni-a", expect.objectContaining({ signal: expect.any(AbortSignal) }));
   });
 
   it("принимает согласованный ответ {program, courses}", async () => {
@@ -63,7 +63,7 @@ describe("Клиент сравнения", () => {
     vi.stubGlobal("fetch", fetch);
     const controller = new AbortController();
     expect(await catalogApi.compare(payload, controller.signal)).toEqual(response);
-    expect(fetch).toHaveBeenCalledWith("/api/comparisons", expect.objectContaining({ method: "POST", body: JSON.stringify(payload), signal: controller.signal, headers: expect.objectContaining({ "Content-Type": "application/json" }) }));
+    expect(fetch).toHaveBeenCalledWith("/api/comparisons", expect.objectContaining({ method: "POST", body: JSON.stringify(payload), signal: expect.any(AbortSignal), headers: expect.objectContaining({ "Content-Type": "application/json" }) }));
   });
   it("не принимает неполный результат за успешное сравнение", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ mode: "local", rows: [] })));
@@ -72,5 +72,36 @@ describe("Клиент сравнения", () => {
   it("передаёт ошибку сравнения без выдуманного результата", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } }, { status: 503 })));
     await expect(catalogApi.compare(payload)).rejects.toThrow("База данных недоступна.");
+  });
+
+  it.each(["headers", "body"])("ограничивает ожидание %s и допускает успешный повтор", async (phase) => {
+    vi.useFakeTimers();
+    const fetch = vi.fn((_path: string, options: RequestInit) => {
+      const signal = options.signal!;
+      const pending = new Promise<never>((_, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
+      return phase === "headers" ? pending : Promise.resolve({ ok: true, status: 200, json: () => pending });
+    });
+    vi.stubGlobal("fetch", fetch);
+    const assertion = expect(catalogApi.compare(payload)).rejects.toThrow("Сервер не ответил за 15 секунд");
+    await vi.advanceTimersByTimeAsync(15_000);
+    await assertion;
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ mode: "local", rows: [], summary: { total: 0, possible_match: 0, review_required: 0, not_found: 0 } })));
+    expect((await catalogApi.compare(payload)).rows).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("передаёт отмену пользователя в fetch и очищает таймер", async () => {
+    vi.useFakeTimers();
+    let actualSignal: AbortSignal | undefined;
+    vi.stubGlobal("fetch", vi.fn((_path: string, options: RequestInit) => {
+      actualSignal = options.signal!;
+      return new Promise((_, reject) => actualSignal!.addEventListener("abort", () => reject(actualSignal!.reason), { once: true }));
+    }));
+    const controller = new AbortController();
+    const assertion = expect(catalogApi.compare(payload, controller.signal)).rejects.toMatchObject({ name: "AbortError" });
+    controller.abort();
+    await assertion;
+    expect(actualSignal?.aborted).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

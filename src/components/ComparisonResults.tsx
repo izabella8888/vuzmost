@@ -1,18 +1,28 @@
 import type { ComparisonResponse } from "@/contracts/schemas";
+import type { Ref } from "react";
 import styles from "./ComparisonForm.module.css";
 
 const labels = { possible_match: "Возможное совпадение", review_required: "Требуется проверка", not_found: "Соответствие не найдено" };
 
-export default function ComparisonResults({ result }: { result: ComparisonResponse }) {
+type Props = { result: ComparisonResponse; headingRef: Ref<HTMLHeadingElement>; context: { source: string; target: string; semester: number; demo: boolean } };
+
+export default function ComparisonResults({ result, headingRef, context }: Props) {
   return <section className={styles.results} aria-labelledby="results-title" aria-live="polite">
     <span className={styles.step}>04 · Предварительная оценка</span>
-    <h2 id="results-title">Результаты сравнения</h2>
+    <h2 id="results-title" tabIndex={-1} ref={headingRef}>Результаты сравнения</h2>
+    <dl className={styles.context}>
+      <div><dt>Откуда</dt><dd>{context.source}</dd></div>
+      <div><dt>Куда</dt><dd>{context.target}</dd></div>
+      <div><dt>Период принимающего плана</dt><dd>Семестры 1–{context.semester} включительно</dd></div>
+    </dl>
+    {context.demo && <p className={styles.draft}>Сравнение выполнено по демонстрационным учебным планам. Это вымышленные данные для проверки прототипа.</p>}
     <p className={styles.hint}>Локальный режим: сопоставляем слова в названиях, формулировки тем и часы. Внешний ИИ не используется. Разные формулировки одной темы могут остаться без соответствия.</p>
     <dl className={styles.summary}>
       <div><dt>Всего в выбранном периоде</dt><dd>{result.summary.total}</dd></div>
       {Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{result.summary[key as keyof typeof labels]}</dd></div>)}
     </dl>
     <p>Предварительная академическая разница: без найденной пары — {result.summary.not_found}; требуют проверки — {result.summary.review_required}. Это не официальный список задолженностей. Часы предметов без пары указаны в таблице.</p>
+    <p className={styles.hint}>«Возможное совпадение» означает кандидата на перезачёт; «требуется проверка» — недостаток сведений или различия; «соответствие не найдено» — локальный алгоритм не нашёл пару среди отмеченных предметов. Последняя категория сама по себе не доказывает, что предмет придётся досдавать.</p>
     {result.rows.length === 0 ? <p>В выбранном периоде у принимающей программы нет дисциплин.</p> : <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Таблица соответствий, прокручивается по горизонтали">
       <table className={styles.table}>
         <caption>Дисциплины принимающей программы и найденные соответствия</caption>

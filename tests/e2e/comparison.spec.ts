@@ -90,3 +90,27 @@ test("отменённый ответ не возвращает старую т�
   await button.click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
 });
+
+test("явная отмена сохраняет предметы и позволяет повторить сравнение", async ({ page }) => {
+  let release: (() => void) | undefined;
+  let first = true;
+  await page.route("**/api/comparisons", async (route) => {
+    if (first) {
+      first = false;
+      await new Promise<void>((resolve) => { release = resolve; });
+    }
+    await route.fulfill({ json: response }).catch(() => {});
+  });
+  await selectPlans(page);
+  const checkbox = page.getByRole("checkbox", { name: /Математический анализ/ });
+  await checkbox.check();
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  await expect.poll(() => Boolean(release)).toBe(true);
+  await page.getByRole("button", { name: "Отменить сравнение" }).click();
+  await expect(page.getByText("Сравнение отменено.", { exact: false })).toBeVisible();
+  await expect(checkbox).toBeChecked();
+  release!();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
+});
