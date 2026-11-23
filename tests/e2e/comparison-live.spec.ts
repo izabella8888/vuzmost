@@ -57,3 +57,17 @@ test("узкий экран: форма помещается, таблица п�
   const table = page.getByRole("region", { name: "Таблица соответствий, прокручивается по горизонтали" });
   expect(await table.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
 });
+
+test("режим с ИИ без ключа показывает результат SQLite и сообщение о переключении", async ({ page }) => {
+  await selectPrograms(page);
+  await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByLabel("Режим сравнения").selectOption("hybrid");
+  const pending = page.waitForResponse((response) => response.url().endsWith("/api/comparisons"));
+  await page.getByRole("button", { name: "Сравнить дисциплины", exact: true }).click();
+  const response = await pending;
+  expect(response.ok()).toBe(true);
+  expect(await response.json()).toMatchObject({ mode: "local_fallback" });
+  const report = page.getByRole("region", { name: "Результаты сравнения", exact: true });
+  await expect(report).toContainText("Показан результат локального сравнения.");
+  await expect(report.getByRole("row")).toHaveCount(4);
+});

@@ -85,7 +85,7 @@ export const comparisonRequestSchema = z.object({
   sourceProgramId: idSchema,
   targetProgramId: idSchema,
   targetSemester: z.number().int().min(1).max(12),
-  mode: z.literal("local"),
+  mode: z.enum(["local", "hybrid"]),
   completedCourses: z.array(completedCourseSchema),
 }).strict().superRefine(({ completedCourses }, ctx) => {
   const used = new Set<string>();
@@ -100,7 +100,7 @@ export const comparisonRequestSchema = z.object({
 
 const comparisonCategorySchema = z.enum(["possible_match", "review_required", "not_found"]);
 export const comparisonResponseSchema = z.object({
-  mode: z.literal("local"),
+  mode: z.enum(["local", "hybrid", "local_fallback"]),
   rows: z.array(z.object({
     target: courseSchema.pick({ id: true, name: true, semester: true, hours: true }),
     match: courseSchema.pick({ id: true, name: true, hours: true }).extend({ kind: completedCourseKindSchema }).nullable(),

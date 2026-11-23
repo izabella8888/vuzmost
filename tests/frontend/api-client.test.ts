@@ -74,7 +74,12 @@ describe("Клиент сравнения", () => {
     await expect(catalogApi.compare(payload)).rejects.toThrow("База данных недоступна.");
   });
 
-  it.each(["headers", "body"])("ограничивает ожидание %s и допускает успешный повтор", async (phase) => {
+  it.each([
+    { phase: "headers", mode: "local", seconds: 15 },
+    { phase: "body", mode: "local", seconds: 15 },
+    { phase: "headers", mode: "hybrid", seconds: 45 },
+    { phase: "body", mode: "hybrid", seconds: 45 },
+  ] as const)("ограничивает ожидание $phase для $mode до $seconds секунд и допускает повтор", async ({ phase, mode, seconds }) => {
     vi.useFakeTimers();
     const fetch = vi.fn((_path: string, options: RequestInit) => {
       const signal = options.signal!;
@@ -82,11 +87,14 @@ describe("Клиент сравнения", () => {
       return phase === "headers" ? pending : Promise.resolve({ ok: true, status: 200, json: () => pending });
     });
     vi.stubGlobal("fetch", fetch);
-    const assertion = expect(catalogApi.compare(payload)).rejects.toThrow("Сервер не ответил за 15 секунд");
-    await vi.advanceTimersByTimeAsync(15_000);
+    const request = { ...payload, mode };
+    const assertion = expect(catalogApi.compare(request)).rejects.toThrow(`Сервер не ответил за ${seconds} секунд`);
+    await vi.advanceTimersByTimeAsync(seconds * 1_000 - 1);
+    expect(fetch.mock.calls[0][1].signal?.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
     await assertion;
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ mode: "local", rows: [], summary: { total: 0, possible_match: 0, review_required: 0, not_found: 0 } })));
-    expect((await catalogApi.compare(payload)).rows).toEqual([]);
+    expect((await catalogApi.compare(request)).rows).toEqual([]);
     expect(vi.getTimerCount()).toBe(0);
   });
 

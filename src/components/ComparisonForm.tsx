@@ -21,6 +21,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
   const [topics, setTopics] = useState("");
   const [inputError, setInputError] = useState("");
   const [semester, setSemester] = useState(1);
+  const [mode, setMode] = useState<ComparisonRequest["mode"]>("local");
   const [result, setResult] = useState<ResultState | null>(null);
   const [cancelled, setCancelled] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -29,7 +30,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
   const targetSemester = Math.min(semester, target?.program.maxSemester ?? 1);
   const payload: ComparisonRequest = {
     sourceProgramId: source.program.id, targetProgramId: target?.program.id ?? "",
-    targetSemester, mode: "local",
+    targetSemester, mode,
     completedCourses: [...selected.map((courseId) => ({ kind: "catalog" as const, courseId })), ...manual],
   };
   const signature = JSON.stringify(payload);
@@ -112,6 +113,14 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       <label>Сравнить план по семестр включительно<select value={targetSemester} disabled={!target} onChange={(event) => { invalidate(); setSemester(Number(event.target.value)); }}>
         {Array.from({ length: target?.program.maxSemester ?? 1 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
       </select></label>
+      <label>Режим сравнения<select value={mode} onChange={(event) => {
+        invalidate();
+        setMode(event.target.value === "hybrid" ? "hybrid" : "local");
+      }}>
+        <option value="local">Локально</option>
+        <option value="hybrid">С ИИ</option>
+      </select></label>
+      {mode === "hybrid" && <p className={styles.hint}>Названия и темы, в том числе введённые вручную, отправляются в GigaChat. Указывайте только сведения о дисциплинах.</p>}
       <p>Пройденных предметов: <strong>{selected.length + manual.length}</strong></p>
       {!target && <p className={styles.hint}>Выберите принимающую программу, чтобы начать сравнение.</p>}
       {selected.length + manual.length === 0 && <p className={styles.hint}>Пока ничего не отмечено: все целевые дисциплины будут показаны без найденного соответствия.</p>}

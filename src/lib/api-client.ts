@@ -21,7 +21,8 @@ async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSign
   signal?.addEventListener("abort", cancel, { once: true });
   if (signal?.aborted) cancel();
   let timedOut = false;
-  const timer = setTimeout(() => { timedOut = true; operation.abort(); }, 15_000);
+  const timeoutSeconds = payload?.mode === "hybrid" ? 45 : 15;
+  const timer = setTimeout(() => { timedOut = true; operation.abort(); }, timeoutSeconds * 1_000);
   try {
     const response = await fetch(path, { signal: operation.signal, cache: "no-store", headers: { Accept: "application/json", ...(payload ? { "Content-Type": "application/json" } : {}) }, ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}) });
     let body: unknown;
@@ -49,7 +50,7 @@ async function request<T>(path: string, schema: z.ZodType<T>, signal?: AbortSign
     return result.data;
   } catch (error) {
     if (signal?.aborted) throw error;
-    if (timedOut) throw new ApiClientError("Сервер не ответил за 15 секунд. Повторите запрос.");
+    if (timedOut) throw new ApiClientError(`Сервер не ответил за ${timeoutSeconds} секунд. Повторите запрос.`);
     if (error instanceof ApiClientError) throw error;
     throw new ApiClientError("Не удалось связаться с сервером. Проверьте соединение и повторите запрос.");
   } finally {

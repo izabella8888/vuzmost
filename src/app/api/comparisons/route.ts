@@ -1,6 +1,7 @@
 import { comparisonRequestSchema } from "@/contracts/schemas";
 import { catalogError, catalogJson, readProgram, withCatalog } from "@/server/catalog";
 import { compareCourses, type CompletedCourse } from "@/server/compare-courses";
+import { compareTopicsByMeaning } from "@/server/semantic-comparison";
 
 export async function POST(request: Request) {
   if (new URL(request.url).searchParams.size > 0) return catalogError(400);
@@ -14,8 +15,8 @@ export async function POST(request: Request) {
   const parsed = comparisonRequestSchema.safeParse(payload);
   if (!parsed.success) return catalogError(400);
 
-  const { sourceProgramId, targetProgramId, targetSemester, completedCourses } = parsed.data;
-  return withCatalog((database) => {
+  const { sourceProgramId, targetProgramId, targetSemester, mode, completedCourses } = parsed.data;
+  const inputs = withCatalog((database) => {
     const source = readProgram(database, sourceProgramId);
     const target = readProgram(database, targetProgramId);
     if (!source || !target) return catalogError(404);
@@ -33,6 +34,16 @@ export async function POST(request: Request) {
       }
     }
 
-    return catalogJson(compareCourses(target.courses.filter((course) => course.semester <= targetSemester), completed));
+    return { targets: target.courses.filter((course) => course.semester <= targetSemester), completed };
   });
+  if (inputs instanceof Response) return inputs;
+
+  const { targets, completed } = inputs;
+  if (mode === "local" || !targets.some((course) => course.topics.length) || !completed.some((course) => course.topics.length)) {
+    return catalogJson(compareCourses(targets, completed));
+  }
+
+  const semanticMatches = await compareTopicsByMeaning(targets, completed, request.signal);
+  if (semanticMatches) return catalogJson(compareCourses(targets, completed, semanticMatches));
+  return catalogJson({ ...compareCourses(targets, completed), mode: "local_fallback" });
 }

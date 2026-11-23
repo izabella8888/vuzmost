@@ -22,6 +22,23 @@ const response: ComparisonResponse = {
   rows: [{ target: { id: "b-math", name: "Математический анализ", semester: 1, hours: 144 }, match: { kind: "catalog", id: "a-math", name: "Математический анализ", hours: 144 }, category: "possible_match", explanations: ["Названия совпадают."], warnings: [] }],
 };
 
+test("режим с ИИ отправляется явно, локальный результат при сбое отмечается в таблице", async ({ page }) => {
+  let requestedMode: ComparisonRequest["mode"] | undefined;
+  await page.route("**/api/comparisons", (route) => {
+    requestedMode = route.request().postDataJSON().mode;
+    return route.fulfill({ json: { ...response, mode: "local_fallback" } });
+  });
+  await selectPlans(page);
+  const mode = page.getByLabel("Режим сравнения");
+  await expect(mode).toHaveValue("local");
+  await mode.selectOption("hybrid");
+  await expect(page.getByText(/отправляются в GigaChat/)).toBeVisible();
+  await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
+  await expect(page.getByText(/Показан результат локального сравнения/)).toBeVisible();
+  expect(requestedMode).toBe("hybrid");
+});
+
 test("предметы уходят по контракту; результат скрывается при изменении, блоки независимы", async ({ page }) => {
   let sent: ComparisonRequest | undefined;
   await page.route("**/api/comparisons", (route) => { sent = route.request().postDataJSON(); return route.fulfill({ json: response }); });
