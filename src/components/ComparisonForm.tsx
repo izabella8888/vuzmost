@@ -13,7 +13,7 @@ type ResultState = { signature: string } & (
   | { status: "ready"; data: ComparisonResponse }
 );
 
-export default function ComparisonForm({ source, target }: { source: ProgramDetails; target: ProgramDetails | null }) {
+export default function ComparisonForm({ source, target, sourceUniversity, targetUniversity }: { source: ProgramDetails; target: ProgramDetails | null; sourceUniversity: string; targetUniversity: string }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [manual, setManual] = useState<ManualCourse[]>([]);
   const [name, setName] = useState("");
@@ -23,7 +23,10 @@ export default function ComparisonForm({ source, target }: { source: ProgramDeta
   const [semester, setSemester] = useState(1);
   const [mode, setMode] = useState<ComparisonRequest["mode"]>("local");
   const [result, setResult] = useState<ResultState | null>(null);
+  const [cancelled, setCancelled] = useState(false);
   const controller = useRef<AbortController | null>(null);
+  const resultsHeading = useRef<HTMLHeadingElement | null>(null);
+  const hasDraft = Boolean(name.trim() || hours.trim() || topics.trim());
   const targetSemester = Math.min(semester, target?.program.maxSemester ?? 1);
   const payload: ComparisonRequest = {
     sourceProgramId: source.program.id, targetProgramId: target?.program.id ?? "",
@@ -34,10 +37,14 @@ export default function ComparisonForm({ source, target }: { source: ProgramDeta
   // Любое изменение входных данных отменяет запрос; результат привязан к точному запросу.
   useEffect(() => () => controller.current?.abort(), [signature]);
   const current = result?.signature === signature ? result : null;
+  useEffect(() => {
+    if (current?.status === "ready") resultsHeading.current?.focus();
+  }, [current]);
 
   function invalidate() {
     controller.current?.abort();
     setResult(null);
+    setCancelled(false);
   }
 
   function addManual(event: FormEvent<HTMLFormElement>) {
@@ -53,7 +60,8 @@ export default function ComparisonForm({ source, target }: { source: ProgramDeta
   }
 
   async function compare() {
-    if (!target) return;
+    if (!target || hasDraft) return;
+    setCancelled(false);
     controller.current?.abort();
     const requestController = new AbortController();
     controller.current = requestController;
@@ -94,6 +102,7 @@ export default function ComparisonForm({ source, target }: { source: ProgramDeta
       <p className={styles.hint}>Часы и темы можно не указывать: сервис отметит, что сведения требуют уточнения. Для локального сравнения используйте формулировки тем из плана принимающего вуза, если они действительно изучены.</p>
       {inputError && <p role="alert" className={styles.error}>{inputError}</p>}
       <button type="submit" className={styles.secondary}>Добавить дисциплину</button>
+      {hasDraft && <button type="button" className={styles.secondary} onClick={() => { setName(""); setHours(""); setTopics(""); setInputError(""); }}>Очистить ручной ввод</button>}
       <p className={styles.hint}>Перед сравнением нажмите «Добавить дисциплину», чтобы включить заполненный предмет в список.</p>
     </form>
     {manual.length > 0 && <ul className={styles.manualList} aria-label="Добавленные вручную предметы">{manual.map((course) => <li key={course.id}>
@@ -115,10 +124,13 @@ export default function ComparisonForm({ source, target }: { source: ProgramDeta
       <p>Пройденных предметов: <strong>{selected.length + manual.length}</strong></p>
       {!target && <p className={styles.hint}>Выберите принимающую программу, чтобы начать сравнение.</p>}
       {selected.length + manual.length === 0 && <p className={styles.hint}>Пока ничего не отмечено: все целевые дисциплины будут показаны без найденного соответствия.</p>}
-      <button type="button" className={styles.primary} disabled={!target || current?.status === "loading"} onClick={compare}>{current?.status === "loading" ? "Сравниваем…" : "Сравнить дисциплины"}</button>
+      {hasDraft && <p role="status" className={styles.draft}>Предмет в ручном вводе ещё не добавлен. Нажмите «Добавить дисциплину» или «Очистить ручной ввод», затем запустите сравнение.</p>}
+      <button type="button" className={styles.primary} disabled={!target || hasDraft || current?.status === "loading"} onClick={compare}>{current?.status === "loading" ? "Сравниваем…" : "Сравнить дисциплины"}</button>
+      {current?.status === "loading" && <button type="button" className={styles.secondary} onClick={() => { invalidate(); setCancelled(true); }}>Отменить сравнение</button>}
     </div>
+    {cancelled && <p role="status">Сравнение отменено. Предметы сохранены, можно запустить его снова.</p>}
     {current?.status === "loading" && <p role="status">Сопоставляем названия, темы и часы…</p>}
     {current?.status === "error" && <div role="alert" className={styles.error}><strong>Сравнение не выполнено</strong><p>{current.message}</p><p>Проверьте выбор и повторите сравнение. Введённые предметы сохранены.</p></div>}
-    {current?.status === "ready" && <ComparisonResults result={current.data} />}
+    {current?.status === "ready" && target && <ComparisonResults result={current.data} headingRef={resultsHeading} context={{ source: `${sourceUniversity} · ${source.program.name} (${source.program.curriculumYear})`, target: `${targetUniversity} · ${target.program.name} (${target.program.curriculumYear})`, semester: targetSemester, demo: source.program.dataKind === "demo" || target.program.dataKind === "demo" }} />}
   </section>;
 }

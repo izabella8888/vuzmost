@@ -47,7 +47,7 @@ export default function CatalogSelection() {
         <ProgramSelector key={`source-${attempt}`} id="source" title="Откуда переводитесь" description="Ваш текущий вуз и образовательная программа." universities={universities} catalogStatus={state.status} onChange={setSource} />
         <ProgramSelector key={`target-${attempt}`} id="target" title="Куда хотите перевестись" description="Вуз и программа, которые вы рассматриваете." universities={universities} catalogStatus={state.status} onChange={setTarget} />
       </div>
-      {source ? <ComparisonForm key={source.program.id} source={source} target={target} /> : <p className={styles.note}>Для отметки пройденных дисциплин выберите текущую программу.</p>}
+      {source ? <ComparisonForm key={source.program.id} source={source} target={target} sourceUniversity={universities.find((item) => item.id === source.program.universityId)?.name ?? ""} targetUniversity={universities.find((item) => item.id === target?.program.universityId)?.name ?? ""} /> : <p className={styles.note}>Для отметки пройденных дисциплин выберите текущую программу.</p>}
     </section>
   );
 }

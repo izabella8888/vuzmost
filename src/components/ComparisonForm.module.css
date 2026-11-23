@@ -19,6 +19,13 @@
 .primary { background: var(--accent); border: 1px solid var(--accent); color: white; }
 .primary:disabled { opacity: .55; cursor: not-allowed; }
 .secondary { background: white; border: 1px solid #bcc5da; color: var(--accent); }
+.secondary + .secondary, .primary + .secondary { margin-left: 8px; }
+.draft { background: #fff8e6; color: #685116; padding: 12px 16px; border-radius: 10px; font-size: 13px; }
+.context { background: #f5f6fb; padding: 16px; border-radius: 12px; overflow-wrap: anywhere; }
+.context div + div { margin-top: 12px; }
+.context dt { color: var(--muted); font-size: 12px; }
+.context dd { margin: 4px 0 0; font-size: 14px; }
+.results h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .manualList { list-style: none; padding: 0; }
 .manualList li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e0e5f0; overflow-wrap: anywhere; }
 .manualList p { font-size: 13px; color: var(--muted); margin: 6px 0; }
