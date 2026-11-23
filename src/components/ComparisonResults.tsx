@@ -2,12 +2,17 @@ import type { ComparisonResponse } from "@/contracts/schemas";
 import styles from "./ComparisonForm.module.css";
 
 const labels = { possible_match: "Возможное совпадение", review_required: "Требуется проверка", not_found: "Соответствие не найдено" };
+const modeDescriptions: Record<ComparisonResponse["mode"], string> = {
+  local: "В локальном режиме сопоставлены названия, формулировки тем и часы.",
+  hybrid: "GigaChat сопоставил темы по смыслу. ВузМост проверил часы и выбрал пары.",
+  local_fallback: "Сравнение с ИИ сейчас недоступно. Показан результат локального сравнения.",
+};
 
 export default function ComparisonResults({ result }: { result: ComparisonResponse }) {
   return <section className={styles.results} aria-labelledby="results-title" aria-live="polite">
     <span className={styles.step}>04 · Предварительная оценка</span>
     <h2 id="results-title">Результаты сравнения</h2>
-    <p className={styles.hint}>Локальный режим: сопоставляем слова в названиях, формулировки тем и часы. Внешний ИИ не используется. Разные формулировки одной темы могут остаться без соответствия.</p>
+    <p className={styles.hint}>{modeDescriptions[result.mode]}</p>
     <dl className={styles.summary}>
       <div><dt>Всего в выбранном периоде</dt><dd>{result.summary.total}</dd></div>
       {Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{result.summary[key as keyof typeof labels]}</dd></div>)}

@@ -24,7 +24,7 @@ export function catalogError(status: keyof typeof errors) {
 
 const unavailableCodes = /^SQLITE_(BUSY|CANTOPEN|CORRUPT|IOERR|LOCKED|NOTADB|PERM|PROTOCOL|READONLY)(_|$)/;
 
-export function withCatalog(read: (database: Database.Database) => Response) {
+export function withCatalog<T>(read: (database: Database.Database) => T): T | Response {
   let database: Database.Database;
   try {
     database = new Database(catalogDatabasePath(), { readonly: true, fileMustExist: true });
