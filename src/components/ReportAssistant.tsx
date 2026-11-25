@@ -70,7 +70,11 @@ export default function ReportAssistant({ context }: { context: string }) {
       </ul>}
       {answer.tools.length > 0 && <details>
         <summary>Что проверил помощник</summary>
+        {answer.mcp && <p>Инструменты вызваны через MCP · {answer.mcp.server}. Локальное соединение внутри приложения.</p>}
         <ol>{answer.tools.map((tool, index) => <li key={index}>{toolNames[tool]}</li>)}</ol>
+        {answer.mcp && <ul aria-label="Вызовы MCP">{answer.mcp.calls.map((call, index) =>
+          <li key={index}><code>tools/call → {call.name}</code> · {call.courseId}</li>)}
+        </ul>}
       </details>}
     </div>}
   </section>;

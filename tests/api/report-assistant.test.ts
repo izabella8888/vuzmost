@@ -57,6 +57,10 @@ describe("Агент отчёта", () => {
     const result = await response.json();
     expect(result).toMatchObject({
       tools: ["get_report_row", "get_course_topics"],
+      mcp: { server: "vuzmost-report", transport: "in-memory", calls: [
+        { name: "get_report_row", courseId: target.id },
+        { name: "get_course_topics", courseId: target.id },
+      ] },
       facts: [{ name: target.name, category: "review_required", missingHours: 36, completedHours: 108, targetHours: 144 }],
     });
     expect(result.answer).toContain("Линейная алгебра. Часть тем совпала. Разница — 36 часов.");

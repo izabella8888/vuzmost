@@ -126,6 +126,13 @@ export const reportQuestionSchema = z.object({
 export const reportAnswerSchema = z.object({
   answer: textSchema,
   tools: z.array(z.enum(["get_report_row", "get_course_topics"])).max(2),
+  mcp: z.object({
+    server: z.literal("vuzmost-report"),
+    transport: z.literal("in-memory"),
+    calls: z.array(z.object({
+      name: z.enum(["get_report_row", "get_course_topics"]), courseId: idSchema,
+    }).strict()).max(2),
+  }).strict().optional(),
   facts: z.array(z.object({
     name: textSchema,
     category: comparisonCategorySchema,
