@@ -16,13 +16,13 @@ type ResultState = { signature: string } & (
 
 type Step = "period" | "courses" | "mode";
 const steps: { id: Step; label: string; title: string; hint: string }[] = [
-  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Для каждой программы ВузМост возьмёт дисциплины с первого семестра по выбранный включительно." },
+  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Например, укажи 2 слева и 3 справа, если закончила два семестра и хочешь начать третий в новом вузе." },
   { id: "courses", label: "Дисциплины", title: "Что вы уже изучили?", hint: "Отметьте сданные предметы. ВузМост будет искать соответствия именно среди них." },
   { id: "mode", label: "Расчёт", title: "Как искать совпадения?", hint: "В отчёте будет предварительный список предметов к досдаче и вопросов для учебного отдела." },
 ];
 
-function SemesterPicker({ name, title, hint, max, value, onChange }: {
-  name: string; title: string; hint: string; max: number; value: number; onChange: (value: number) => void;
+function SemesterPicker({ name, title, hint, max, value, lastLabel, onChange }: {
+  name: string; title: string; hint: string; max: number; value: number; lastLabel?: string; onChange: (value: number) => void;
 }) {
   return <fieldset className={styles.periodCard} aria-describedby={`${name}-hint`}>
     <legend>{title}</legend>
@@ -31,7 +31,7 @@ function SemesterPicker({ name, title, hint, max, value, onChange }: {
       const semester = index + 1;
       return <label key={semester}>
         <input type="radio" name={name} value={semester} checked={semester === value} onChange={() => onChange(semester)} />
-        <span>{semester}</span>
+        <span>{semester === max && lastLabel ? lastLabel : semester}</span>
       </label>;
     })}</div>
   </fieldset>;
@@ -106,7 +106,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
   }
 
   async function compare() {
-    if (!target || hasDraft || (controller.current && !controller.current.signal.aborted)) return;
+    if (!target || targetSemester === 0 || hasDraft || (controller.current && !controller.current.signal.aborted)) return;
     setCancelled(false);
     const requestController = new AbortController();
     controller.current = requestController;
@@ -142,15 +142,17 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       <p>{steps[activeStep].hint}</p>
     </div>
     {step === "period" && <div className={styles.periodGrid}>
-      <SemesterPicker name="source-period" title="Какой семестр вы уже закончили?" hint={`${source.program.name}. Этот период определяет список пройденных предметов.`}
+      <SemesterPicker name="source-period" title="Сколько семестров ты уже закончила?" hint="Укажи, сколько семестров ты закончила в текущем вузе. Дальше отметишь пройденные предметы."
         max={source.program.maxSemester} value={sourceSemester} onChange={(value) => {
           invalidate();
           setSourceSemester(value);
           setFilter("");
           setShowAll(false);
         }} />
-      {target && <SemesterPicker name="target-period" title="До какого семестра сравнить принимающий план?" hint={`${target.program.name}. Дисциплины за этот период попадут в отчёт.`}
-        max={target.program.maxSemester} value={targetSemester} onChange={(value) => { invalidate(); setSemester(value); }} />}
+      {target && <SemesterPicker name="target-period" title="С какого семестра хочешь начать в новом вузе?"
+        hint={targetSemester === 0 ? "Перед первым семестром в новой программе ещё нет предметов для сравнения." : "Сравним предметы, которые в новой программе идут до выбранного семестра."}
+        max={target.program.maxSemester + 1} value={targetSemester + 1} lastLabel="Весь план"
+        onChange={(value) => { invalidate(); setSemester(value - 1); }} />}
     </div>}
     {step === "courses" && <>
     <fieldset className={styles.fieldset}>
@@ -229,11 +231,11 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
         else goTo(step === "courses" ? "period" : "courses");
       }}>{step === "period" ? "← К выбору программ" : "← Назад"}</button>
       {step === "courses" && <span className={styles.wizardCount}>Для сравнения: {completedCount}</span>}
-      {step === "period" && <button type="button" className={styles.primary} disabled={!target}
+      {step === "period" && <button type="button" className={styles.primary} disabled={!target || targetSemester === 0}
         onClick={() => goTo("courses")}>К дисциплинам →</button>}
       {step === "courses" && <button type="button" className={styles.primary} disabled={hasDraft}
         onClick={() => goTo("mode")}>К расчёту →</button>}
-      {step === "mode" && <button type="button" className={styles.primary} disabled={!target || hasDraft || current?.status === "loading"}
+      {step === "mode" && <button type="button" className={styles.primary} disabled={!target || targetSemester === 0 || hasDraft || current?.status === "loading"}
         onClick={compare}>{current?.status === "loading" ? "Сравниваем…" : "Сравнить дисциплины"}</button>}
       {current?.status === "loading" && <button type="button" className={styles.secondary} onClick={() => { invalidate(); setCancelled(true); }}>Отменить сравнение</button>}
     </div>

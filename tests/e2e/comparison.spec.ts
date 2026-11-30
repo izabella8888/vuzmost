@@ -55,7 +55,11 @@ test("предметы уходят по контракту; результат 
   expect(sent).toMatchObject({ sourceProgramId: "program-a", targetProgramId: "program-b", targetSemester: 1, mode: "local", completedCourses: [{ kind: "catalog", courseId: "a-math" }, { kind: "manual", name: "Введение в программирование", hours: null, topics: [] }] });
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
-  await page.getByRole("group", { name: "До какого семестра сравнить принимающий план?" }).getByRole("radio", { name: "2", exact: true }).check();
+  await expect(page.getByRole("group", { name: "Сколько семестров ты уже закончила?" })).toBeVisible();
+  const targetPeriod = page.getByRole("group", { name: "С какого семестра хочешь начать в новом вузе?" });
+  await targetPeriod.getByRole("radio", { name: "1", exact: true }).check();
+  await expect(page.getByRole("button", { name: "К дисциплинам" })).toBeDisabled();
+  await targetPeriod.getByRole("radio", { name: "3", exact: true }).check();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
   await page.getByRole("button", { name: "Период", exact: true }).click();

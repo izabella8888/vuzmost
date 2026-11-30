@@ -69,7 +69,7 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Дискретные структуры/ }) })).toContainText("Без пары");
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
-  await page.getByRole("group", { name: "До какого семестра сравнить принимающий план?" }).getByRole("radio", { name: "2", exact: true }).check();
+  await page.getByRole("group", { name: "С какого семестра хочешь начать в новом вузе?" }).getByRole("radio", { name: "3", exact: true }).check();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(report).toHaveCount(0);
   await page.getByRole("button", { name: "К расчёту" }).click();
