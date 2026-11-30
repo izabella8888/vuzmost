@@ -9,16 +9,21 @@ const b = {
   courses: [{ ...a.courses[0], id: "b-code", programId: "program-b", name: "Основы программирования", hours: null }],
 };
 
-async function mockCatalog(page: Page) {
+async function mockCatalog(page: Page, targetUniversityId = b.university.id) {
+  const target = {
+    ...b,
+    university: { ...b.university, id: targetUniversityId },
+    program: { ...b.program, universityId: targetUniversityId },
+  };
   await page.route("**/api/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/api/universities") {
-      await route.fulfill({ json: { items: [a.university, b.university] } });
+      await route.fulfill({ json: { items: [a.university, target.university] } });
     } else if (url.pathname === "/api/programs") {
-      const plan = url.searchParams.get("universityId") === "uni-a" ? a : b;
+      const plan = url.searchParams.get("universityId") === "uni-a" ? a : target;
       await route.fulfill({ json: { items: [plan.program] } });
     } else {
-      const plan = url.pathname.endsWith("program-a") ? a : b;
+      const plan = url.pathname.endsWith("program-a") ? a : target;
       await route.fulfill({ json: { program: plan.program, courses: plan.courses } });
     }
   });
@@ -87,22 +92,23 @@ test("ошибка загрузки программ допускает повт
 });
 
 test("предвыбранный вуз сохраняется при повторном выборе и устаревшей загрузке", async ({ page }) => {
-  await mockCatalog(page);
+  const targetUniversityId = "mgimo";
+  await mockCatalog(page, targetUniversityId);
   let releaseSlowList: (() => void) | undefined;
   await page.route("**/api/programs?universityId=uni-a", async (route) => {
     await new Promise<void>((resolve) => { releaseSlowList = resolve; });
     await route.fulfill({ json: { items: [a.program] } });
   });
-  await page.goto("/compare?targetUniversity=uni-b");
+  await page.goto(`/compare?targetUniversity=${targetUniversityId}`);
   const university = page.locator("#target-university");
   const program = page.locator("#target-program");
-  await expect(university).toHaveValue("uni-b");
+  await expect(university).toHaveValue(targetUniversityId);
   await program.selectOption("program-b");
   await university.dispatchEvent("change");
   await expect(program).toHaveValue("program-b");
   await university.selectOption("uni-a");
   await expect.poll(() => Boolean(releaseSlowList)).toBe(true);
-  await university.selectOption("uni-b");
+  await university.selectOption(targetUniversityId);
   await program.selectOption("program-b");
   releaseSlowList?.();
   await expect(program).toHaveValue("program-b");
