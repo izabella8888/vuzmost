@@ -117,10 +117,23 @@ describe("Авторизация кабинета", () => {
     expect((await register(request("register", registration("katya@yandex.ru")))).status).toBe(201);
     expect((await register(request("register", registration("katya@inbox.ru")))).status).toBe(201);
   });
+  it("отличает ошибку формата от неподдерживаемого домена", async () => {
+    const invalid = ["student@gmail", "student..name@gmail.com", "student@school-.ru",
+      `${"a".repeat(65)}@gmail.com`, `student@${"a".repeat(64)}.ru`];
+    for (const address of invalid) {
+      const response = await register(request("register", registration(address)));
+      expect(response.status, address).toBe(400);
+      expect(await response.json()).toMatchObject({ error: { code: "BAD_REQUEST", message: expect.stringContaining("name@gmail.com") } });
+    }
+    expect(sql((db) => db.prepare("SELECT COUNT(*) AS n FROM users").get())).toEqual({ n: 0 });
+    const accepted = await register(request("register", registration(" Student.Name+VUZ@Gmail.com ")));
+    expect(accepted.status).toBe(201);
+    expect((await accepted.json()).user.email).toBe("student.name+vuz@gmail.com");
+  });
   it("сохраняет вход и принимает адрес при восстановлении для старого аккаунта вне списка", async () => {
     const created = await register(request("register", registration()));
     expect(created.status).toBe(201);
-    const email = "old-account@example.com";
+    const email = `${"a".repeat(65)}@example.com`;
     sql((db) => db.prepare("UPDATE users SET email_normalized = ?").run(email));
     expect((await login(request("login", { email, password }))).status).toBe(200);
     expect(forgotPasswordSchema.safeParse({ email }).success).toBe(true);

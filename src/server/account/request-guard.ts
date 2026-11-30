@@ -47,4 +47,4 @@ export async function readAccountJson(request: Request): Promise<unknown> {
   } finally { reader.releaseLock(); }
 }
 function tooLarge() { return new AccountError(413, "PAYLOAD_TOO_LARGE", "Запрос слишком большой."); }
-export function badRequest() { return new AccountError(400, "BAD_REQUEST", "Проверьте заполнение полей."); }
+export function badRequest(message = "Проверьте заполнение полей.") { return new AccountError(400, "BAD_REQUEST", message); }

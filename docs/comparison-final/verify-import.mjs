@@ -153,7 +153,7 @@ try {
   const original = snapshot();
   initializeAccountDatabase(accountPath);
   const registration = await register(request("/api/auth/register", {
-    email: "report-owner@example.com", name: "Контрольная запись", password: "Пароль для одноразовой проверки",
+    email: "report-owner@gmail.com", name: "Контрольная запись", password: "Пароль для одноразовой проверки",
   }, { Origin: "http://localhost" }));
   assert.equal(registration.status, 201);
   const { user } = await registration.json();

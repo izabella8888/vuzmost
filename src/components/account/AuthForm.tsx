@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  isRegistrationEmailDomainAllowed, maxPasswordLength, minRegistrationPasswordLength, registrationEmailDomainMessage,
+  emailSchema, invalidEmailMessage, maxEmailLength, maxPasswordLength, minRegistrationPasswordLength,
+  registrationEmailDomainMessage, registrationEmailSchema,
 } from "@/contracts/account-schemas";
 import { accountApi } from "@/lib/account-client";
 import { withTargetUniversity } from "@/lib/target-university";
@@ -14,22 +15,27 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
   const registering = mode === "register";
   const router = useRouter();
   const active = useRef<AbortController | null>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [emailError, setEmailError] = useState(false);
+  const [emailError, setEmailError] = useState("");
   useEffect(() => () => active.current?.abort(), []);
+
+  function showEmailError(message: string) {
+    setError("");
+    setEmailError(message);
+    emailInput.current?.focus();
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (active.current) return;
     const form = new FormData(event.currentTarget);
-    const email = String(form.get("email") || "");
+    const email = (registering ? registrationEmailSchema : emailSchema).safeParse(form.get("email"));
     const password = String(form.get("password") || "");
-    const validDomain = !registering || isRegistrationEmailDomainAllowed(email);
-    setEmailError(!validDomain);
-    if (!validDomain) {
-      setError("");
-      event.currentTarget.querySelector<HTMLInputElement>("#auth-email")?.focus();
+    if (!email.success) {
+      const unsupportedDomain = email.error.issues[0]?.message === registrationEmailDomainMessage;
+      showEmailError(unsupportedDomain ? registrationEmailDomainMessage : invalidEmailMessage);
       return;
     }
     if (registering && password !== form.get("confirmation")) { setError("Пароли не совпадают."); return; }
@@ -37,7 +43,7 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
     active.current = controller;
     setBusy(true); setError("");
     try {
-      const body = { email, password };
+      const body = { email: email.data, password };
       if (registering) await accountApi.register({ ...body, name: String(form.get("name") || "") }, controller.signal);
       else await accountApi.login(body, controller.signal);
       if (!controller.signal.aborted) { router.replace(targetUniversity ? withTargetUniversity("/compare", targetUniversity) : "/account"); router.refresh(); }
@@ -61,17 +67,19 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
         {registering && <label className={styles.field} htmlFor="auth-name">Как к вам обращаться
           <input id="auth-name" name="name" autoComplete="name" maxLength={80} required disabled={busy} />
         </label>}
-        <label className={styles.field} htmlFor="auth-email">Email
-          <input id="auth-email" name="email" type="email" autoComplete="username" maxLength={254} required disabled={busy}
-            aria-invalid={emailError || undefined} aria-describedby={registering ? "auth-email-hint" : undefined}
-            onChange={() => setEmailError(false)} />
-          {registering && <span id="auth-email-hint" className={emailError ? styles.error : styles.hint}
-            role={emailError ? "alert" : undefined}>{registrationEmailDomainMessage}</span>}
+        <label className={styles.field} htmlFor="auth-email">Электронная почта
+          <input ref={emailInput} id="auth-email" name="email" type="email" autoComplete="username" maxLength={maxEmailLength} required disabled={busy}
+            placeholder="name@gmail.com" aria-invalid={Boolean(emailError) || undefined}
+            aria-describedby={emailError ? "auth-email-error" : registering ? "auth-email-hint" : undefined}
+            onChange={() => setEmailError("")}
+            onInvalid={(event) => { event.preventDefault(); showEmailError(invalidEmailMessage); }} />
+          {emailError ? <span id="auth-email-error" className={styles.error} role="alert">{emailError}</span>
+            : registering && <span id="auth-email-hint" className={styles.hint}>{registrationEmailDomainMessage}</span>}
         </label>
         <label className={styles.field} htmlFor="auth-password">Пароль
           <input id="auth-password" name="password" type="password" autoComplete={registering ? "new-password" : "current-password"}
             minLength={registering ? minRegistrationPasswordLength : 1} maxLength={maxPasswordLength} required disabled={busy} aria-describedby={registering ? "password-hint" : undefined} />
-          {registering && <span id="password-hint" className={styles.hint}>От {minRegistrationPasswordLength} до {maxPasswordLength} символов. Можно использовать длинную фразу.</span>}
+          {registering && <span id="password-hint" className={styles.hint}>Минимум {minRegistrationPasswordLength} символов.</span>}
         </label>
         {registering && <label className={styles.field} htmlFor="auth-confirmation">Повторите пароль
           <input id="auth-confirmation" name="confirmation" type="password" autoComplete="new-password" minLength={minRegistrationPasswordLength} maxLength={maxPasswordLength} required disabled={busy} />

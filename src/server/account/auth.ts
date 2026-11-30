@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import Database from "better-sqlite3";
-import { loginSchema, registerSchema, logoutSchema, registrationEmailDomainMessage } from "@/contracts/account-schemas";
+import { invalidEmailMessage, loginSchema, registerSchema, logoutSchema, registrationEmailDomainMessage } from "@/contracts/account-schemas";
 import { withAccountDatabase } from "./database";
 import { AccountError, accountFailure, accountJson } from "./errors";
 import { badRequest, readAccountJson } from "./request-guard";
@@ -13,10 +13,11 @@ export async function register(request: Request) {
   try {
     const parsed = registerSchema.safeParse(await readAccountJson(request));
     if (!parsed.success) {
-      if (parsed.error.issues.some((issue) => issue.path[0] === "email" && issue.code === "custom")) {
+      const emailIssue = parsed.error.issues.find((issue) => issue.path[0] === "email");
+      if (emailIssue?.message === registrationEmailDomainMessage) {
         throw new AccountError(400, "EMAIL_DOMAIN_NOT_ALLOWED", registrationEmailDomainMessage);
       }
-      throw badRequest();
+      throw badRequest(emailIssue ? invalidEmailMessage : undefined);
     }
     const { name, email, password } = parsed.data;
     consumeAttempt(email, "register");
@@ -42,7 +43,7 @@ export async function register(request: Request) {
 export async function login(request: Request) {
   try {
     const parsed = loginSchema.safeParse(await readAccountJson(request));
-    if (!parsed.success) throw badRequest();
+    if (!parsed.success) throw badRequest(parsed.error.issues.some((issue) => issue.path[0] === "email") ? invalidEmailMessage : undefined);
     const { email, password } = parsed.data;
     consumeAttempt(email, "login");
     const user = withAccountDatabase((database) => database.prepare("SELECT id, email_normalized, display_name, password_hash, created_at FROM users WHERE email_normalized = ?").get(email) as (UserRecord & { password_hash: string }) | undefined);
