@@ -8,7 +8,7 @@ export const test = base.extend({
       headers: { Origin: new URL(baseURL).origin },
       data: {
         name: "Тестовый студент",
-        email: `${randomUUID()}@example.com`,
+        email: `${randomUUID()}@gmail.com`,
         password: "Тестовая фраза для входа",
       },
     });

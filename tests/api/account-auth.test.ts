@@ -10,6 +10,7 @@ import { POST as register } from "../../src/app/api/auth/register/route";
 import { POST as login } from "../../src/app/api/auth/login/route";
 import { POST as logout } from "../../src/app/api/auth/logout/route";
 import { GET as me } from "../../src/app/api/auth/me/route";
+import { forgotPasswordSchema, registerSchema } from "../../src/contracts/account-schemas";
 import { sessionLifetime } from "../../src/server/account/sessions";
 
 vi.mock("server-only", () => ({}));
@@ -32,7 +33,7 @@ function request(action: string, body: unknown, cookie?: string, headers: Record
     body: JSON.stringify(body),
   });
 }
-const registration = (email = "katya@example.com", name = "Катя") => ({ name, email, password });
+const registration = (email = "katya@gmail.com", name = "Катя") => ({ name, email, password });
 function cookie(response: Response) { return response.headers.get("set-cookie")!.split(";")[0]; }
 const readMe = (value?: string) => me(new Request(`${origin}/api/auth/me`, { headers: value ? { Cookie: value } : {} }));
 function sql<T>(operation: (db: Database.Database) => T) {
@@ -70,10 +71,10 @@ describe("Авторизация кабинета", () => {
   });
 
   it("нормализует email, хеширует пароль и токен и возвращает только публичные данные", async () => {
-    const response = await register(request("register", registration(" KATYA@EXAMPLE.COM ")));
+    const response = await register(request("register", registration(" KATYA@GMAIL.COM ")));
     expect(response.status).toBe(201);
     const body = await response.json();
-    expect(body.user).toMatchObject({ name: "Катя", email: "katya@example.com" });
+    expect(body.user).toMatchObject({ name: "Катя", email: "katya@gmail.com" });
     expect(Object.keys(body.user).sort()).toEqual(["createdAt", "email", "id", "name"]);
     const header = response.headers.get("set-cookie")!;
     expect(header).toContain("HttpOnly"); expect(header).toContain("SameSite=lax"); expect(header).toContain("Path=/");
@@ -89,7 +90,7 @@ describe("Авторизация кабинета", () => {
   it("повторный setup сохраняет пользователя и действующую сессию", async () => {
     const response = await register(request("register", registration()));
     initializeAccountDatabase(databasePath);
-    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@example.com");
+    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@gmail.com");
   });
   it("откатывает создание пользователя, если не удалось записать сессию", async () => {
     sql((db) => db.exec("CREATE TRIGGER fail_session BEFORE INSERT ON sessions BEGIN SELECT RAISE(ABORT, 'test failure'); END"));
@@ -99,23 +100,43 @@ describe("Авторизация кабинета", () => {
   });
   it("отклоняет повторный email, короткий пароль, пустое имя и лишние поля", async () => {
     await register(request("register", registration()));
-    expect((await register(request("register", registration("KATYA@example.com")))).status).toBe(409);
+    expect((await register(request("register", registration("KATYA@gmail.com")))).status).toBe(409);
     for (const body of [{ ...registration(), password: "short" }, { ...registration(), name: " " }, { ...registration(), userId: "other" }]) {
       expect((await register(request("register", body))).status).toBe(400);
     }
   });
+  it("принимает домены трёх почтовых сервисов и отклоняет посторонние и похожие домены", async () => {
+    for (const domain of ["yandex.ru", "ya.ru", "yandex.com", "yandex.by", "yandex.kz", "mail.ru", "inbox.ru", "list.ru", "bk.ru", "internet.ru", "gmail.com", "googlemail.com"]) {
+      expect(registerSchema.safeParse(registration(`katya@${domain}`)).success).toBe(true);
+    }
+    for (const email of ["katya@example.com", "katya@gmail.com.example.org", "katya@sub.mail.ru", "katya@fakeyandex.ru"]) {
+      const rejected = await register(request("register", registration(email)));
+      expect(rejected.status).toBe(400);
+      expect(await rejected.json()).toMatchObject({ error: { code: "EMAIL_DOMAIN_NOT_ALLOWED" } });
+    }
+    expect((await register(request("register", registration("katya@yandex.ru")))).status).toBe(201);
+    expect((await register(request("register", registration("katya@inbox.ru")))).status).toBe(201);
+  });
+  it("сохраняет вход и принимает адрес при восстановлении для старого аккаунта вне списка", async () => {
+    const created = await register(request("register", registration()));
+    expect(created.status).toBe(201);
+    const email = "old-account@example.com";
+    sql((db) => db.prepare("UPDATE users SET email_normalized = ?").run(email));
+    expect((await login(request("login", { email, password }))).status).toBe(200);
+    expect(forgotPasswordSchema.safeParse({ email }).success).toBe(true);
+  });
   it("заменяет старую сессию при входе и сохраняет новую между запросами", async () => {
     const registered = await register(request("register", registration()));
     const old = cookie(registered);
-    const response = await login(request("login", { email: "KATYA@EXAMPLE.COM", password }, old));
+    const response = await login(request("login", { email: "KATYA@GMAIL.COM", password }, old));
     expect(response.status).toBe(200); expect(cookie(response)).not.toBe(old);
     expect(await readMe(old).json()).toEqual({ user: null });
-    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@example.com");
+    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@gmail.com");
   });
   it("отвечает одинаково на неизвестный email и неверный пароль", async () => {
     await register(request("register", registration()));
-    const wrong = await login(request("login", { email: "katya@example.com", password: "wrong" }));
-    const absent = await login(request("login", { email: "absent@example.com", password: "wrong" }));
+    const wrong = await login(request("login", { email: "katya@gmail.com", password: "wrong" }));
+    const absent = await login(request("login", { email: "absent@gmail.com", password: "wrong" }));
     expect(wrong.status).toBe(401); expect(absent.status).toBe(401);
     expect(await wrong.json()).toEqual(await absent.json());
     expect(wrong.headers.get("set-cookie")).toBeNull();
@@ -137,7 +158,7 @@ describe("Авторизация кабинета", () => {
   });
   it("разделяет пользователей и не отзывает чужую сессию при выходе", async () => {
     const first = await register(request("register", registration()));
-    const second = await register(request("register", registration("other@example.com", "Оля")));
+    const second = await register(request("register", registration("other@gmail.com", "Оля")));
     expect((await readMe(cookie(first)).json()).user.name).toBe("Катя");
     expect((await readMe(cookie(second)).json()).user.name).toBe("Оля");
     await logout(request("logout", {}, cookie(first)));
@@ -146,11 +167,11 @@ describe("Авторизация кабинета", () => {
   it("проверяет Origin на регистрации, входе и выходе до изменения данных", async () => {
     for (const value of ["https://other.example", "null", ""]) {
       expect((await register(request("register", registration(), undefined, { Origin: value }))).status).toBe(403);
-      expect((await login(request("login", { email: "katya@example.com", password }, undefined, { Origin: value }))).status).toBe(403);
+      expect((await login(request("login", { email: "katya@gmail.com", password }, undefined, { Origin: value }))).status).toBe(403);
     }
     const response = await register(request("register", registration()));
     expect((await logout(request("logout", {}, cookie(response), { Origin: "https://other.example" }))).status).toBe(403);
-    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@example.com");
+    expect((await readMe(cookie(response)).json()).user.email).toBe("katya@gmail.com");
   });
   it("проверяет JSON и размер запроса без доверия Content-Length", async () => {
     expect((await register(request("register", registration(), undefined, { "Content-Type": "text/plain" }))).status).toBe(415);
@@ -159,8 +180,8 @@ describe("Авторизация кабинета", () => {
     expect((await register(malformed)).status).toBe(400);
   });
   it("ограничивает повторные попытки входа и сообщает срок повтора", async () => {
-    for (let i = 0; i < 10; i++) expect((await login(request("login", { email: "absent@example.com", password: "wrong" }))).status).toBe(401);
-    const response = await login(request("login", { email: "absent@example.com", password: "wrong" }));
+    for (let i = 0; i < 10; i++) expect((await login(request("login", { email: "absent@gmail.com", password: "wrong" }))).status).toBe(401);
+    const response = await login(request("login", { email: "absent@gmail.com", password: "wrong" }));
     expect(response.status).toBe(429); expect(Number(response.headers.get("retry-after"))).toBeGreaterThan(0);
   });
   it("учитывает локальный Host при внутреннем localhost URL Next.js", async () => {

@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import Database from "better-sqlite3";
-import { loginSchema, registerSchema, logoutSchema } from "@/contracts/account-schemas";
+import { loginSchema, registerSchema, logoutSchema, registrationEmailDomainMessage } from "@/contracts/account-schemas";
 import { withAccountDatabase } from "./database";
 import { AccountError, accountFailure, accountJson } from "./errors";
 import { badRequest, readAccountJson } from "./request-guard";
@@ -12,7 +12,12 @@ import { createSession, publicUser, requestToken, revokeSession, setSessionCooki
 export async function register(request: Request) {
   try {
     const parsed = registerSchema.safeParse(await readAccountJson(request));
-    if (!parsed.success) throw badRequest();
+    if (!parsed.success) {
+      if (parsed.error.issues.some((issue) => issue.path[0] === "email" && issue.code === "custom")) {
+        throw new AccountError(400, "EMAIL_DOMAIN_NOT_ALLOWED", registrationEmailDomainMessage);
+      }
+      throw badRequest();
+    }
     const { name, email, password } = parsed.data;
     consumeAttempt(email, "register");
     const passwordHash = await hashPassword(password);
@@ -45,7 +50,11 @@ export async function login(request: Request) {
       throw new AccountError(401, "INVALID_CREDENTIALS", "Неверный email или пароль.");
     }
     clearAttempts(email);
-    const token = createSession(user.id, requestToken(request));
+    const token = createSession(user.id, requestToken(request), (database) => {
+      const current = database.prepare("SELECT 1 FROM users WHERE id = ? AND password_hash = ?")
+        .get(user.id, user.password_hash);
+      if (!current) throw new AccountError(401, "INVALID_CREDENTIALS", "Неверный email или пароль.");
+    });
     const response = accountJson({ user: publicUser(user) });
     setSessionCookie(response, request, token);
     return response;

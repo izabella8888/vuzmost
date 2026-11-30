@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { maxPasswordLength, minRegistrationPasswordLength } from "@/contracts/account-schemas";
+import {
+  isRegistrationEmailDomainAllowed, maxPasswordLength, minRegistrationPasswordLength, registrationEmailDomainMessage,
+} from "@/contracts/account-schemas";
 import { accountApi } from "@/lib/account-client";
 import { withTargetUniversity } from "@/lib/target-university";
 import styles from "./Account.module.css";
@@ -14,19 +16,28 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
   const active = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState(false);
   useEffect(() => () => active.current?.abort(), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (active.current) return;
     const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") || "");
     const password = String(form.get("password") || "");
+    const validDomain = !registering || isRegistrationEmailDomainAllowed(email);
+    setEmailError(!validDomain);
+    if (!validDomain) {
+      setError("");
+      event.currentTarget.querySelector<HTMLInputElement>("#auth-email")?.focus();
+      return;
+    }
     if (registering && password !== form.get("confirmation")) { setError("Пароли не совпадают."); return; }
     const controller = new AbortController();
     active.current = controller;
     setBusy(true); setError("");
     try {
-      const body = { email: String(form.get("email") || ""), password };
+      const body = { email, password };
       if (registering) await accountApi.register({ ...body, name: String(form.get("name") || "") }, controller.signal);
       else await accountApi.login(body, controller.signal);
       if (!controller.signal.aborted) { router.replace(targetUniversity ? withTargetUniversity("/compare", targetUniversity) : "/account"); router.refresh(); }
@@ -51,13 +62,16 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
           <input id="auth-name" name="name" autoComplete="name" maxLength={80} required disabled={busy} />
         </label>}
         <label className={styles.field} htmlFor="auth-email">Email
-          <input id="auth-email" name="email" type="email" autoComplete="username" maxLength={254} required disabled={busy} />
-          {registering && <span className={styles.hint}>Используется для входа. Письмо с подтверждением не требуется.</span>}
+          <input id="auth-email" name="email" type="email" autoComplete="username" maxLength={254} required disabled={busy}
+            aria-invalid={emailError || undefined} aria-describedby={registering ? "auth-email-hint" : undefined}
+            onChange={() => setEmailError(false)} />
+          {registering && <span id="auth-email-hint" className={emailError ? styles.error : styles.hint}
+            role={emailError ? "alert" : undefined}>{registrationEmailDomainMessage}</span>}
         </label>
         <label className={styles.field} htmlFor="auth-password">Пароль
           <input id="auth-password" name="password" type="password" autoComplete={registering ? "new-password" : "current-password"}
             minLength={registering ? minRegistrationPasswordLength : 1} maxLength={maxPasswordLength} required disabled={busy} aria-describedby={registering ? "password-hint" : undefined} />
-          {registering && <span id="password-hint" className={styles.hint}>Минимум {minRegistrationPasswordLength} символов.</span>}
+          {registering && <span id="password-hint" className={styles.hint}>От {minRegistrationPasswordLength} до {maxPasswordLength} символов. Можно использовать длинную фразу.</span>}
         </label>
         {registering && <label className={styles.field} htmlFor="auth-confirmation">Повторите пароль
           <input id="auth-confirmation" name="confirmation" type="password" autoComplete="new-password" minLength={minRegistrationPasswordLength} maxLength={maxPasswordLength} required disabled={busy} />
@@ -66,6 +80,7 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
         <button className={styles.button} disabled={busy}>{busy ? "Подождите…" : registering ? "Создать аккаунт" : "Войти"}</button>
         {busy && <span role="status" className={styles.hint}>{registering ? "Создаём аккаунт…" : "Проверяем данные…"}</span>}
       </form>
+      {!registering && <p className={styles.switch}><Link href={withTargetUniversity("/forgot-password", targetUniversity)}>Забыли пароль?</Link></p>}
       <p className={styles.switch}>{registering ? "Уже есть аккаунт? " : "Пока нет аккаунта? "}<Link href={withTargetUniversity(registering ? "/login" : "/register", targetUniversity)}>{registering ? "Войти" : "Зарегистрироваться"}</Link></p>
     </section>
   </div>;

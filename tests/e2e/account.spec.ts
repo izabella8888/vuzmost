@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 test("регистрация, обновление, выход, защита кабинета и повторный вход", async ({ page }) => {
-  const email = `student-${Date.now()}@example.com`;
-  const password = "Test2468";
+  const email = `student-${Date.now()}@gmail.com`;
+  const password = "My demo passphrase 2026";
   const home = await page.goto("/");
   expect(home?.status()).toBe(200);
   await expect(page).toHaveURL(/\/$/);
@@ -22,11 +22,15 @@ test("регистрация, обновление, выход, защита к�
   await page.goto("/account");
   await expect(page).toHaveURL(/\/login$/);
   await page.getByRole("link", { name: "Зарегистрироваться", exact: true }).click();
-  await expect(page.getByText("Минимум 8 символов.")).toBeVisible();
+  await expect(page.getByText("От 8 до 128 символов.", { exact: false })).toBeVisible();
   await page.locator("#auth-name").fill("Студентка");
-  await page.locator("#auth-email").fill(email);
+  await page.locator("#auth-email").fill("student@example.com");
   await page.locator("#auth-password").fill(password);
   await page.locator("#auth-confirmation").fill(password);
+  await page.getByRole("button", { name: "Создать аккаунт" }).click();
+  await expect(page.getByRole("alert")).toHaveText("Для регистрации используйте почту Яндекса, Mail.ru или Gmail.");
+  await expect(page.locator("#auth-email")).toBeFocused();
+  await page.locator("#auth-email").fill(email);
   await page.getByRole("button", { name: "Создать аккаунт" }).click();
   await expect(page).toHaveURL(/\/account$/);
   await expect(page.getByRole("heading", { name: "Здравствуйте, Студентка!" })).toBeVisible();
@@ -41,7 +45,7 @@ test("регистрация, обновление, выход, защита к�
   await page.locator("#auth-email").fill(email);
   await page.locator("#auth-password").fill("incorrect");
   await page.getByRole("button", { name: "Войти", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Вход" }).getByRole("alert")).toHaveText("Неверный email или пароль.");
+  await expect(page.getByRole("alert")).toHaveText("Неверный email или пароль.");
   await page.locator("#auth-password").fill(password);
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await expect(page).toHaveURL(/\/account$/);
@@ -68,7 +72,7 @@ test("гость читает факт и после регистрации от
   await page.getByRole("link", { name: "Зарегистрироваться" }).click();
   await expect(page).toHaveURL(/\/register\?targetUniversity=mgimo$/);
   await page.locator("#auth-name").fill("Студентка");
-  await page.locator("#auth-email").fill(`facts-${Date.now()}@example.com`);
+  await page.locator("#auth-email").fill(`facts-${Date.now()}@gmail.com`);
   await page.locator("#auth-password").fill("My demo passphrase 2026");
   await page.locator("#auth-confirmation").fill("My demo passphrase 2026");
   await page.getByRole("button", { name: "Создать аккаунт" }).click();

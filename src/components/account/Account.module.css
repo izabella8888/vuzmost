@@ -30,3 +30,7 @@
 .historyLink { display: grid; gap: 4px; line-height: 1.4; text-underline-offset: 3px; }
 .historyLink strong { color: var(--text); margin-right: 4px; }
 .historyLink:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.resetLink { justify-self: start; padding: 4px 0; color: var(--accent); background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.resetLink:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.resetLink:disabled { opacity: .6; cursor: wait; }

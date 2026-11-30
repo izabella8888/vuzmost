@@ -145,7 +145,7 @@ describe("POST /api/comparisons", () => {
     };
     const registration = await register(new Request("http://localhost/api/auth/register", {
       method: "POST", headers: { Origin: "http://localhost", "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "Студентка", email: "transfer-check@example.com", password: "Пароль для контрольного сравнения" }),
+      body: JSON.stringify({ name: "Студентка", email: "transfer-check@gmail.com", password: "Пароль для контрольного сравнения" }),
     }));
     expect(registration.status).toBe(201);
     const cookie = registration.headers.get("set-cookie")!.split(";")[0];
@@ -180,8 +180,8 @@ describe("POST /api/comparisons", () => {
       expect(response.status).toBe(201);
       return { cookie: response.headers.get("set-cookie")!.split(";")[0], id: (await response.json()).user.id as string };
     };
-    const owner = await makeAccount("owner@example.com");
-    const other = await makeAccount("other@example.com");
+    const owner = await makeAccount("owner@gmail.com");
+    const other = await makeAccount("other@gmail.com");
     const report = comparisonResponseSchema.parse(await (await compare(payload, owner.cookie)).json());
     expect(listComparisons(owner.id)).toHaveLength(1);
     expect(listComparisons(other.id)).toHaveLength(0);
