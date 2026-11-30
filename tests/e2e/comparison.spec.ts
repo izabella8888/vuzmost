@@ -3,12 +3,15 @@ import { test } from "./signed-in";
 import plans from "../../data/demo-catalog.json";
 import type { ComparisonRequest, ComparisonResponse } from "../../src/contracts/schemas";
 
-async function selectPlans(page: Page) {
+async function selectPlans(page: Page, withPlanLinks = false) {
   await page.route("**/api/universities", (route) => route.fulfill({ json: { items: plans.map((plan) => plan.university) } }));
   await page.route("**/api/programs?**", (route) => route.fulfill({ json: { items: plans.filter((plan) => plan.university.id === new URL(route.request().url()).searchParams.get("universityId")).map((plan) => plan.program) } }));
   await page.route("**/api/programs/*", (route) => {
     const plan = plans.find((plan) => route.request().url().endsWith(plan.program.id))!;
-    return route.fulfill({ json: { program: plan.program, courses: plan.courses } });
+    const program = withPlanLinks
+      ? { ...plan.program, dataKind: "official", sourceUrl: `https://example.com/${plan.program.id}.pdf` }
+      : plan.program;
+    return route.fulfill({ json: { program, courses: plan.courses } });
   });
   await page.goto("/compare");
   await page.locator("#source-university").selectOption("uni-a");
@@ -30,7 +33,7 @@ test("режим с ИИ отправляется явно, локальный �
     requestedMode = route.request().postDataJSON().mode;
     return route.fulfill({ json: { ...response, mode: "local_fallback" } });
   });
-  await selectPlans(page);
+  await selectPlans(page, true);
   await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
   await page.getByRole("button", { name: "К расчёту" }).click();
   await expect(page.getByRole("radio", { name: /^Локально/ })).toBeChecked();
@@ -38,6 +41,10 @@ test("режим с ИИ отправляется явно, локальный �
   await expect(page.getByText(/отправляются в GigaChat/)).toBeVisible();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
   await expect(page.getByText(/Показано локальное сравнение/)).toBeVisible();
+  const planLinks = page.getByRole("link", { name: /^Учебный план:/ });
+  await expect(planLinks).toHaveCount(2);
+  await expect(planLinks.nth(0)).toHaveAttribute("href", "https://example.com/program-a.pdf");
+  await expect(planLinks.nth(1)).toHaveAttribute("href", "https://example.com/program-b.pdf");
   expect(requestedMode).toBe("hybrid");
 });
 

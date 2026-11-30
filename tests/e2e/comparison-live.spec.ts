@@ -57,6 +57,9 @@ test("весь сценарий через SQLite: ручной ввод, отч
   const review = report.getByRole("region", { name: /Что уточнить по найденным дисциплинам/ });
   await expect(review).toContainText("Введение в программирование");
   await expect(review).toContainText("Нет данных о часах в пройденной дисциплине");
+  const candidates = report.getByRole("region", { name: /Кандидаты на перезачёт/ });
+  await expect(candidates).toContainText("Математический анализ");
+  await expect(candidates).toContainText("144 из 144");
   await page.getByText("Все соответствия и расчёт часов", { exact: true }).click();
   await expect(report.getByRole("row")).toHaveCount(4);
   const math = report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Математический анализ/ }) });
@@ -70,6 +73,7 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
   await page.getByRole("group", { name: "С какого семестра хочешь начать в новом вузе?" }).getByRole("radio", { name: "3", exact: true }).check();
+  await expect(page.getByText("Проверим предметы новой программы за семестры 1–2.")).toBeVisible();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(report).toHaveCount(0);
   await page.getByRole("button", { name: "К расчёту" }).click();

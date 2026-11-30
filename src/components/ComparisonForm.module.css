@@ -119,6 +119,7 @@
 .reportRoute dt { display: flex; flex-wrap: wrap; gap: 4px 8px; font-weight: 700; font-size: .8rem; }
 .reportRoute dt span { color: var(--muted); font-weight: 400; }
 .reportRoute dd { margin: 4px 0 0; font-size: .875rem; line-height: 1.35; }
+.planLink { display: block; width: fit-content; margin-top: 6px; color: var(--accent); }
 
 .overview { margin: 12px 0 16px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); }
 .overviewHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
@@ -135,13 +136,15 @@
 
 .reportNext { display: grid; gap: 12px; }
 .reportNext:has(> section + section) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
-.debtBlock, .reviewBlock { padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
-.debtBlock h3, .reviewBlock h3 { margin: 0 0 8px; font-size: .95rem; }
-.debtBlock h3 span, .reviewBlock h3 span { margin-left: 5px; color: var(--muted); font-size: .875rem; }
+.reportNext > section { padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.reportNext h3 { margin: 0 0 8px; font-size: .95rem; }
+.reportNext h3 span { margin-left: 5px; color: var(--muted); font-size: .875rem; }
+.reportNext > .matchBlock { border-inline-start: 3px solid var(--chart-match); }
 .actionList { list-style: none; padding: 0; margin: 0; }
 .actionList li { border-top: 1px solid var(--border); padding: 7px 0; font-size: .875rem; }
 .debtBlock li { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
 .actionList :is(span, p) { color: var(--muted); }
+.actionList small { display: block; color: var(--muted); }
 .actionList p { margin: 3px 0 0; }
 .actionMore > summary { cursor: pointer; color: var(--accent); font-weight: 700; }
 .actionMore > summary { margin-block: 6px; font-size: .875rem; }

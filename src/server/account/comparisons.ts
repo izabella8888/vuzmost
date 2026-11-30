@@ -34,6 +34,8 @@ export function readComparison(userId: string, id: string) {
   const payload = comparisonRequestSchema.parse(JSON.parse(entry.payload));
   return {
     result: comparisonResponseSchema.parse(JSON.parse(entry.report)),
+    sourceProgramId: payload.sourceProgramId,
+    targetProgramId: payload.targetProgramId,
     context: { source: entry.source, target: entry.target, semester: payload.targetSemester,
       sourceSemester: payload.sourceSemester, requestedMode: payload.mode, completedCount: payload.completedCourses.length, demo: Boolean(entry.demo), partial: Boolean(entry.partial) },
   };

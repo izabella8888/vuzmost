@@ -20,6 +20,12 @@ const signed = (value: number) => value > 0 ? `+${value}` : String(value);
 type Row = ComparisonResponse["rows"][number];
 const previewLimit = 3;
 
+function knownWorkload({ match, target }: Row) {
+  if (!match || match.hours === null || target.hours === null) return "";
+  if (match.hours > target.hours) return `Пройдено ${match.hours} акад. ч., по плану ${target.hours}.`;
+  return `${match.hours} из ${target.hours} акад. ч.`;
+}
+
 function reviewAction({ target, match, warnings }: Row) {
   if (!match) return "Подходящий пройденный предмет уже учтён в другой строке. Уточните, какую дисциплину им можно закрыть.";
   if (target.hours === null || match.hours === null) {
@@ -29,46 +35,52 @@ function reviewAction({ target, match, warnings }: Row) {
   }
   const deficit = target.hours - match.hours;
   if (deficit > 0) {
-    return `Пройдено ${match.hours} из ${target.hours} ак. ч. Уточните, можно ли закрыть разницу в ${deficit} ак. ч.`;
+    return `Можно ли закрыть разницу в ${deficit} акад. ч.? Если да, то как?`;
   }
   if (warnings.includes(fullCourseTopicsWarning)) {
-    return "Часов хватает. Для оценки нужна разбивка тем по семестрам.";
+    return "Какие темы нужно подтвердить за выбранные семестры?";
   }
-  const workload = `${match.hours} / ${target.hours} ак. ч. (пройдено / план).`;
   const missingTopics = warnings.find((text) => text.endsWith("темы не указаны."));
   if (missingTopics) {
-    return `${workload} ${missingTopics} Запросите рабочие программы дисциплин.`;
+    return `${missingTopics} Можно ли зачесть предмет после сверки рабочих программ?`;
   }
   const topicGap = warnings.find((text) => text.startsWith("Темы, покрытие которых не подтверждено"));
-  if (topicGap) return `${topicGap} Сверьте их по рабочим программам.`;
+  if (topicGap) return `${topicGap} Можно ли подтвердить их по рабочей программе?`;
   if (warnings.includes("Среди указанных тем совпадений не найдено.")) {
-    return `${workload} Совпадений по темам не найдено. Сверьте содержание по рабочим программам.`;
+    return "Система не нашла одинаковых тем. Совпадает ли содержание по рабочим программам?";
   }
-  return `${workload} Сверьте темы по рабочим программам дисциплин.`;
+  return "Подходит ли содержание пройденного предмета для перезачёта?";
 }
 
-function ReportRoute({ source, target, sourceSemester, semester }: Props["context"]) {
+function ReportRoute({ source, target, sourceUrl, targetUrl, sourceSemester, semester }: Props["context"]) {
   const plans = [
-    { label: "Откуда", name: source, end: sourceSemester },
-    { label: "Куда", name: target, end: semester },
+    { label: "Откуда", name: source, end: sourceSemester, url: sourceUrl },
+    { label: "Куда", name: target, end: semester, url: targetUrl },
   ];
   return <dl className={styles.reportRoute} aria-label="Программы и периоды сравнения">
-    {plans.map(({ label, name, end }) => <div key={label}>
+    {plans.map(({ label, name, end, url }) => <div key={label}>
       <dt>{label}<span>{end === undefined ? "Период не указан" : end === 1 ? "1-й семестр" : `семестры 1–${end}`}</span></dt>
-      <dd>{name}</dd>
+      <dd>{name}
+        {url && /^https?:\/\//i.test(url) && <a className={styles.planLink} href={url} target="_blank" rel="noreferrer"
+          aria-label={`Учебный план: ${name}`}>Учебный план ↗</a>}
+      </dd>
     </div>)}
   </dl>;
 }
 
-function ActionList({ rows, extraLabel, review }: { rows: Row[]; extraLabel: string; review?: boolean }) {
+function ActionList({ rows, extraLabel }: { rows: Row[]; extraLabel: string }) {
   function list(items: Row[]) {
-    return <ul className={styles.actionList}>{items.map((row) => <li key={row.target.id}>
-      <strong>{row.target.name}</strong>
-      {review ? <>
-        {row.match && row.match.name !== row.target.name && <small>Пройдено · {row.match.name}</small>}
-        <p>{reviewAction(row)}</p>
-      </> : <span>{row.target.semester}-й семестр</span>}
-    </li>)}</ul>;
+    return <ul className={styles.actionList}>{items.map((row) => {
+      const workload = knownWorkload(row);
+      return <li key={row.target.id}>
+        <strong>{row.target.name}</strong>
+        {row.category !== "not_found" ? <>
+          {row.match && row.match.name !== row.target.name && <small>Пройдено · {row.match.name}</small>}
+          {workload && <p>{workload}</p>}
+          {row.category === "review_required" && <p>{reviewAction(row)}</p>}
+        </> : <span>{row.target.semester}-й семестр</span>}
+      </li>;
+    })}</ul>;
   }
   return <>
     {list(rows.slice(0, previewLimit))}
@@ -83,7 +95,7 @@ type Props = {
   result: ComparisonResponse;
   headingRef?: Ref<HTMLHeadingElement>;
   onBack?: () => void;
-  context: { source: string; target: string; semester: number; sourceSemester?: number; requestedMode?: "local" | "hybrid"; completedCount?: number; demo: boolean; partial: boolean };
+  context: { source: string; target: string; sourceUrl?: string | null; targetUrl?: string | null; semester: number; sourceSemester?: number; requestedMode?: "local" | "hybrid"; completedCount?: number; demo: boolean; partial: boolean };
 };
 
 export default function ComparisonResults({ result, headingRef, context, onBack }: Props) {
@@ -92,6 +104,7 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
 
   const missing = result.rows.filter((row) => row.category === "not_found").sort((a, b) => a.target.semester - b.target.semester);
   const review = result.rows.filter((row) => row.category === "review_required");
+  const candidates = result.rows.filter((row) => row.category === "possible_match");
   const noCompleted = context.completedCount === 0;
   return <section className={`${styles.section} ${styles.report}`} aria-labelledby="results-title">
     <div className={styles.reportActions}>
@@ -105,13 +118,17 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
     {noCompleted && result.rows.length > 0 && <p className={styles.draft}>Вы не отметили пройденные предметы. Сейчас у всех дисциплин принимающего плана статус «Без пары». Отметьте изученные предметы, чтобы оценить вероятные досдачи.</p>}
     {!result.rows.length && <p className={styles.hint}>В каталоге нет дисциплин принимающей программы за выбранный период.</p>}
     <div className={styles.reportNext}>
+      {candidates.length > 0 && <section className={styles.matchBlock} aria-labelledby="match-title">
+        <h3 id="match-title">Кандидаты на перезачёт <span>{candidates.length}</span></h3>
+        <ActionList rows={candidates} extraLabel="Показать остальных кандидатов" />
+      </section>}
+      {review.length > 0 && <section aria-labelledby="review-title">
+        <h3 id="review-title">Что уточнить по найденным дисциплинам <span>{review.length}</span></h3>
+        <ActionList rows={review} extraLabel="Показать остальные уточнения" />
+      </section>}
       {!noCompleted && missing.length > 0 && <section className={styles.debtBlock} aria-labelledby="debt-title">
         <h3 id="debt-title">Что, скорее всего, придётся досдать <span>{missing.length}</span></h3>
         <ActionList rows={missing} extraLabel="Показать остальные дисциплины без пары" />
-      </section>}
-      {review.length > 0 && <section className={styles.reviewBlock} aria-labelledby="review-title">
-        <h3 id="review-title">Что уточнить по найденным дисциплинам <span>{review.length}</span></h3>
-        <ActionList rows={review} extraLabel="Показать остальные уточнения" review />
       </section>}
     </div>
     {result.rows.length > 0 && <p className={styles.hint}>Решение о перезачёте и досдаче принимает вуз.</p>}

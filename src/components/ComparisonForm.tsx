@@ -26,7 +26,7 @@ function SemesterPicker({ name, title, hint, max, value, lastLabel, onChange }: 
 }) {
   return <fieldset className={styles.periodCard} aria-describedby={`${name}-hint`}>
     <legend>{title}</legend>
-    <p id={`${name}-hint`} className={styles.hint}>{hint}</p>
+    <p id={`${name}-hint`} className={styles.hint} aria-live="polite">{hint}</p>
     <div className={styles.semesterChoices}>{Array.from({ length: max }, (_, index) => {
       const semester = index + 1;
       return <label key={semester}>
@@ -126,6 +126,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       onBack={() => { invalidate(); goTo("courses"); }}
       context={{ source: `${sourceUniversity} · ${source.program.name} (${source.program.curriculumYear})`,
         target: `${targetUniversity} · ${target.program.name} (${target.program.curriculumYear})`,
+        sourceUrl: source.program.sourceUrl, targetUrl: target.program.sourceUrl,
         semester: targetSemester, sourceSemester, requestedMode: mode, completedCount: payload.completedCourses.length, demo: source.program.dataKind === "demo" || target.program.dataKind === "demo",
         partial: source.program.dataKind === "official" || target.program.dataKind === "official" }} />;
   }
@@ -150,7 +151,9 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
           setShowAll(false);
         }} />
       {target && <SemesterPicker name="target-period" title="С какого семестра хочешь начать в новом вузе?"
-        hint={targetSemester === 0 ? "Перед первым семестром в новой программе ещё нет предметов для сравнения." : "Сравним предметы, которые в новой программе идут до выбранного семестра."}
+        hint={targetSemester === 0 ? "Перед первым семестром в новой программе ещё нет предметов для сравнения."
+          : targetSemester === 1 ? "Проверим предметы за первый семестр новой программы."
+            : `Проверим предметы новой программы за семестры 1–${targetSemester}.`}
         max={target.program.maxSemester + 1} value={targetSemester + 1} lastLabel="Весь план"
         onChange={(value) => { invalidate(); setSemester(value - 1); }} />}
     </div>}
