@@ -15,7 +15,7 @@ const categoryNames = {
   not_found: "Соответствие не найдено",
 };
 
-export default function ReportAssistant({ context }: { context: string }) {
+export default function ReportAssistant({ context, exampleCourse }: { context: string; exampleCourse?: string }) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<ReportAnswer | null>(null);
   const [error, setError] = useState("");
@@ -51,7 +51,7 @@ export default function ReportAssistant({ context }: { context: string }) {
     <form onSubmit={ask} className={styles.assistantForm}>
       <label htmlFor="assistant-question">Вопрос о дисциплине</label>
       <textarea id="assistant-question" rows={2} maxLength={500} value={question} disabled={loading}
-        placeholder="Почему линейная алгебра требует проверки?"
+        placeholder={exampleCourse ? `Что указано в отчёте по дисциплине «${exampleCourse}»?` : "Укажите название дисциплины из отчёта"}
         onChange={(event) => setQuestion(event.target.value)} />
       <button className={styles.primary} disabled={!question.trim() || loading}>
         {loading ? "Готовим ответ…" : "Спросить помощника"}

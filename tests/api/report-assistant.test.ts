@@ -23,9 +23,9 @@ const report: ComparisonResponse = {
   summary: { total: 1, review_required: 1, possible_match: 0, not_found: 0 },
 };
 
-function question(context: string) {
+function question(context: string, text = "Почему линейная алгебра требует проверки?") {
   return POST(new Request("http://localhost/api/comparisons/assistant", {
-    method: "POST", body: JSON.stringify({ context, question: "Почему линейная алгебра требует проверки?" }),
+    method: "POST", body: JSON.stringify({ context, question: text }),
   }));
 }
 
@@ -79,9 +79,29 @@ describe("Агент отчёта", () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
       .mockResolvedValueOnce(call("get_report_row", "other-course"));
     vi.stubGlobal("fetch", fetchMock);
-    const response = await question(context);
-    expect(await response.json()).toMatchObject({ tools: [], facts: [] });
+    const response = await question(context, "Методология научного познания");
+    expect(await response.json()).toMatchObject({
+      answer: expect.stringContaining("«Линейная алгебра»"), tools: [], facts: [],
+    });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("читает строку через MCP по короткому названию, если модель не вызвала функцию", async () => {
+    vi.stubEnv("GIGACHAT_CREDENTIALS", credentials);
+    const combined = { ...target, name: "Линейная алгебра и аналитическая геометрия" };
+    const combinedReport = { ...report, rows: [{ ...report.rows[0], target: combined, match: null }] };
+    const context = addReportContext(combinedReport, [combined], [], credentials).assistantContext!;
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
+      .mockResolvedValueOnce(Response.json({ choices: [{ finish_reason: "stop", message: { content: "" } }] })));
+
+    const response = await question(context, "линейная алгебра");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      answer: expect.stringContaining(combined.name),
+      facts: [{ name: combined.name }],
+      mcp: { calls: [{ name: "get_report_row", courseId: combined.id }] },
+    });
   });
 
   it("отклоняет подделанный и просроченный отчёт до обращения к модели", async () => {

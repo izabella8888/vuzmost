@@ -31,10 +31,16 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(report).toContainText("Найдено пар: 2 из 3");
   const printTable = report.getByRole("table", { name: "Дисциплины и разница в академических часах" });
   const tableToggle = report.getByRole("button", { name: "Все соответствия и расчёт часов" });
+  const chart = report.getByRole("region", { name: "Итоги по дисциплинам" });
+  const diagram = chart.getByRole("img", { name: /Диаграмма результатов: 33,3\s*% дисциплин без пары/ });
+  await expect(diagram).toContainText("вероятные досдачи");
+  await expect(chart).toContainText("1 из 3 дисциплин принимающего плана");
   await expect(printTable).toBeHidden();
   await expect(tableToggle).toHaveAttribute("aria-expanded", "false");
   await page.emulateMedia({ media: "print" });
   await expect(printTable).toBeVisible();
+  await expect(diagram.locator("svg")).toBeVisible();
+  await expect(diagram.locator("circle")).toHaveCount(3);
   await expect(printTable.getByRole("row")).toHaveCount(4);
   await page.emulateMedia({ media: "screen" });
   await expect(printTable).toBeHidden();
@@ -46,11 +52,11 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(printTable).toBeVisible();
   await tableToggle.click();
 
-  const chart = report.getByRole("region", { name: "Итоги по дисциплинам" });
-  await expect(chart.getByRole("img", { name: /Диаграмма результатов: 33,3\s*% дисциплин без пары/ })).toBeVisible();
+  await expect(diagram).toBeVisible();
   for (const category of ["Без пары", "Нужно уточнить", "Кандидаты на перезачёт"]) {
     const legendRow = chart.locator("dl > div").filter({ hasText: category });
-    await expect(legendRow.locator("dd")).toHaveText("1");
+    await expect(legendRow.locator("dd strong")).toHaveText("1");
+    await expect(legendRow.locator("dd span")).toHaveText(/33,3\s*%/);
   }
   const debt = report.getByRole("region", { name: /придётся досдать/ });
   await expect(debt).toContainText("Дискретные структуры");
@@ -90,6 +96,7 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(report.getByRole("cell", { name: "Без пары", exact: true })).toHaveCount(6);
   await expect(chart).toContainText("Найдено пар: 0 из 6");
   await expect(chart.getByRole("img", { name: /Диаграмма результатов: 100\s*% дисциплин без пары/ })).toBeVisible();
+  await expect(chart.getByText("вероятные досдачи")).toHaveCount(0);
   await expect(debt).toHaveCount(0);
   await expect(report.getByText(/Вы не отметили пройденные предметы/)).toBeVisible();
   await page.getByRole("button", { name: "К дисциплинам" }).click();

@@ -113,7 +113,7 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
     </div>
     <h2 id="results-title" tabIndex={-1} ref={headingRef}>Результаты сравнения</h2>
     <ReportRoute {...context} />
-    <TransferOverview summary={result.summary} pairedCount={result.rows.filter(({ match }) => match !== null).length} />
+    <TransferOverview summary={result.summary} pairedCount={result.rows.filter(({ match }) => match !== null).length} noCompleted={noCompleted} />
     {context.demo && <p className={styles.draft}>Демонстрационный расчёт. В сравнении есть вымышленный план.</p>}
     {noCompleted && result.rows.length > 0 && <p className={styles.draft}>Вы не отметили пройденные предметы. Сейчас у всех дисциплин принимающего плана статус «Без пары». Отметьте изученные предметы, чтобы оценить вероятные досдачи.</p>}
     {!result.rows.length && <p className={styles.hint}>В каталоге нет дисциплин принимающей программы за выбранный период.</p>}
@@ -170,6 +170,6 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
       </div>
     </div>
     <TransferQuestions missing={noCompleted ? [] : missing} review={review} />
-    {result.assistantContext && <ReportAssistant key={result.assistantContext} context={result.assistantContext} />}
+    {result.assistantContext && <ReportAssistant key={result.assistantContext} context={result.assistantContext} exampleCourse={result.rows[0]?.target.name} />}
   </section>;
 }
