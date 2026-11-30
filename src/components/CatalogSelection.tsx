@@ -43,7 +43,7 @@ export default function CatalogSelection({ initialTargetUniversityId }: { initia
     <section hidden={editing} className={styles.section} aria-labelledby="catalog-title">
       <div className={styles.heading}>
         <h2 id="catalog-title" tabIndex={-1} ref={catalogHeading}>Выберите программы для перевода</h2>
-        <p>Сравните программы московских вузов. В начале списка — вузы по рейтингу RAEX-100 за 2026 год.</p>
+        <p>Сравните программы московских вузов.</p>
       </div>
       <div aria-live="polite">
         {state.status === "loading" && <p role="status" className={styles.notice}>Загружаем каталог университетов…</p>}
