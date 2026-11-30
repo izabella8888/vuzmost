@@ -16,31 +16,24 @@ type ResultState = { signature: string } & (
 
 type Step = "period" | "courses" | "mode";
 const steps: { id: Step; label: string; title: string; hint: string }[] = [
-  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Укажите период отдельно для каждого вуза. Один и тот же предмет может идти в разных семестрах. ВузМост возьмёт дисциплины с первого семестра до выбранного включительно." },
+  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Для каждой программы ВузМост возьмёт дисциплины с первого семестра по выбранный включительно." },
   { id: "courses", label: "Дисциплины", title: "Что вы уже изучили?", hint: "Отметьте сданные предметы. ВузМост будет искать соответствия именно среди них." },
   { id: "mode", label: "Расчёт", title: "Как искать совпадения?", hint: "В отчёте будет предварительный список предметов к досдаче и вопросов для учебного отдела." },
 ];
 
-function SemesterPicker({ name, title, details, value, onChange }: {
-  name: string; title: string; details: ProgramDetails; value: number; onChange: (value: number) => void;
+function SemesterPicker({ name, title, hint, max, value, onChange }: {
+  name: string; title: string; hint: string; max: number; value: number; onChange: (value: number) => void;
 }) {
-  const { program, courses } = details;
-  const periodCourses = program.dataKind === "official" ? courses.flatMap((course) => courseThrough(course, value) ?? []) : null;
-  return <fieldset className={styles.periodCard} aria-describedby={periodCourses ? `${name}-hint ${name}-coverage` : `${name}-hint`}>
+  return <fieldset className={styles.periodCard} aria-describedby={`${name}-hint`}>
     <legend>{title}</legend>
-    <p id={`${name}-hint`} className={styles.hint}>{program.name}</p>
-    <div className={styles.semesterChoices}>{Array.from({ length: program.maxSemester }, (_, index) => {
+    <p id={`${name}-hint`} className={styles.hint}>{hint}</p>
+    <div className={styles.semesterChoices}>{Array.from({ length: max }, (_, index) => {
       const semester = index + 1;
       return <label key={semester}>
         <input type="radio" name={name} value={semester} checked={semester === value} onChange={() => onChange(semester)} />
         <span>{semester}</span>
       </label>;
     })}</div>
-    {periodCourses && <p id={`${name}-coverage`} className={styles.hint} aria-live="polite">
-      {periodCourses.length
-        ? `В каталоге за период: ${periodCourses.length} дисциплин. Подтверждены часы для ${periodCourses.filter(({ hours }) => hours !== null).length}, темы — для ${periodCourses.filter(({ topics }) => topics.length > 0).length}.`
-        : "За выбранный период в каталоге пока нет дисциплин."}
-    </p>}
   </fieldset>;
 }
 
@@ -71,6 +64,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
   const listedCourses = showAll ? filteredCourses : filteredCourses.slice(0, 12);
   const activeStep = steps.findIndex(({ id }) => id === step);
   const activeSelection = selected.filter((id) => visibleIds.has(id));
+  const completedCount = activeSelection.length + manual.length;
   const payload: ComparisonRequest = {
     sourceProgramId: source.program.id, targetProgramId: target?.program.id ?? "",
     targetSemester, sourceSemester, mode,
@@ -112,20 +106,18 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
   }
 
   async function compare() {
-    if (!target || hasDraft) return;
+    if (!target || hasDraft || (controller.current && !controller.current.signal.aborted)) return;
     setCancelled(false);
-    controller.current?.abort();
     const requestController = new AbortController();
     controller.current = requestController;
-    requestController.signal.addEventListener("abort", () => {
-      setResult((previous) => previous?.signature === signature ? null : previous);
-    }, { once: true });
     setResult({ signature, status: "loading" });
     try {
       const data = await catalogApi.compare(payload, requestController.signal, true);
       if (!requestController.signal.aborted) setResult({ signature, status: "ready", data });
     } catch (error) {
       if (!requestController.signal.aborted) setResult({ signature, status: "error", message: error instanceof Error ? error.message : "Не удалось сравнить дисциплины." });
+    } finally {
+      if (controller.current === requestController) controller.current = null;
     }
   }
 
@@ -150,19 +142,20 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       <p>{steps[activeStep].hint}</p>
     </div>
     {step === "period" && <div className={styles.periodGrid}>
-      <SemesterPicker name="source-period" title="По какой семестр вы уже учились?" details={source}
-        value={sourceSemester} onChange={(value) => {
+      <SemesterPicker name="source-period" title="Какой семестр вы уже закончили?" hint={`${source.program.name}. Этот период определяет список пройденных предметов.`}
+        max={source.program.maxSemester} value={sourceSemester} onChange={(value) => {
           invalidate();
           setSourceSemester(value);
           setFilter("");
           setShowAll(false);
         }} />
-      {target && <SemesterPicker name="target-period" title="По какой семестр смотреть новый план?" details={target}
-        value={targetSemester} onChange={(value) => { invalidate(); setSemester(value); }} />}
+      {target && <SemesterPicker name="target-period" title="До какого семестра сравнить принимающий план?" hint={`${target.program.name}. Дисциплины за этот период попадут в отчёт.`}
+        max={target.program.maxSemester} value={targetSemester} onChange={(value) => { invalidate(); setSemester(value); }} />}
     </div>}
     {step === "courses" && <>
     <fieldset className={styles.fieldset}>
       <legend>Предметы за выбранный период</legend>
+      <p className={styles.courseSelection} role="status">До {sourceSemester}-го семестра включительно · отмечено {activeSelection.length} из {visibleCourses.length}{manual.length > 0 && ` · вручную добавлено ${manual.length}`}</p>
       <div className={styles.courseTools}>
         {visibleCourses.length > 12 &&
           <label>Найти предмет<input type="search" value={filter} onChange={(event) => {
@@ -190,11 +183,12 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
     <form onSubmit={addManual} className={styles.manual}>
 
       <div className={styles.fields}>
-        <label>Название дисциплины<input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Например, введение в программирование" /></label>
+        <label>Название дисциплины<input required aria-describedby={hasDraft ? "manual-guidance manual-draft" : "manual-guidance"} value={name} onChange={(event) => setName(event.target.value)} placeholder="Например, введение в программирование" /></label>
         <label>Академические часы<input type="number" min="1" step="1" value={hours} onChange={(event) => setHours(event.target.value)} placeholder="Если известны" /></label>
       </div>
       <label>Темы — каждая с новой строки<textarea rows={3} value={topics} onChange={(event) => setTopics(event.target.value)} placeholder={"Переменные\nУсловные операторы\nЦиклы"} /></label>
-      <p className={styles.hint}>Часы помогают сравнить нагрузку, а темы — содержание. Оставьте поля пустыми, если этих данных нет.</p>
+      <p id="manual-guidance" className={styles.hint}>Обязательно только название. Часы и темы можно оставить пустыми.</p>
+      {hasDraft && manualOpen && <p id="manual-draft" role="status" className={styles.draft}>Предмет в ручном вводе ещё не добавлен. Добавьте его или очистите поля, чтобы продолжить.</p>}
       {inputError && <p role="alert" className={styles.error}>{inputError}</p>}
       <button type="submit" className={styles.secondary}>Добавить дисциплину</button>
       {hasDraft && <button type="button" className={styles.secondary} onClick={() => { setName(""); setHours(""); setTopics(""); setInputError(""); }}>Очистить ручной ввод</button>}
@@ -204,7 +198,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       <div><strong>{course.name}</strong><small>{course.hours === null ? "Часы не указаны" : `${course.hours} акад. ч.`}</small><p>{course.topics.length ? course.topics.join(" · ") : "Темы не указаны"}</p></div>
       <button type="button" className={styles.secondary} aria-label={`Удалить ${course.name}`} onClick={() => { invalidate(); setManual((items) => items.filter((item) => item.id !== course.id)); }}>Удалить</button>
     </li>)}</ul>}
-    {hasDraft && <p role="status" className={styles.draft}>Предмет в ручном вводе ещё не добавлен. Добавьте его или очистите поля, чтобы продолжить.</p>}
+    {hasDraft && !manualOpen && <p id="manual-draft" role="status" className={styles.draft}>Предмет в ручном вводе ещё не добавлен. Откройте ручной ввод, чтобы добавить его или очистить поля.</p>}
     </>}
     {step === "mode" && <>
       <fieldset className={styles.modePicker}>
@@ -219,12 +213,14 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
         </label>
       </fieldset>
       {mode === "hybrid" && <p className={styles.hint}>Названия и темы, в том числе введённые вручную, отправляются в GigaChat. Если тем нет или ИИ недоступен, покажем локальный расчёт.</p>}
-      <dl className={styles.wizardSummary}>
-        <div><dt>Вы прошли</dt><dd>По {sourceSemester}-й семестр</dd></div>
-        <div><dt>Смотрим новый план</dt><dd>По {targetSemester}-й семестр</dd></div>
-        <div><dt>Отмечено предметов</dt><dd>{activeSelection.length + manual.length}</dd></div>
+      <dl className={styles.wizardSummary} aria-label="Сводка перед расчётом">
+        <div><dt>Где вы учитесь</dt><dd>{source.program.code} · {source.program.name}</dd>
+          <dd className={styles.summaryMeta}>{sourceUniversity} · по {sourceSemester}-й семестр</dd></div>
+        {target && <div><dt>Куда хотите перевестись</dt><dd>{target.program.code} · {target.program.name}</dd>
+          <dd className={styles.summaryMeta}>{targetUniversity} · по {targetSemester}-й семестр</dd></div>}
+        <div className={styles.summaryCount}><dt>Предметов для сравнения</dt><dd>{completedCount}</dd></div>
       </dl>
-      {activeSelection.length + manual.length === 0 && <p className={styles.hint}>Предметы не отмечены. Все дисциплины принимающего плана будут показаны без найденного соответствия.</p>}
+      {completedCount === 0 && <p className={styles.hint}>Предметы не отмечены. Все дисциплины принимающего плана будут показаны без найденного соответствия.</p>}
     </>}
     </div>
     <div className={styles.wizardFooter}>
@@ -232,7 +228,7 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
         if (step === "period") { invalidate(); onBack(); }
         else goTo(step === "courses" ? "period" : "courses");
       }}>{step === "period" ? "← К выбору программ" : "← Назад"}</button>
-      {step === "courses" && <span className={styles.wizardCount}>Отмечено: {activeSelection.length + manual.length}</span>}
+      {step === "courses" && <span className={styles.wizardCount}>Для сравнения: {completedCount}</span>}
       {step === "period" && <button type="button" className={styles.primary} disabled={!target}
         onClick={() => goTo("courses")}>К дисциплинам →</button>}
       {step === "courses" && <button type="button" className={styles.primary} disabled={hasDraft}

@@ -16,7 +16,10 @@ export default async function SavedComparisonsPage() {
       ? <p>Здесь появятся ваши отчёты после первого сравнения.</p>
       : <ul className={styles.history}>{comparisons.map((entry) => <li key={entry.id}>
         <time dateTime={new Date(entry.createdAt).toISOString()}>{new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "Europe/Moscow" }).format(entry.createdAt)}</time>
-        <Link href={`/account/comparisons/${entry.id}`}>{entry.source} → {entry.target}</Link>
+        <Link className={styles.historyLink} href={`/account/comparisons/${entry.id}`}>
+          <span><strong>Откуда</strong> {entry.source}</span>
+          <span><strong>Куда</strong> {entry.target}</span>
+        </Link>
       </li>)}</ul>}
     <Link className={styles.button} href="/compare">Новое сравнение</Link>
   </section></AccountFrame>;

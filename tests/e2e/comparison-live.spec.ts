@@ -28,29 +28,48 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeFocused();
   await expect(report).toContainText("Демонстрационный университет Центральный");
   await expect(report).toContainText("1-й семестр");
-  const chart = report.getByRole("region", { name: "Результат по дисциплинам" });
-  await expect(chart).toContainText("33,3");
-  await expect(chart).toContainText("Найдено пар · 2");
-  for (const category of ["Без найденной пары", "Уточнить перезачёт", "Кандидаты на перезачёт"]) {
+  await expect(report).toContainText("Найдено пар: 2 из 3");
+  const printTable = report.getByRole("table", { name: "Дисциплины и разница в академических часах" });
+  const tableToggle = report.getByRole("button", { name: "Все соответствия и расчёт часов" });
+  await expect(printTable).toBeHidden();
+  await expect(tableToggle).toHaveAttribute("aria-expanded", "false");
+  await page.emulateMedia({ media: "print" });
+  await expect(printTable).toBeVisible();
+  await expect(printTable.getByRole("row")).toHaveCount(4);
+  await page.emulateMedia({ media: "screen" });
+  await expect(printTable).toBeHidden();
+  await tableToggle.click();
+  await page.emulateMedia({ media: "print" });
+  await expect(printTable.getByRole("row")).toHaveCount(4);
+  await page.emulateMedia({ media: "screen" });
+  await expect(tableToggle).toHaveAttribute("aria-expanded", "true");
+  await expect(printTable).toBeVisible();
+  await tableToggle.click();
+
+  const chart = report.getByRole("region", { name: "Итоги по дисциплинам" });
+  for (const category of ["Без пары", "Нужно уточнить", "Кандидаты на перезачёт"]) {
     const legendRow = chart.locator("dl > div").filter({ hasText: category });
     await expect(legendRow.locator("dd")).toHaveText("1");
   }
-  const debt = report.getByRole("region", { name: /Дисциплины без пары среди отмеченных/ });
+  const debt = report.getByRole("region", { name: /придётся досдать/ });
   await expect(debt).toContainText("Дискретные структуры");
   await expect(debt).not.toContainText("Математический анализ");
+  const review = report.getByRole("region", { name: /Что уточнить по найденным дисциплинам/ });
+  await expect(review).toContainText("Введение в программирование");
+  await expect(review).toContainText("Нет данных о часах в пройденной дисциплине");
   await page.getByText("Все соответствия и расчёт часов", { exact: true }).click();
   await expect(report.getByRole("row")).toHaveCount(4);
   const math = report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Математический анализ/ }) });
   await expect(math).toContainText("Возможное совпадение");
   const programming = report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Введение в программирование/ }) });
-  await expect(programming).toContainText("Требуется проверка");
+  await expect(programming).toContainText("Нужно уточнить");
   await programming.getByText("Почему", { exact: true }).click();
   await expect(programming).toContainText("часы не указаны");
   await expect(programming).toContainText("темы не указаны");
   await expect(report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Дискретные структуры/ }) })).toContainText("Без пары");
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
-  await page.getByRole("group", { name: "По какой семестр смотреть новый план?" }).getByRole("radio", { name: "2", exact: true }).check();
+  await page.getByRole("group", { name: "До какого семестра сравнить принимающий план?" }).getByRole("radio", { name: "2", exact: true }).check();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(report).toHaveCount(0);
   await page.getByRole("button", { name: "К расчёту" }).click();
@@ -64,7 +83,9 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await compare.click();
   await page.getByText("Все соответствия и расчёт часов", { exact: true }).click();
   await expect(report.getByRole("cell", { name: "Без пары", exact: true })).toHaveCount(6);
-  await expect(chart).toHaveCount(0);
+  await expect(chart).toContainText("Найдено пар: 0 из 6");
+  await expect(debt).toHaveCount(0);
+  await expect(report.getByText(/Вы не отметили пройденные предметы/)).toBeVisible();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
   await page.getByRole("button", { name: "К выбору программ" }).click();

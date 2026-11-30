@@ -26,6 +26,15 @@ plutil -insert Label -string "$label" "$plist"
 plutil -insert WorkingDirectory -string "$project_dir" "$plist"
 plutil -insert EnvironmentVariables -xml '<dict/>' "$plist"
 plutil -insert EnvironmentVariables.PATH -string "$PATH" "$plist"
+giga_ca="${NODE_EXTRA_CA_CERTS:-$project_dir/var/certs/russian_trusted_root_ca_pem.crt}"
+if [[ -n "${NODE_EXTRA_CA_CERTS:-}" && ! -r "$giga_ca" ]]; then
+  echo "Не удалось прочитать сертификат из NODE_EXTRA_CA_CERTS." >&2
+  exit 1
+fi
+if [[ -r "$giga_ca" ]]; then
+  giga_ca="$(cd "$(dirname "$giga_ca")" && pwd -P)/$(basename "$giga_ca")"
+  plutil -insert EnvironmentVariables.NODE_EXTRA_CA_CERTS -string "$giga_ca" "$plist"
+fi
 plutil -insert ProgramArguments -xml '<array/>' "$plist"
 index=0
 for arg in "$node" "$project_dir/node_modules/next/dist/bin/next" dev --hostname 127.0.0.1 --port 3018; do

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import type { ComparisonResponse } from "@/contracts/schemas";
-import { useEffect, useRef, type Ref } from "react";
 import { fullCourseTopicsWarning } from "@/lib/course-period";
+import { useId, useState, type Ref } from "react";
 import styles from "./ComparisonForm.module.css";
 import ReportAssistant from "./ReportAssistant";
 import TransferOverview from "./TransferOverview";
@@ -11,11 +11,73 @@ import TransferQuestions from "./TransferQuestions";
 
 const categories = [
   ["not_found", "Без пары"],
-  ["review_required", "Требуется проверка"],
+  ["review_required", "Нужно уточнить"],
   ["possible_match", "Возможное совпадение"],
 ] as const;
 const hours = (value: number | null) => value === null ? "—" : String(value);
 const signed = (value: number) => value > 0 ? `+${value}` : String(value);
+
+type Row = ComparisonResponse["rows"][number];
+const previewLimit = 3;
+
+function reviewAction({ target, match, warnings }: Row) {
+  if (!match) return "Подходящий пройденный предмет уже учтён в другой строке. Уточните, какую дисциплину им можно закрыть.";
+  if (target.hours === null || match.hours === null) {
+    const side = match.hours === target.hours ? "обеих дисциплинах"
+      : match.hours === null ? "пройденной дисциплине" : "принимающей дисциплине";
+    return `Нет данных о часах в ${side}. Сверьте учебный план или справку.`;
+  }
+  const deficit = target.hours - match.hours;
+  if (deficit > 0) {
+    return `Пройдено ${match.hours} из ${target.hours} ак. ч. Уточните, можно ли закрыть разницу в ${deficit} ак. ч.`;
+  }
+  if (warnings.includes(fullCourseTopicsWarning)) {
+    return "Часов хватает. Для оценки нужна разбивка тем по семестрам.";
+  }
+  const workload = `${match.hours} / ${target.hours} ак. ч. (пройдено / план).`;
+  const missingTopics = warnings.find((text) => text.endsWith("темы не указаны."));
+  if (missingTopics) {
+    return `${workload} ${missingTopics} Запросите рабочие программы дисциплин.`;
+  }
+  const topicGap = warnings.find((text) => text.startsWith("Темы, покрытие которых не подтверждено"));
+  if (topicGap) return `${topicGap} Сверьте их по рабочим программам.`;
+  if (warnings.includes("Среди указанных тем совпадений не найдено.")) {
+    return `${workload} Совпадений по темам не найдено. Сверьте содержание по рабочим программам.`;
+  }
+  return `${workload} Сверьте темы по рабочим программам дисциплин.`;
+}
+
+function ReportRoute({ source, target, sourceSemester, semester }: Props["context"]) {
+  const plans = [
+    { label: "Откуда", name: source, end: sourceSemester },
+    { label: "Куда", name: target, end: semester },
+  ];
+  return <dl className={styles.reportRoute} aria-label="Программы и периоды сравнения">
+    {plans.map(({ label, name, end }) => <div key={label}>
+      <dt>{label}<span>{end === undefined ? "Период не указан" : end === 1 ? "1-й семестр" : `семестры 1–${end}`}</span></dt>
+      <dd>{name}</dd>
+    </div>)}
+  </dl>;
+}
+
+function ActionList({ rows, extraLabel, review }: { rows: Row[]; extraLabel: string; review?: boolean }) {
+  function list(items: Row[]) {
+    return <ul className={styles.actionList}>{items.map((row) => <li key={row.target.id}>
+      <strong>{row.target.name}</strong>
+      {review ? <>
+        {row.match && row.match.name !== row.target.name && <small>Пройдено · {row.match.name}</small>}
+        <p>{reviewAction(row)}</p>
+      </> : <span>{row.target.semester}-й семестр</span>}
+    </li>)}</ul>;
+  }
+  return <>
+    {list(rows.slice(0, previewLimit))}
+    {rows.length > previewLimit && <details className={styles.actionMore}>
+      <summary>{extraLabel} · ещё {rows.length - previewLimit}</summary>
+      {list(rows.slice(previewLimit))}
+    </details>}
+  </>;
+}
 
 type Props = {
   result: ComparisonResponse;
@@ -25,28 +87,10 @@ type Props = {
 };
 
 export default function ComparisonResults({ result, headingRef, context, onBack }: Props) {
-  const fullReport = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const details = fullReport.current;
-    if (!details) return;
-    let wasOpen: boolean | undefined;
-    const beforePrint = () => {
-      wasOpen ??= details.open;
-      details.open = true;
-    };
-    const afterPrint = () => {
-      if (wasOpen !== undefined) details.open = wasOpen;
-      wasOpen = undefined;
-    };
-    window.addEventListener("beforeprint", beforePrint);
-    window.addEventListener("afterprint", afterPrint);
-    return () => {
-      window.removeEventListener("beforeprint", beforePrint);
-      window.removeEventListener("afterprint", afterPrint);
-    };
-  }, []);
+  const [tableExpanded, setTableExpanded] = useState(false);
+  const tablePanelId = useId();
 
-  const missing = result.rows.filter((row) => row.category === "not_found");
+  const missing = result.rows.filter((row) => row.category === "not_found").sort((a, b) => a.target.semester - b.target.semester);
   const review = result.rows.filter((row) => row.category === "review_required");
   const noCompleted = context.completedCount === 0;
   return <section className={`${styles.section} ${styles.report}`} aria-labelledby="results-title">
@@ -55,52 +99,33 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
       <button type="button" className={styles.primary} onClick={() => window.print()}>Сохранить в PDF</button>
     </div>
     <h2 id="results-title" tabIndex={-1} ref={headingRef}>Результаты сравнения</h2>
+    <ReportRoute {...context} />
+    <TransferOverview summary={result.summary} pairedCount={result.rows.filter(({ match }) => match !== null).length} />
+    {context.demo && <p className={styles.draft}>Демонстрационный расчёт. В сравнении есть вымышленный план.</p>}
+    {noCompleted && result.rows.length > 0 && <p className={styles.draft}>Вы не отметили пройденные предметы. Сейчас у всех дисциплин принимающего плана статус «Без пары». Отметьте изученные предметы, чтобы оценить вероятные досдачи.</p>}
+    {!result.rows.length && <p className={styles.hint}>В каталоге нет дисциплин принимающей программы за выбранный период.</p>}
+    <div className={styles.reportNext}>
+      {!noCompleted && missing.length > 0 && <section className={styles.debtBlock} aria-labelledby="debt-title">
+        <h3 id="debt-title">Что, скорее всего, придётся досдать <span>{missing.length}</span></h3>
+        <ActionList rows={missing} extraLabel="Показать остальные дисциплины без пары" />
+      </section>}
+      {review.length > 0 && <section className={styles.reviewBlock} aria-labelledby="review-title">
+        <h3 id="review-title">Что уточнить по найденным дисциплинам <span>{review.length}</span></h3>
+        <ActionList rows={review} extraLabel="Показать остальные уточнения" review />
+      </section>}
+    </div>
+    {result.rows.length > 0 && <p className={styles.hint}>Решение о перезачёте и досдаче принимает вуз.</p>}
     {result.savedId && <p className={styles.reportActions}><Link href={`/account/comparisons/${result.savedId}`}>Отчёт сохранён в «Моих сравнениях»</Link></p>}
     {result.saveFailed && <p role="alert">Не удалось сохранить отчёт в кабинете. Его можно сохранить в PDF.</p>}
-    <p className={styles.hint}><strong>Откуда:</strong> {context.source}
-      {context.sourceSemester && ` · по ${context.sourceSemester}-й семестр`}</p>
-    <p className={styles.hint}><strong>Куда:</strong> {context.target} · {context.semester === 1 ? "1-й семестр" : `семестры 1–${context.semester}`}</p>
-    {context.demo && <p className={styles.draft}>Демонстрационный расчёт. В сравнении есть вымышленный план.</p>}
-    {context.partial && <p className={styles.hint}>Отчёт охватывает обязательные дисциплины, загруженные в каталог за выбранные семестры. Решение о перезачёте принимает принимающий вуз.</p>}
-    {noCompleted && result.rows.length > 0 && <p className={styles.draft}>Не отмечено ни одного пройденного предмета. Сейчас список включает все дисциплины выбранного периода. Отметьте свои предметы, чтобы уточнить список.</p>}
-    <TransferOverview summary={result.summary} completedCount={context.completedCount}
-      pairedCount={result.rows.filter(({ match }) => match !== null).length} />
-    <section className={styles.debtBlock} aria-labelledby="debt-title">
-      <h3 id="debt-title">Дисциплины без пары среди отмеченных <span>{missing.length}</span></h3>
-      {missing.length === 0
-        ? <p>{result.rows.length ? "Предметов без аналога среди отмеченных дисциплин нет." : "Для выбранного периода нет дисциплин в каталоге."}</p>
-        : <>
-          <ul className={styles.actionList}>{[...missing].sort((a, b) => a.target.semester - b.target.semester).map(({ target }) => <li key={target.id}>
-            <strong>{target.name}</strong>
-            <span>{target.semester}-й семестр</span>
-          </li>)}</ul>
-          <p className={styles.hint}>В отмеченных дисциплинах для этих предметов нет аналога. Окончательный список к сдаче утверждает вуз.</p>
-        </>}
-    </section>
-    {review.length > 0 && <section className={styles.reviewBlock} aria-labelledby="review-title">
-      <h3 id="review-title">Уточнить перезачёт в вузе <span>{review.length}</span></h3>
-      <ul className={styles.actionList}>{review.map(({ target, match, warnings }) => {
-        const deficit = target.hours !== null && match?.hours != null ? target.hours - match.hours : null;
-        return <li key={target.id}>
-          <div><strong>{target.name}</strong>
-            {match && target.name !== match.name && <div className={styles.hint}>Пройдено · {match.name}</div>}
-          </div>
-          <span>{warnings.includes(fullCourseTopicsWarning) ? fullCourseTopicsWarning
-            : deficit !== null && deficit > 0 ? "Нагрузка меньше, уточните условия перезачёта"
-            : match && deficit === null ? "Не хватает данных о часах для сравнения"
-              : match && target.name === match.name && deficit === 0 ? "Названия и часы совпадают. Уточните содержание"
-              : match ? "Есть похожий предмет, условия перезачёта нужно проверить"
-              : "Похожий предмет уже учтён в другой строке"}</span>
-        </li>;
-      })}</ul>
-    </section>}
+    {context.partial && <p className={styles.hint}>В расчёт вошли только загруженные обязательные дисциплины.</p>}
     {context.requestedMode === "hybrid" && result.mode === "local" &&
       <p className={styles.hint}>ИИ не использовался: для сопоставления нужны темы и у пройденных, и у принимающих дисциплин. Показано локальное сравнение.</p>}
     {result.mode === "hybrid" && <p className={styles.hint}>Темы сопоставлялись по смыслу с помощью ИИ. Часы проверил ВузМост.</p>}
     {result.mode === "local_fallback" && <p className={styles.hint}>Не удалось применить ИИ. Показано локальное сравнение.</p>}
-    <TransferQuestions missing={missing} review={review} />
-    <details ref={fullReport} className={styles.fullReport}>
-      <summary>Все соответствия и расчёт часов</summary>
+    <div className={styles.fullReport}>
+      <button type="button" className={styles.secondary} aria-expanded={tableExpanded} aria-controls={tablePanelId}
+        onClick={() => setTableExpanded((expanded) => !expanded)}>Все соответствия и расчёт часов</button>
+      <div id={tablePanelId} className={styles.tablePanel} data-expanded={tableExpanded}>
     <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Таблица соответствий, прокручивается по горизонтали">
       <table className={styles.table}>
         <caption>Дисциплины и разница в академических часах</caption>
@@ -118,13 +143,16 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
               <details className={styles.rowDetails}><summary>Почему</summary>
                 <ul>{[...row.explanations, ...row.warnings].map((text, index) => <li key={index}>{text}</li>)}</ul>
               </details>
+              <p className={styles.printReason}>{row.category === "review_required" && reviewAction(row)}</p>
             </td>
           </tr>;
         }))}</tbody>
       </table>
     </div>
     <p className={styles.hint}>Плюс в колонке «Разница» означает больше часов в принимающем плане. Прочерк означает, что разницу нельзя посчитать.</p>
-    </details>
+      </div>
+    </div>
+    <TransferQuestions missing={noCompleted ? [] : missing} review={review} />
     {result.assistantContext && <ReportAssistant key={result.assistantContext} context={result.assistantContext} />}
   </section>;
 }

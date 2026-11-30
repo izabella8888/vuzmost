@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Program, ProgramDetails, University } from "@/contracts/schemas";
 import { catalogApi } from "@/lib/api-client";
 import styles from "./ProgramSelector.module.css";
@@ -32,10 +32,15 @@ export default function ProgramSelector({ id, title, description, universities, 
   const [details, setDetails] = useState<LoadState<ProgramDetails>>({ status: "idle" });
   const [programsAttempt, setProgramsAttempt] = useState(0);
   const [detailsAttempt, setDetailsAttempt] = useState(0);
+  const programsRequest = useRef<AbortController | null>(null);
+  const detailsRequest = useRef<AbortController | null>(null);
+  const selectedProgram = programs.data?.find((program) => program.id === programId);
+  const selectedUniversity = universities.find((university) => university.id === universityId);
 
   useEffect(() => {
     if (!universityId || catalogStatus !== "ready") return;
     const controller = new AbortController();
+    programsRequest.current = controller;
     catalogApi.programs(universityId, controller.signal).then((response) => {
       if (controller.signal.aborted) return;
       if (response.items.some((program) => program.universityId !== universityId)) {
@@ -51,6 +56,7 @@ export default function ProgramSelector({ id, title, description, universities, 
   useEffect(() => {
     if (!programId || catalogStatus !== "ready") return;
     const controller = new AbortController();
+    detailsRequest.current = controller;
     catalogApi.program(programId, controller.signal).then((response) => {
       if (controller.signal.aborted) return;
       if (response.program.id !== programId || response.program.universityId !== universityId) {
@@ -65,11 +71,24 @@ export default function ProgramSelector({ id, title, description, universities, 
   }, [programId, universityId, detailsAttempt, catalogStatus, onChange]);
 
   function selectUniversity(value: string) {
+    if (value === universityId) return;
+    programsRequest.current?.abort();
+    detailsRequest.current?.abort();
     onChange(null);
     setUniversityId(value);
     setProgramId("");
     setPrograms({ status: value ? "loading" : "idle" });
+    setProgramsAttempt((attempt) => attempt + 1);
     setDetails({ status: "idle" });
+  }
+
+  function selectProgram(value: string) {
+    if (value === programId) return;
+    detailsRequest.current?.abort();
+    onChange(null);
+    setProgramId(value);
+    setDetails({ status: value ? "loading" : "idle" });
+    setDetailsAttempt((attempt) => attempt + 1);
   }
 
   return (
@@ -83,15 +102,14 @@ export default function ProgramSelector({ id, title, description, universities, 
         <option value="">Выберите университет</option>
         {universities.map((university) => <option key={university.id} value={university.id}>{university.name}</option>)}
       </select>
+      {selectedUniversity && <p className={styles.fullUniversity}>{selectedUniversity.name}</p>}
       <label className={styles.label} htmlFor={`${id}-program`}>Образовательная программа</label>
-      <select id={`${id}-program`} value={programId} disabled={catalogStatus !== "ready" || programs.status !== "ready" || programs.data.length === 0} onChange={(event) => {
-        onChange(null);
-        setProgramId(event.target.value);
-        setDetails({ status: event.target.value ? "loading" : "idle" });
-      }}>
+      <select id={`${id}-program`} value={programId} disabled={catalogStatus !== "ready" || programs.status !== "ready" || programs.data.length === 0}
+        onChange={(event) => selectProgram(event.target.value)}>
         <option value="">Выберите программу</option>
         {programs.status === "ready" && programs.data.map((program) => <option key={program.id} value={program.id}>{program.code} · {program.name} · {program.curriculumYear}{program.dataKind === "official" ? ` · сем. 1–${program.maxSemester}` : ""}</option>)}
       </select>
+      {selectedProgram && <p className={styles.fullProgram}>{selectedProgram.name}</p>}
 
       {!universityId && <p className={styles.hint}>Сначала выберите университет.</p>}
       {universityId && catalogStatus === "ready" && <div aria-live="polite" aria-atomic="true">

@@ -27,7 +27,7 @@ async function mockCatalog(page: Page) {
 test("два выбора независимы; смена вуза убирает старые дисциплины", async ({ page }) => {
   await mockCatalog(page);
   await page.goto("/compare");
-  const source = page.getByRole("region", { name: "Откуда переводитесь" });
+  const source = page.getByRole("region", { name: "Где вы учитесь" });
   const target = page.getByRole("region", { name: "Куда хотите перевестись" });
   await source.getByLabel("Университет", { exact: true }).selectOption("uni-a");
   await source.getByLabel("Образовательная программа").selectOption("program-a");
@@ -78,10 +78,33 @@ test("ошибка загрузки программ допускает повт
     else await route.fulfill({ json: { items: [a.program] } });
   });
   await page.goto("/compare");
-  const source = page.getByRole("region", { name: "Откуда переводитесь" });
+  const source = page.getByRole("region", { name: "Где вы учитесь" });
   await source.getByLabel("Университет", { exact: true }).selectOption("uni-a");
   await expect(source.getByRole("alert")).toBeVisible();
   await source.getByRole("button", { name: "Повторить загрузку программ" }).click();
   await source.getByLabel("Образовательная программа").selectOption("program-a");
   await expect(source.getByRole("link", { name: /Дисциплины/ })).toBeVisible();
+});
+
+test("предвыбранный вуз сохраняется при повторном выборе и устаревшей загрузке", async ({ page }) => {
+  await mockCatalog(page);
+  let releaseSlowList: (() => void) | undefined;
+  await page.route("**/api/programs?universityId=uni-a", async (route) => {
+    await new Promise<void>((resolve) => { releaseSlowList = resolve; });
+    await route.fulfill({ json: { items: [a.program] } });
+  });
+  await page.goto("/compare?targetUniversity=uni-b");
+  const university = page.locator("#target-university");
+  const program = page.locator("#target-program");
+  await expect(university).toHaveValue("uni-b");
+  await program.selectOption("program-b");
+  await university.dispatchEvent("change");
+  await expect(program).toHaveValue("program-b");
+  await university.selectOption("uni-a");
+  await expect.poll(() => Boolean(releaseSlowList)).toBe(true);
+  await university.selectOption("uni-b");
+  await program.selectOption("program-b");
+  releaseSlowList?.();
+  await expect(program).toHaveValue("program-b");
+  await expect(program.locator('option[value="program-a"]')).toHaveCount(0);
 });

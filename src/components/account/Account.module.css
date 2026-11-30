@@ -27,3 +27,6 @@
 .history { list-style: none; padding: 0; }
 .history li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .history time { color: var(--muted); font-size: 13px; }
+.historyLink { display: grid; gap: 4px; line-height: 1.4; text-underline-offset: 3px; }
+.historyLink strong { color: var(--text); margin-right: 4px; }
+.historyLink:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

@@ -18,9 +18,14 @@
 .card select:disabled { color: var(--muted); background: var(--surface-raised); cursor: not-allowed; }
 .card select:focus-visible, .card button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .hint, .meta { color: var(--muted); font-size: 13px; }
+.fullProgram, .fullUniversity { overflow-wrap: anywhere; margin: 8px 0 0; font-size: .875rem; }
+.fullProgram { font-weight: 600; }
+.fullUniversity { display: none; color: var(--muted); }
 .details { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 8px; }
 .demo { color: var(--warning-ink); background: var(--warning-surface); border-radius: 8px; padding: 12px; font-size: 13px; }
 .error { padding: 14px; background: var(--danger-surface); border-radius: 10px; margin-top: 16px; }
 .error p { margin: 0 0 10px; }
 .error button { color: var(--accent); border: 1px solid var(--control-border); background: var(--surface); padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer; }
 @media (max-width: 600px) { .card { padding: 22px 18px; } }
+@media (max-width: 760px) { .fullUniversity { display: block; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
