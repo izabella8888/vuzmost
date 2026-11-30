@@ -33,8 +33,8 @@ const demoCatalogSchema = z.array(curriculumSchema).length(2).superRefine((plans
   });
 });
 
-export function seedCatalog(databasePath: string, input: unknown) {
-  const plans = demoCatalogSchema.parse(input);
+export function seedCatalog(databasePath: string, input: unknown, official: unknown = []) {
+  const plans = [...demoCatalogSchema.parse(input), ...z.array(curriculumSchema.refine((plan) => plan.program.dataKind === "official")).parse(official)];
   const schema = readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8");
   mkdirSync(dirname(databasePath), { recursive: true });
   const database = new Database(databasePath);
@@ -60,11 +60,16 @@ export function seedCatalog(databasePath: string, input: unknown) {
         ON CONFLICT (id) DO UPDATE SET program_id = excluded.program_id, name = excluded.name,
           semester = excluded.semester, hours = excluded.hours, topics = excluded.topics, outcomes = excluded.outcomes
       `);
+      const saveLoads = database.prepare("INSERT INTO course_semester_loads (course_id, loads) VALUES (?, ?) ON CONFLICT (course_id) DO UPDATE SET loads = excluded.loads");
+      const clearLoads = database.prepare("DELETE FROM course_semester_loads WHERE course_id = ?");
       for (const { university, program, courses } of plans) {
         saveUniversity.run(university);
         saveProgram.run(program);
         for (const course of courses) {
-          saveCourse.run({ ...course, topics: JSON.stringify(course.topics), outcomes: JSON.stringify(course.outcomes) });
+          const { semesterLoads, ...base } = course;
+          saveCourse.run({ ...base, topics: JSON.stringify(course.topics), outcomes: JSON.stringify(course.outcomes) });
+          if (semesterLoads) saveLoads.run(course.id, JSON.stringify(semesterLoads));
+          else clearLoads.run(course.id);
         }
       }
     }).immediate();

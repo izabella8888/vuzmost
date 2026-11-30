@@ -17,8 +17,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "node --import tsx scripts/setup.ts && npm run build && npm run start -- --hostname 127.0.0.1 --port 3010",
-    env: { VUZMOST_DB_PATH: databasePath, GIGACHAT_CREDENTIALS: "" },
+    command: "node --import tsx scripts/setup.ts && npm run setup:account && npm run build && npm run start -- --hostname 127.0.0.1 --port 3010",
+    env: { VUZMOST_DB_PATH: databasePath, VUZMOST_ACCOUNT_DB_PATH: join(tmpdir(), `vuzmost-e2e-accounts-${process.pid}.sqlite`), GIGACHAT_CREDENTIALS: "" },
     url: "http://127.0.0.1:3010",
     reuseExistingServer: false,
     timeout: 120000,

@@ -1,0 +1,1325 @@
+{
+  "hashes": {
+    "catalog": "308a0d33e150ae064335c8404baff7f5f6adec9908182628e3c5a5db064c41b9",
+    "topicPeriods": "5302dcd17a6aaeea2324223dff8986c3d11a40eaf868f8076860e811b2e9c71d",
+    "comparison": "171b44b9a1b422a2c3e0b7b89c5e7c03151c3629c41376fde8f0d2ce89587386",
+    "period": "085f7b972ae72f140910624edf9c16e22e4d7d3df1bc7134733962470cf16ef8"
+  },
+  "foreignKeyViolations": 0,
+  "verifiedTopicPeriodRecords": 4,
+  "scenarios": {
+    "mai-090304-to-090301": {
+      "baselineSha256": "1f8a2d52139ab2a36f421447cc60f80b1f4a69196671b8e10787d69bc23f09ba",
+      "request": {
+        "sourceProgramId": "mai-090304-software-systems-full-time-2023",
+        "targetProgramId": "mai-090301-computing-software-full-time-2023",
+        "sourceSemester": 2,
+        "targetSemester": 2,
+        "mode": "local",
+        "completedCourses": [
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-01"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-02"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-03"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-06"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-09"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-10"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-11"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-16"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-17"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-28"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-29"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-30"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-53"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-07"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-13"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-14"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-18"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "mai-090304-software-systems-full-time-2023-b1-41"
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "beforeSummary": {
+        "total": 19,
+        "possible_match": 12,
+        "review_required": 6,
+        "not_found": 1
+      },
+      "changedRows": [
+        {
+          "before": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-08",
+              "name": "Введение в профессиональную деятельность",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-06",
+              "name": "Введение в профессиональную деятельность",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Совпавшие темы принимающей дисциплины: 4 из 5.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Темы, покрытие которых не подтверждено: «Моделирование процессов разработки»."
+            ]
+          },
+          "after": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-08",
+              "name": "Введение в профессиональную деятельность",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-06",
+              "name": "Введение в профессиональную деятельность",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "before": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-11",
+              "name": "Иностранный язык",
+              "semester": 1,
+              "hours": null
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-09",
+              "name": "Иностранный язык",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают."
+            ],
+            "warnings": [
+              "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам.",
+              "Для одной или обеих дисциплин часы не указаны."
+            ]
+          },
+          "after": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-11",
+              "name": "Иностранный язык",
+              "semester": 1,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-09",
+              "name": "Иностранный язык",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "before": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-21",
+              "name": "Программирование",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-18",
+              "name": "Программирование",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам."
+            ]
+          },
+          "after": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-21",
+              "name": "Программирование",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-18",
+              "name": "Программирование",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "before": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-40",
+              "name": "Теория чисел",
+              "semester": 2,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-41",
+              "name": "Теория чисел",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Совпавшие темы принимающей дисциплины: 5 из 6.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Темы, покрытие которых не подтверждено: «Дзета-функция Римана и тождество Эйлера»."
+            ]
+          },
+          "after": {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-40",
+              "name": "Теория чисел",
+              "semester": 2,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-41",
+              "name": "Теория чисел",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          }
+        }
+      ],
+      "result": {
+        "mode": "local",
+        "rows": [
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-02",
+              "name": "Основы российской государственности",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-28",
+              "name": "Основы российской государственности",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-03",
+              "name": "История России",
+              "semester": 1,
+              "hours": 144
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-01",
+              "name": "История России",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-04",
+              "name": "Философия",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-02",
+              "name": "Философия",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-05",
+              "name": "Правоведение",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-03",
+              "name": "Правоведение",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-08",
+              "name": "Введение в профессиональную деятельность",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-06",
+              "name": "Введение в профессиональную деятельность",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-11",
+              "name": "Иностранный язык",
+              "semester": 1,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-09",
+              "name": "Иностранный язык",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-12",
+              "name": "Математический анализ",
+              "semester": 1,
+              "hours": 288
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-10",
+              "name": "Математический анализ",
+              "hours": 288,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-13",
+              "name": "Линейная алгебра и аналитическая геометрия",
+              "semester": 1,
+              "hours": 144
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-11",
+              "name": "Линейная алгебра и аналитическая геометрия",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-19",
+              "name": "Введение в авиационную и ракетно-космическую технику",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-16",
+              "name": "Введение в авиационную и ракетно-космическую технику",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-20",
+              "name": "Инженерная и компьютерная графика",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-17",
+              "name": "Инженерная и компьютерная графика",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-30",
+              "name": "Физическая культура",
+              "semester": 1,
+              "hours": 14
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-29",
+              "name": "Физическая культура",
+              "hours": 14,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам."
+            ]
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-31",
+              "name": "Компьютерные технологии",
+              "semester": 1,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-53",
+              "name": "Информационные технологии",
+              "hours": 216,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-51",
+              "name": "Дискретная математика и математическая логика",
+              "semester": 1,
+              "hours": 144
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-30",
+              "name": "Дискретная математика и математическая логика",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-09",
+              "name": "Экономическая теория",
+              "semester": 2,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-07",
+              "name": "Экономическая теория",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-15",
+              "name": "Теория вероятностей и математическая статистика",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-13",
+              "name": "Теория вероятностей и математическая статистика",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-16",
+              "name": "Общая физика",
+              "semester": 2,
+              "hours": 144
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-14",
+              "name": "Общая физика",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам."
+            ]
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-21",
+              "name": "Программирование",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-18",
+              "name": "Программирование",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-32",
+              "name": "Web-технологии",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "mai-090301-computing-software-full-time-2023-b1-40",
+              "name": "Теория чисел",
+              "semester": 2,
+              "hours": 72
+            },
+            "match": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-41",
+              "name": "Теория чисел",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "possible_match",
+            "explanations": [
+              "Названия совпадают.",
+              "Все указанные темы принимающей дисциплины есть в пройденной.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": []
+          }
+        ],
+        "summary": {
+          "total": 19,
+          "possible_match": 16,
+          "review_required": 2,
+          "not_found": 1
+        }
+      }
+    },
+    "bmstu-iu7-to-misis-090302": {
+      "baselineSha256": "47729911e53e3b7f7a7b86f6cdc383ebbc13c4b704791c6454b6b258c6a8db99",
+      "request": {
+        "sourceProgramId": "bmstu-iu7-bachelor-2021",
+        "targetProgramId": "misis-090302-common-2026",
+        "sourceSemester": 7,
+        "targetSemester": 3,
+        "mode": "local",
+        "completedCourses": [
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-1"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-2"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-26"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-3"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-4"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-5"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-6"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-10"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-27"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-7"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-8"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-9"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-11"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-12"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-13"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-28"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-14"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-15"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-16"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-17"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-29"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-30"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-31"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-32"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-18"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-19"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-33"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-34"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-20"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-21"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-22"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-35"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-36"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-37"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-23"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-24"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-25"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-38"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-39"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-40"
+          },
+          {
+            "kind": "catalog",
+            "courseId": "bmstu-iu7-bachelor-2021-course-41"
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "beforeSummary": {
+        "total": 18,
+        "possible_match": 0,
+        "review_required": 6,
+        "not_found": 12
+      },
+      "changedRows": [
+        {
+          "before": {
+            "target": {
+              "id": "misis-090302-common-2026-course-11",
+              "name": "Программирование и алгоритмизация",
+              "semester": 1,
+              "hours": 180
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          "after": {
+            "target": {
+              "id": "misis-090302-common-2026-course-11",
+              "name": "Программирование и алгоритмизация",
+              "semester": 1,
+              "hours": 180
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-5",
+              "name": "Программирование",
+              "hours": 792,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          }
+        },
+        {
+          "before": {
+            "target": {
+              "id": "misis-090302-common-2026-course-14",
+              "name": "Основы дискретной математики",
+              "semester": 2,
+              "hours": 144
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          "after": {
+            "target": {
+              "id": "misis-090302-common-2026-course-14",
+              "name": "Основы дискретной математики",
+              "semester": 2,
+              "hours": 144
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-11",
+              "name": "Дискретная математика",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          }
+        },
+        {
+          "before": {
+            "target": {
+              "id": "misis-090302-common-2026-course-8",
+              "name": "Компьютерная и инженерная графика",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          "after": {
+            "target": {
+              "id": "misis-090302-common-2026-course-8",
+              "name": "Компьютерная и инженерная графика",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-2",
+              "name": "Инженерная графика",
+              "hours": 180,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          }
+        }
+      ],
+      "result": {
+        "mode": "local",
+        "rows": [
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-1",
+              "name": "Введение в специальность",
+              "semester": 1,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-10",
+              "name": "Вычислительные машины, сети и системы",
+              "semester": 1,
+              "hours": 144
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-11",
+              "name": "Программирование и алгоритмизация",
+              "semester": 1,
+              "hours": 180
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-5",
+              "name": "Программирование",
+              "hours": 792,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-2",
+              "name": "История России",
+              "semester": 1,
+              "hours": 144
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-24",
+              "name": "Элективные курсы по физической культуре и спорту",
+              "semester": 1,
+              "hours": null
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-5",
+              "name": "Иностранный язык",
+              "semester": 1,
+              "hours": null
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-3",
+              "name": "Иностранный язык",
+              "hours": 432,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны.",
+              "Для одной или обеих дисциплин часы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-6",
+              "name": "Основы российской государственности",
+              "semester": 1,
+              "hours": 72
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-7",
+              "name": "Математика",
+              "semester": 1,
+              "hours": null
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-12",
+              "name": "Объектно-ориентированное программирование",
+              "semester": 2,
+              "hours": 144
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-30",
+              "name": "Объектно-ориентированное программирование",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-13",
+              "name": "Физика",
+              "semester": 2,
+              "hours": 360
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-10",
+              "name": "Физика",
+              "hours": 324,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны.",
+              "В пройденной дисциплине меньше часов. Разница в академических часах: 36."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-14",
+              "name": "Основы дискретной математики",
+              "semester": 2,
+              "hours": 144
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-11",
+              "name": "Дискретная математика",
+              "hours": 144,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-3",
+              "name": "Персональная эффективность",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-4",
+              "name": "Физическая культура и спорт",
+              "semester": 2,
+              "hours": 72
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-6",
+              "name": "Физическая культура и спорт",
+              "hours": 72,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-8",
+              "name": "Компьютерная и инженерная графика",
+              "semester": 2,
+              "hours": 108
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-2",
+              "name": "Инженерная графика",
+              "hours": 180,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-15",
+              "name": "Философия",
+              "semester": 3,
+              "hours": 108
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-24",
+              "name": "Философия",
+              "hours": 108,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-17",
+              "name": "Базы данных",
+              "semester": 3,
+              "hours": 144
+            },
+            "match": {
+              "id": "bmstu-iu7-bachelor-2021-course-33",
+              "name": "Базы данных",
+              "hours": 288,
+              "kind": "catalog"
+            },
+            "category": "review_required",
+            "explanations": [
+              "Названия совпадают.",
+              "Объём пройденной дисциплины покрывает требуемые часы."
+            ],
+            "warnings": [
+              "Для обеих дисциплин темы не указаны."
+            ]
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-18",
+              "name": "Комбинаторика и теория графов",
+              "semester": 3,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          },
+          {
+            "target": {
+              "id": "misis-090302-common-2026-course-19",
+              "name": "Технологии программирования",
+              "semester": 3,
+              "hours": 108
+            },
+            "match": null,
+            "category": "not_found",
+            "explanations": [
+              "Среди отмеченных дисциплин подходящая пара не найдена."
+            ],
+            "warnings": []
+          }
+        ],
+        "summary": {
+          "total": 18,
+          "possible_match": 0,
+          "review_required": 9,
+          "not_found": 9
+        }
+      }
+    }
+  }
+}

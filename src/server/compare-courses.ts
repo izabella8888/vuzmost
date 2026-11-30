@@ -1,14 +1,16 @@
 import "server-only";
-import type { ComparisonResponse, Course } from "@/contracts/schemas";
+import type { ComparisonResponse } from "@/contracts/schemas";
+import { fullCourseTopicsWarning, type CourseInPeriod } from "@/lib/course-period";
 
 type ComparisonRow = ComparisonResponse["rows"][number];
-export type CompletedCourse = NonNullable<ComparisonRow["match"]> & Pick<Course, "topics">;
+export type CompletedCourse = NonNullable<ComparisonRow["match"]> & Pick<CourseInPeriod, "topics" | "topicsCoverFullCourse">;
 export type SemanticMatches = ReadonlyMap<number, ReadonlyMap<number, ReadonlySet<number>>>;
 
 type Candidate = {
   targetIndex: number;
   source: CompletedCourse;
   possible: boolean;
+  enoughHours: boolean;
   topicCoverage: number;
   nameSimilarity: number;
   explanations: string[];
@@ -31,9 +33,25 @@ function compareNames(sourceName: string, targetName: string) {
   return common / (new Set([...source, ...target]).size || 1);
 }
 
+function aliasKey(normalizedName: string) {
+  return normalizedName.split(" ").sort().join(" ");
+}
+
+// The dictionary admits candidates. The grade still requires evidence about content and hours.
+const nameAliases = [
+  ["физика", "общая физика"],
+  ["инженерная графика", "инженерная и компьютерная графика"],
+  ["физическая культура", "физическая культура и спорт"],
+  ["дискретная математика", "дискретная математика и математическая логика"],
+  ["дискретная математика", "основы дискретной математики"],
+  ["программирование", "программирование и алгоритмизация"],
+  ["аналитическая геометрия", "линейная алгебра и аналитическая геометрия"],
+  ["дифференциальные уравнения", "интегралы и дифференциальные уравнения"],
+].map(([first, second]) => [aliasKey(first), aliasKey(second)]);
+
 function comparePair(
   source: CompletedCourse,
-  target: Course,
+  target: CourseInPeriod,
   targetIndex: number,
   semanticTopics?: ReadonlySet<number>,
 ): Candidate | null {
@@ -49,14 +67,21 @@ function comparePair(
   const commonTopics = matchedTopics.size;
   const semanticMatchAdded = commonTopics > exactMatches;
   const topicCoverage = commonTopics / (targetTopics.size || 1);
-  const sameName = Boolean(normalize(source.name)) && normalize(source.name) === normalize(target.name);
+  const sourceName = normalize(source.name);
+  const targetName = normalize(target.name);
+  const sameName = Boolean(sourceName) && sourceName === targetName;
+  const sourceKey = aliasKey(sourceName);
+  const targetKey = aliasKey(targetName);
+  const alias = nameAliases.some(([first, second]) =>
+    (sourceKey === first && targetKey === second) || (sourceKey === second && targetKey === first));
   const similarName = nameSimilarity >= 0.6;
 
-  if (!similarName && !semanticMatchAdded && !(commonTopics >= 2 && topicCoverage >= 0.5)) return null;
+  if (!similarName && !alias && !semanticMatchAdded && !(commonTopics >= 2 && topicCoverage >= 0.5)) return null;
 
   const explanations: string[] = [];
   const warnings: string[] = [];
   if (sameName) explanations.push("Названия совпадают.");
+  else if (alias) explanations.push("Названия сопоставлены по справочнику. Содержание дисциплин проверяется отдельно.");
   else if (similarName) explanations.push("Названия похожи.");
   if (semanticMatchAdded) {
     const topicNames = target.topics.filter((topic) => {
@@ -66,15 +91,28 @@ function comparePair(
     explanations.push(`ИИ нашёл близкие по смыслу темы ${[...new Set(topicNames)].map((topic) => `«${topic}»`).join(", ")}.`);
   }
 
-  if (sourceTopics.size === 0 || targetTopics.size === 0) {
-    warnings.push("Для одной или обеих дисциплин темы не указаны.");
+  const needsTopicPeriods = source.topicsCoverFullCourse || target.topicsCoverFullCourse;
+  const sourceTopicsMissing = !source.topicsCoverFullCourse && sourceTopics.size === 0;
+  const targetTopicsMissing = !target.topicsCoverFullCourse && targetTopics.size === 0;
+  if (needsTopicPeriods) warnings.push(fullCourseTopicsWarning);
+
+  if (sourceTopicsMissing || targetTopicsMissing) {
+    const side = sourceTopicsMissing && targetTopicsMissing ? "обеих дисциплин"
+      : sourceTopicsMissing ? "пройденной дисциплины" : "принимающей дисциплины";
+    warnings.push(`Для ${side} темы не указаны.`);
   } else if (topicCoverage === 1) {
     explanations.push("Все указанные темы принимающей дисциплины есть в пройденной.");
-  } else if (commonTopics === 0) {
+  } else if (!needsTopicPeriods && commonTopics === 0) {
     warnings.push("Среди указанных тем совпадений не найдено.");
-  } else {
+  } else if (!needsTopicPeriods) {
     explanations.push(`Совпавшие темы принимающей дисциплины: ${commonTopics} из ${targetTopics.size}.`);
-    warnings.push("Часть тем принимающей дисциплины требует проверки.");
+    const gaps = new Map<string, string>();
+    for (const topic of target.topics) {
+      const key = normalize(topic);
+      if (key && !matchedTopics.has(key)) gaps.set(key, topic);
+    }
+    const examples = [...gaps.values()].slice(0, 3).map((topic) => `«${topic}»`);
+    warnings.push(`Темы, покрытие которых не подтверждено: ${examples.join(", ")}${gaps.size > examples.length ? " и другие" : ""}.`);
   }
 
   const enoughHours = source.hours !== null && target.hours !== null && source.hours >= target.hours;
@@ -87,14 +125,14 @@ function comparePair(
   }
 
   return {
-    targetIndex, source, topicCoverage, nameSimilarity,
+    targetIndex, source, topicCoverage, nameSimilarity, enoughHours,
     possible: topicCoverage === 1 && enoughHours,
     explanations, warnings,
   };
 }
 
 export function compareCourses(
-  targetCourses: Course[],
+  targetCourses: CourseInPeriod[],
   completedCourses: CompletedCourse[],
   semanticMatches?: SemanticMatches,
 ): ComparisonResponse {
@@ -108,6 +146,7 @@ export function compareCourses(
   candidates.sort((a, b) => Number(b.possible) - Number(a.possible)
     || b.topicCoverage - a.topicCoverage
     || b.nameSimilarity - a.nameSimilarity
+    || Number(b.enoughHours) - Number(a.enoughHours)
     || a.targetIndex - b.targetIndex
     || a.source.kind.localeCompare(b.source.kind)
     || a.source.id.localeCompare(b.source.id));

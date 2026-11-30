@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Program, ProgramDetails, University } from "@/contracts/schemas";
 import { catalogApi } from "@/lib/api-client";
@@ -15,6 +16,7 @@ type Props = {
   title: string;
   description: string;
   universities: University[];
+  initialUniversityId?: string;
   catalogStatus: "loading" | "ready" | "error";
   onChange: (details: ProgramDetails | null) => void;
 };
@@ -23,10 +25,10 @@ const levels: Record<Program["level"], string> = {
   bachelor: "Бакалавриат", specialist: "Специалитет", master: "Магистратура",
 };
 
-export default function ProgramSelector({ id, title, description, universities, catalogStatus, onChange }: Props) {
-  const [universityId, setUniversityId] = useState("");
+export default function ProgramSelector({ id, title, description, universities, catalogStatus, onChange, initialUniversityId = "" }: Props) {
+  const [universityId, setUniversityId] = useState(initialUniversityId);
   const [programId, setProgramId] = useState("");
-  const [programs, setPrograms] = useState<LoadState<Program[]>>({ status: "idle" });
+  const [programs, setPrograms] = useState<LoadState<Program[]>>({ status: initialUniversityId ? "loading" : "idle" });
   const [details, setDetails] = useState<LoadState<ProgramDetails>>({ status: "idle" });
   const [programsAttempt, setProgramsAttempt] = useState(0);
   const [detailsAttempt, setDetailsAttempt] = useState(0);
@@ -71,7 +73,8 @@ export default function ProgramSelector({ id, title, description, universities, 
   }
 
   return (
-    <section className={styles.card} aria-labelledby={`${id}-title`}>
+    <section className={styles.card} aria-labelledby={`${id}-title`} data-side={id}>
+      <span className={styles.illustration} aria-hidden="true">{id === "source" ? "🏛️" : "🎓"}</span>
       <span className={styles.step}>{id === "source" ? "01 · Сейчас" : "02 · После перевода"}</span>
       <h3 id={`${id}-title`}>{title}</h3>
       <p className={styles.description}>{description}</p>
@@ -87,7 +90,7 @@ export default function ProgramSelector({ id, title, description, universities, 
         setDetails({ status: event.target.value ? "loading" : "idle" });
       }}>
         <option value="">Выберите программу</option>
-        {programs.status === "ready" && programs.data.map((program) => <option key={program.id} value={program.id}>{program.code} · {program.name} · {program.curriculumYear}</option>)}
+        {programs.status === "ready" && programs.data.map((program) => <option key={program.id} value={program.id}>{program.code} · {program.name} · {program.curriculumYear}{program.dataKind === "official" ? ` · сем. 1–${program.maxSemester}` : ""}</option>)}
       </select>
 
       {!universityId && <p className={styles.hint}>Сначала выберите университет.</p>}
@@ -103,14 +106,8 @@ export default function ProgramSelector({ id, title, description, universities, 
         {details.status === "ready" && <>
           <p className={styles.meta}>{levels[details.data.program.level]} · План {details.data.program.curriculumYear} года</p>
           {details.data.program.dataKind === "demo" && <p className={styles.demo}>Демонстрационный учебный план. Не является официальным документом вуза.</p>}
-          <h4>Дисциплины программы</h4>
-          {details.data.courses.length === 0 ? <p>Дисциплины пока не добавлены.</p> : <ul className={styles.courses}>
-            {details.data.courses.map((course) => <li key={course.id}>
-              <strong>{course.name}</strong>
-              <span>Семестр {course.semester} · {course.hours === null ? "Часы не указаны" : `${course.hours} акад. ч.`}</span>
-              {course.topics.length > 0 && <p>{course.topics.join(" · ")}</p>}
-            </li>)}
-          </ul>}
+          {details.data.program.dataKind === "official" && <p className={styles.meta}>Официальный план · семестры 1–{details.data.program.maxSemester}</p>}
+          <Link href={`/programs/${details.data.program.id}`} target="_blank" rel="noopener">Дисциплины ({details.data.courses.length}) ↗</Link>
         </>}
       </div>}
     </section>

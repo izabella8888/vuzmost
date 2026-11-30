@@ -1,0 +1,25 @@
+.page { max-width: 1200px; margin: auto; padding: 44px 40px 64px; }
+.hero { max-width: 650px; margin-bottom: 32px; }
+.back { color: var(--accent); font-size: .875rem; font-weight: 650; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); letter-spacing: -.05em; line-height: 1.06; margin: 18px 0 12px; }
+.hero p { color: var(--muted); margin: 0; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px 24px; }
+.card { min-width: 0; border-top: 1px solid var(--border); padding: 16px 0; }
+.body h2 { font-size: 1rem; line-height: 1.35; margin: 0; }
+.field { color: var(--muted); font-size: .76rem; margin: 3px 0 8px; }
+.fact { margin: 0 0 8px; font-size: .9rem; line-height: 1.4; }
+.fact strong { display: block; color: var(--accent); font-size: 1.5rem; }
+.details summary { width: fit-content; cursor: pointer; font-size: .85rem; font-weight: 600; }
+.details summary::marker { color: var(--accent); }
+.reveal { color: var(--muted); font-size: .85rem; line-height: 1.55; }
+.reveal p { margin: 8px 0; }
+.reveal a, .compare { color: var(--accent); }
+.details[open] .reveal { animation: reveal 180ms ease-out both; }
+.compare { display: inline-block; margin-top: 10px; font-size: .85rem; font-weight: 650; }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 950px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .page { padding: 28px 22px 48px; }
+  .grid { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .details[open] .reveal { animation: none; } }

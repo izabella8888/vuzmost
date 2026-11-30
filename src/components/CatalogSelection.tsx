@@ -12,8 +12,9 @@ type CatalogState =
   | { status: "ready"; items: University[] }
   | { status: "error"; message: string };
 
-export default function CatalogSelection() {
+export default function CatalogSelection({ initialTargetUniversityId }: { initialTargetUniversityId?: string }) {
   const [state, setState] = useState<CatalogState>({ status: "loading" });
+  const [editing, setEditing] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [source, setSource] = useState<ProgramDetails | null>(null);
   const [target, setTarget] = useState<ProgramDetails | null>(null);
@@ -28,11 +29,13 @@ export default function CatalogSelection() {
   }, [attempt]);
 
   const universities = state.status === "ready" ? state.items : [];
+  const targetPreset = universities.find((university) => university.id === initialTargetUniversityId)?.id;
   return (
-    <section className={styles.section} aria-labelledby="catalog-title">
+    <>
+    <section hidden={editing} className={styles.section} aria-labelledby="catalog-title">
       <div className={styles.heading}>
         <h2 id="catalog-title">Выберите программы для перевода</h2>
-        <p>Выберите две программы, отметьте пройденные предметы и получите предварительную оценку.</p>
+        <p>Сравните программы московских вузов. В начале списка — вузы по рейтингу RAEX-100 за 2026 год.</p>
       </div>
       <div aria-live="polite">
         {state.status === "loading" && <p role="status" className={styles.notice}>Загружаем каталог университетов…</p>}
@@ -45,9 +48,17 @@ export default function CatalogSelection() {
       </div>}
       <div className={styles.grid}>
         <ProgramSelector key={`source-${attempt}`} id="source" title="Откуда переводитесь" description="Ваш текущий вуз и образовательная программа." universities={universities} catalogStatus={state.status} onChange={setSource} />
-        <ProgramSelector key={`target-${attempt}`} id="target" title="Куда хотите перевестись" description="Вуз и программа, которые вы рассматриваете." universities={universities} catalogStatus={state.status} onChange={setTarget} />
+        <ProgramSelector key={`target-${attempt}-${targetPreset ?? ""}`} id="target" initialUniversityId={targetPreset} title="Куда хотите перевестись" description="Вуз и программа, которые вы рассматриваете." universities={universities} catalogStatus={state.status} onChange={setTarget} />
       </div>
-      {source ? <ComparisonForm key={source.program.id} source={source} target={target} sourceUniversity={universities.find((item) => item.id === source.program.universityId)?.name ?? ""} targetUniversity={universities.find((item) => item.id === target?.program.universityId)?.name ?? ""} /> : <p className={styles.note}>Для отметки пройденных дисциплин выберите текущую программу.</p>}
+      <p><button className="button-primary" type="button" disabled={!source || !target} onClick={() => {
+        setEditing(true);
+        window.scrollTo(0, 0);
+      }}>Выбрать период →</button></p>
     </section>
+    {source && <div hidden={!editing}><ComparisonForm key={source.program.id} source={source} target={target} active={editing}
+      onBack={() => { setEditing(false); window.scrollTo(0, 0); }}
+      sourceUniversity={universities.find((item) => item.id === source.program.universityId)?.name ?? ""}
+      targetUniversity={universities.find((item) => item.id === target?.program.universityId)?.name ?? ""} /></div>}
+    </>
   );
 }

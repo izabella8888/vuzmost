@@ -1,0 +1,1856 @@
+{
+  "mai-090304-to-090301": {
+    "version": {
+      "snapshot": "VuzMost-unified-2026-11-30.zip",
+      "archiveSha256": "936f04df693363741f26125b27ae5596ba16624b9327122a4d0bcf13afe68c5c",
+      "catalogSha256": "78512f8c02095635c6ddc71c40f62ea075296d27d20b519f0bae47c191dbfc19",
+      "comparisonSha256": "5e082bd7826f66d8f513ec47e3d2d336386828a0bffb1324339eb2911180fb28",
+      "periodSha256": "99af46cc2e9f97cc181bea238a043733be1b2f163fddacbffcb072c7a938b1fe",
+      "appVersion": "0.1.0"
+    },
+    "algorithmSha256": "5e082bd7826f66d8f513ec47e3d2d336386828a0bffb1324339eb2911180fb28",
+    "periodSha256": "99af46cc2e9f97cc181bea238a043733be1b2f163fddacbffcb072c7a938b1fe",
+    "currentCatalogSha256": "e061decebe40afc69be9b1b6b66313c881c70154853299ba870186e0af28d024",
+    "baselineFileSha256": "1f8a2d52139ab2a36f421447cc60f80b1f4a69196671b8e10787d69bc23f09ba",
+    "request": {
+      "sourceProgramId": "mai-090304-software-systems-full-time-2023",
+      "targetProgramId": "mai-090301-computing-software-full-time-2023",
+      "sourceSemester": 2,
+      "targetSemester": 2,
+      "mode": "local",
+      "completedCourses": [
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-01"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-02"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-03"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-06"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-09"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-10"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-11"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-16"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-17"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-28"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-29"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-30"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-53"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-07"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-13"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-14"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-18"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-41"
+        }
+      ]
+    },
+    "httpStatus": 200,
+    "matchesBaselineExactly": true,
+    "summary": {
+      "total": 19,
+      "possible_match": 12,
+      "review_required": 6,
+      "not_found": 1
+    },
+    "totalPairsProbed": 342,
+    "targetsWithCompetingSources": [],
+    "sourcesWithCompetingTargets": [],
+    "admittedPairs": [
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-02",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-28",
+        "matchedNameWords": [
+          "основы",
+          "российской",
+          "государственности"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "что такое россия",
+          "российское государство цивилизация",
+          "российское мировоззрение и ценности российской цивилизации",
+          "политическое устройство россии",
+          "вызовы будущего и развитие страны"
+        ],
+        "targetTopicCountInPeriod": 5,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-03",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-01",
+        "matchedNameWords": [
+          "история",
+          "россии"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "российское государство с ix по xvii век",
+          "реформы xviii и первой половины xix века",
+          "российская империя от великих реформ до революции",
+          "российское государство в xx веке"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-04",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-02",
+        "matchedNameWords": [
+          "философия"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "предмет и статус философии в современном мире",
+          "вечные и современные философские проблемы школ запада и востока",
+          "русская философия единство многообразия",
+          "философия бытия и познания философская теория информации",
+          "философская антропология и аксиология",
+          "социальная философия философия политики и глобальных процессов",
+          "философия науки и техники философские проблемы информационного общества",
+          "научно технологическое развитие и новая этическая парадигма xxi в этические и эстетические ценности техносферы"
+        ],
+        "targetTopicCountInPeriod": 8,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-05",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-03",
+        "matchedNameWords": [
+          "правоведение"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "основы государства и права",
+          "отрасли права"
+        ],
+        "targetTopicCountInPeriod": 2,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-08",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-06",
+        "matchedNameWords": [
+          "введение",
+          "в",
+          "профессиональную",
+          "деятельность"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "разработка и сопровождение информационных систем",
+          "области программной инженерии",
+          "этапы разработки ит проектов",
+          "вычислительные машины и сети"
+        ],
+        "targetTopicCountInPeriod": 5,
+        "topicCoverageAsComputed": 0.8,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-11",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-09",
+        "matchedNameWords": [
+          "иностранный",
+          "язык"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-12",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-10",
+        "matchedNameWords": [
+          "математический",
+          "анализ"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "элементы теории множеств функции теория пределов",
+          "дифференциальное исчисление функции одной переменной",
+          "интегральное исчисление функции одной переменной",
+          "несобственные интегралы и интегралы зависящие от параметра",
+          "дифференциальное исчисление функций многих переменных",
+          "кратные криволинейные и поверхностные интегралы",
+          "элементы теории поля",
+          "ряды"
+        ],
+        "targetTopicCountInPeriod": 8,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-13",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-11",
+        "matchedNameWords": [
+          "линейная",
+          "алгебра",
+          "и",
+          "аналитическая",
+          "геометрия"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "матрицы и системы линейных уравнений",
+          "линейные преобразования линейных пространств",
+          "векторная алгебра",
+          "элементы аналитической геометрии"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-19",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-16",
+        "matchedNameWords": [
+          "введение",
+          "в",
+          "авиационную",
+          "и",
+          "ракетно",
+          "космическую",
+          "технику"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "введение цели и содержание дисциплины",
+          "объекты управления авиационной и ракетно космической техники",
+          "основные этапы развития и создания авиационной техники",
+          "новые информационные технологии в создании бортового оборудования"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-20",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-17",
+        "matchedNameWords": [
+          "инженерная",
+          "и",
+          "компьютерная",
+          "графика"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "общие правила выполнения чертежей"
+        ],
+        "targetTopicCountInPeriod": 1,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-30",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-29",
+        "matchedNameWords": [
+          "физическая",
+          "культура"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-31",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-53",
+        "matchedNameWords": [
+          "технологии"
+        ],
+        "nameSimilarity": 0.3333333333333333,
+        "matchedNormalizedTopics": [
+          "данные и информация",
+          "обработка данных в вычислительных машинах",
+          "офисное программное обеспечение",
+          "файлы и файловые системы"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-51",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-30",
+        "matchedNameWords": [
+          "дискретная",
+          "математика",
+          "и",
+          "математическая",
+          "логика"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "теория множеств",
+          "логика высказываний",
+          "исчисление высказываний",
+          "логика предикатов"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-09",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-07",
+        "matchedNameWords": [
+          "экономическая",
+          "теория"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "введение в экономическую теорию",
+          "микроэкономика",
+          "макроэкономика"
+        ],
+        "targetTopicCountInPeriod": 3,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-15",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-13",
+        "matchedNameWords": [
+          "теория",
+          "вероятностей",
+          "и",
+          "математическая",
+          "статистика"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "случайные события",
+          "случайные величины",
+          "случайные последовательности",
+          "математическая статистика"
+        ],
+        "targetTopicCountInPeriod": 4,
+        "topicCoverageAsComputed": 1,
+        "isolatedCategory": "possible_match"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-16",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-14",
+        "matchedNameWords": [
+          "общая",
+          "физика"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-21",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-18",
+        "matchedNameWords": [
+          "программирование"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "mai-090301-computing-software-full-time-2023-b1-40",
+        "sourceId": "mai-090304-software-systems-full-time-2023-b1-41",
+        "matchedNameWords": [
+          "теория",
+          "чисел"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [
+          "делимость и математическая индукция",
+          "алгоритм евклида и цепные дроби",
+          "уравнения в целых числах",
+          "простые числа и основная теорема арифметики",
+          "теоремы чебышева"
+        ],
+        "targetTopicCountInPeriod": 6,
+        "topicCoverageAsComputed": 0.8333333333333334,
+        "isolatedCategory": "review_required"
+      }
+    ],
+    "selectedRows": [
+      {
+        "row": {
+          "target": {
+            "id": "mai-090301-computing-software-full-time-2023-b1-08",
+            "name": "Введение в профессиональную деятельность",
+            "semester": 1,
+            "hours": 72
+          },
+          "match": {
+            "id": "mai-090304-software-systems-full-time-2023-b1-06",
+            "name": "Введение в профессиональную деятельность",
+            "hours": 72,
+            "kind": "catalog"
+          },
+          "category": "review_required",
+          "explanations": [
+            "Названия совпадают.",
+            "Совпавшие темы принимающей дисциплины: 4 из 5.",
+            "Объём пройденной дисциплины покрывает требуемые часы."
+          ],
+          "warnings": [
+            "Темы, покрытие которых не подтверждено: «Моделирование процессов разработки»."
+          ]
+        },
+        "target": {
+          "id": "mai-090301-computing-software-full-time-2023-b1-08",
+          "name": "Введение в профессиональную деятельность",
+          "limit": 2,
+          "hoursInPeriod": 72,
+          "catalogHours": 72,
+          "catalogSemesterLoads": [
+            {
+              "semester": 1,
+              "hours": 72
+            }
+          ],
+          "courseSemesters": [
+            1
+          ],
+          "catalogTopics": [
+            "Разработка и сопровождение информационных систем",
+            "Области программной инженерии",
+            "Этапы разработки ИТ-проектов",
+            "Моделирование процессов разработки",
+            "Вычислительные машины и сети"
+          ],
+          "topicsCompared": [
+            "Разработка и сопровождение информационных систем",
+            "Области программной инженерии",
+            "Этапы разработки ИТ-проектов",
+            "Моделирование процессов разработки",
+            "Вычислительные машины и сети"
+          ],
+          "catalogTopicsScope": "whole course (no topic-by-semester field)",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-06",
+              "name": "Введение в профессиональную деятельность",
+              "limit": 2,
+              "hoursInPeriod": 72,
+              "catalogHours": 72,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 72
+                }
+              ],
+              "courseSemesters": [
+                1
+              ],
+              "catalogTopics": [
+                "Разработка и сопровождение информационных систем",
+                "Области программной инженерии",
+                "Этапы разработки ИТ-проектов",
+                "Моделирование процессов в IDEF0",
+                "Вычислительные машины и сети"
+              ],
+              "topicsCompared": [
+                "Разработка и сопровождение информационных систем",
+                "Области программной инженерии",
+                "Этапы разработки ИТ-проектов",
+                "Моделирование процессов в IDEF0",
+                "Вычислительные машины и сети"
+              ],
+              "catalogTopicsScope": "whole course (no topic-by-semester field)",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "mai-090304-software-systems-full-time-2023-b1-06",
+              "matchedNameWords": [
+                "введение",
+                "в",
+                "профессиональную",
+                "деятельность"
+              ],
+              "nameSimilarity": 1,
+              "matchedNormalizedTopics": [
+                "разработка и сопровождение информационных систем",
+                "области программной инженерии",
+                "этапы разработки ит проектов",
+                "вычислительные машины и сети"
+              ],
+              "targetTopicCountInPeriod": 5,
+              "topicCoverageAsComputed": 0.8,
+              "isolatedCategory": "review_required"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "mai-090301-computing-software-full-time-2023-b1-40",
+            "name": "Теория чисел",
+            "semester": 2,
+            "hours": 72
+          },
+          "match": {
+            "id": "mai-090304-software-systems-full-time-2023-b1-41",
+            "name": "Теория чисел",
+            "hours": 72,
+            "kind": "catalog"
+          },
+          "category": "review_required",
+          "explanations": [
+            "Названия совпадают.",
+            "Совпавшие темы принимающей дисциплины: 5 из 6.",
+            "Объём пройденной дисциплины покрывает требуемые часы."
+          ],
+          "warnings": [
+            "Темы, покрытие которых не подтверждено: «Дзета-функция Римана и тождество Эйлера»."
+          ]
+        },
+        "target": {
+          "id": "mai-090301-computing-software-full-time-2023-b1-40",
+          "name": "Теория чисел",
+          "limit": 2,
+          "hoursInPeriod": 72,
+          "catalogHours": 72,
+          "catalogSemesterLoads": [
+            {
+              "semester": 2,
+              "hours": 72
+            }
+          ],
+          "courseSemesters": [
+            2
+          ],
+          "catalogTopics": [
+            "Делимость и математическая индукция",
+            "Алгоритм Евклида и цепные дроби",
+            "Уравнения в целых числах",
+            "Простые числа и основная теорема арифметики",
+            "Теоремы Чебышёва",
+            "Дзета-функция Римана и тождество Эйлера"
+          ],
+          "topicsCompared": [
+            "Делимость и математическая индукция",
+            "Алгоритм Евклида и цепные дроби",
+            "Уравнения в целых числах",
+            "Простые числа и основная теорема арифметики",
+            "Теоремы Чебышёва",
+            "Дзета-функция Римана и тождество Эйлера"
+          ],
+          "catalogTopicsScope": "whole course (no topic-by-semester field)",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-41",
+              "name": "Теория чисел",
+              "limit": 2,
+              "hoursInPeriod": 72,
+              "catalogHours": 72,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 2,
+                  "hours": 72
+                }
+              ],
+              "courseSemesters": [
+                2
+              ],
+              "catalogTopics": [
+                "Делимость и математическая индукция",
+                "Алгоритм Евклида и цепные дроби",
+                "Уравнения в целых числах",
+                "Простые числа и основная теорема арифметики",
+                "Теоремы Чебышёва",
+                "Числовые ряды и теорема Эйлера о простых числах"
+              ],
+              "topicsCompared": [
+                "Делимость и математическая индукция",
+                "Алгоритм Евклида и цепные дроби",
+                "Уравнения в целых числах",
+                "Простые числа и основная теорема арифметики",
+                "Теоремы Чебышёва",
+                "Числовые ряды и теорема Эйлера о простых числах"
+              ],
+              "catalogTopicsScope": "whole course (no topic-by-semester field)",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "mai-090304-software-systems-full-time-2023-b1-41",
+              "matchedNameWords": [
+                "теория",
+                "чисел"
+              ],
+              "nameSimilarity": 1,
+              "matchedNormalizedTopics": [
+                "делимость и математическая индукция",
+                "алгоритм евклида и цепные дроби",
+                "уравнения в целых числах",
+                "простые числа и основная теорема арифметики",
+                "теоремы чебышева"
+              ],
+              "targetTopicCountInPeriod": 6,
+              "topicCoverageAsComputed": 0.8333333333333334,
+              "isolatedCategory": "review_required"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "mai-090301-computing-software-full-time-2023-b1-21",
+            "name": "Программирование",
+            "semester": 2,
+            "hours": 108
+          },
+          "match": {
+            "id": "mai-090304-software-systems-full-time-2023-b1-18",
+            "name": "Программирование",
+            "hours": 108,
+            "kind": "catalog"
+          },
+          "category": "review_required",
+          "explanations": [
+            "Названия совпадают.",
+            "Объём пройденной дисциплины покрывает требуемые часы."
+          ],
+          "warnings": [
+            "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам."
+          ]
+        },
+        "target": {
+          "id": "mai-090301-computing-software-full-time-2023-b1-21",
+          "name": "Программирование",
+          "limit": 2,
+          "hoursInPeriod": 108,
+          "catalogHours": 324,
+          "catalogSemesterLoads": [
+            {
+              "semester": 2,
+              "hours": 108
+            },
+            {
+              "semester": 3,
+              "hours": 108
+            },
+            {
+              "semester": 4,
+              "hours": 108
+            }
+          ],
+          "courseSemesters": [
+            2,
+            3,
+            4
+          ],
+          "catalogTopics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы",
+            "Структуры и библиотеки в языке Си",
+            "Принципы ООП"
+          ],
+          "topicsCompared": [],
+          "catalogTopicsScope": "whole course (no topic-by-semester field)",
+          "topicsExcludedForPartialPeriod": true
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-18",
+              "name": "Программирование",
+              "limit": 2,
+              "hoursInPeriod": 108,
+              "catalogHours": 324,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 2,
+                  "hours": 108
+                },
+                {
+                  "semester": 3,
+                  "hours": 108
+                },
+                {
+                  "semester": 4,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                2,
+                3,
+                4
+              ],
+              "catalogTopics": [
+                "Понятие информации. Количество и качество информации",
+                "Представление информации в офисных программах",
+                "Алгоритмизация и программирование",
+                "Файлы и файловые системы",
+                "Структуры и библиотеки в языке Си",
+                "Принципы ООП"
+              ],
+              "topicsCompared": [],
+              "catalogTopicsScope": "whole course (no topic-by-semester field)",
+              "topicsExcludedForPartialPeriod": true
+            },
+            "pair": {
+              "sourceId": "mai-090304-software-systems-full-time-2023-b1-18",
+              "matchedNameWords": [
+                "программирование"
+              ],
+              "nameSimilarity": 1,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "review_required"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "mai-090301-computing-software-full-time-2023-b1-11",
+            "name": "Иностранный язык",
+            "semester": 1,
+            "hours": null
+          },
+          "match": {
+            "id": "mai-090304-software-systems-full-time-2023-b1-09",
+            "name": "Иностранный язык",
+            "hours": 108,
+            "kind": "catalog"
+          },
+          "category": "review_required",
+          "explanations": [
+            "Названия совпадают."
+          ],
+          "warnings": [
+            "Темы указаны за весь курс. Для выбранных семестров нужна разбивка по темам.",
+            "Для одной или обеих дисциплин часы не указаны."
+          ]
+        },
+        "target": {
+          "id": "mai-090301-computing-software-full-time-2023-b1-11",
+          "name": "Иностранный язык",
+          "limit": 2,
+          "hoursInPeriod": null,
+          "catalogHours": 324,
+          "catalogSemesterLoads": [
+            {
+              "semester": 1,
+              "hours": null
+            },
+            {
+              "semester": 2,
+              "hours": null
+            },
+            {
+              "semester": 3,
+              "hours": null
+            },
+            {
+              "semester": 4,
+              "hours": null
+            }
+          ],
+          "courseSemesters": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-09",
+              "name": "Иностранный язык",
+              "limit": 2,
+              "hoursInPeriod": 108,
+              "catalogHours": 324,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 54
+                },
+                {
+                  "semester": 2,
+                  "hours": 54
+                },
+                {
+                  "semester": 3,
+                  "hours": 108
+                },
+                {
+                  "semester": 4,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "catalogTopics": [
+                "Higher Education",
+                "Environment Protection",
+                "Electricity",
+                "Television",
+                "The Computer Race",
+                "Made in Space",
+                "Transport for Tomorrow",
+                "A New Era for Aircraft",
+                "Descending to new Ocean Depth",
+                "Laser",
+                "Superconductivity",
+                "The International Space Station"
+              ],
+              "topicsCompared": [],
+              "catalogTopicsScope": "whole course (no topic-by-semester field)",
+              "topicsExcludedForPartialPeriod": true
+            },
+            "pair": {
+              "sourceId": "mai-090304-software-systems-full-time-2023-b1-09",
+              "matchedNameWords": [
+                "иностранный",
+                "язык"
+              ],
+              "nameSimilarity": 1,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "review_required"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "mai-090301-computing-software-full-time-2023-b1-32",
+            "name": "Web-технологии",
+            "semester": 2,
+            "hours": 108
+          },
+          "match": null,
+          "category": "not_found",
+          "explanations": [
+            "Среди отмеченных дисциплин подходящая пара не найдена."
+          ],
+          "warnings": []
+        },
+        "target": {
+          "id": "mai-090301-computing-software-full-time-2023-b1-32",
+          "name": "Web-технологии",
+          "limit": 2,
+          "hoursInPeriod": 108,
+          "catalogHours": 108,
+          "catalogSemesterLoads": [
+            {
+              "semester": 2,
+              "hours": 108
+            }
+          ],
+          "courseSemesters": [
+            2
+          ],
+          "catalogTopics": [
+            "Сетевое соединение",
+            "Работа с web-страницами",
+            "Протоколы интернета",
+            "Сервисы и возможности"
+          ],
+          "topicsCompared": [
+            "Сетевое соединение",
+            "Работа с web-страницами",
+            "Протоколы интернета",
+            "Сервисы и возможности"
+          ],
+          "catalogTopicsScope": "whole course (no topic-by-semester field)",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "mai-090304-software-systems-full-time-2023-b1-53",
+              "name": "Информационные технологии",
+              "limit": 2,
+              "hoursInPeriod": 216,
+              "catalogHours": 216,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 108
+                },
+                {
+                  "semester": 2,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                1,
+                2
+              ],
+              "catalogTopics": [
+                "Данные и информация",
+                "Обработка данных в вычислительных машинах",
+                "Офисное программное обеспечение",
+                "Файлы и файловые системы",
+                "Архитектура программного обеспечения"
+              ],
+              "topicsCompared": [
+                "Данные и информация",
+                "Обработка данных в вычислительных машинах",
+                "Офисное программное обеспечение",
+                "Файлы и файловые системы",
+                "Архитектура программного обеспечения"
+              ],
+              "catalogTopicsScope": "whole course (no topic-by-semester field)",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "mai-090304-software-systems-full-time-2023-b1-53",
+              "matchedNameWords": [
+                "технологии"
+              ],
+              "nameSimilarity": 0.3333333333333333,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 4,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "bmstu-iu7-to-misis-090302": {
+    "version": {
+      "snapshot": "VuzMost-unified-2026-11-30.zip",
+      "archiveSha256": "936f04df693363741f26125b27ae5596ba16624b9327122a4d0bcf13afe68c5c",
+      "catalogSha256": "78512f8c02095635c6ddc71c40f62ea075296d27d20b519f0bae47c191dbfc19",
+      "comparisonSha256": "5e082bd7826f66d8f513ec47e3d2d336386828a0bffb1324339eb2911180fb28",
+      "periodSha256": "99af46cc2e9f97cc181bea238a043733be1b2f163fddacbffcb072c7a938b1fe",
+      "appVersion": "0.1.0"
+    },
+    "algorithmSha256": "5e082bd7826f66d8f513ec47e3d2d336386828a0bffb1324339eb2911180fb28",
+    "periodSha256": "99af46cc2e9f97cc181bea238a043733be1b2f163fddacbffcb072c7a938b1fe",
+    "currentCatalogSha256": "e061decebe40afc69be9b1b6b66313c881c70154853299ba870186e0af28d024",
+    "baselineFileSha256": "47729911e53e3b7f7a7b86f6cdc383ebbc13c4b704791c6454b6b258c6a8db99",
+    "request": {
+      "sourceProgramId": "bmstu-iu7-bachelor-2021",
+      "targetProgramId": "misis-090302-common-2026",
+      "sourceSemester": 7,
+      "targetSemester": 3,
+      "mode": "local",
+      "completedCourses": [
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-1"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-2"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-26"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-3"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-4"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-5"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-6"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-10"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-27"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-7"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-8"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-9"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-11"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-12"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-13"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-28"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-14"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-15"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-16"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-17"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-29"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-30"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-31"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-32"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-18"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-19"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-33"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-34"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-20"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-21"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-22"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-35"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-36"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-37"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-23"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-24"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-25"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-38"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-39"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-40"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "bmstu-iu7-bachelor-2021-course-41"
+        }
+      ]
+    },
+    "httpStatus": 200,
+    "matchesBaselineExactly": true,
+    "summary": {
+      "total": 18,
+      "possible_match": 0,
+      "review_required": 6,
+      "not_found": 12
+    },
+    "totalPairsProbed": 738,
+    "targetsWithCompetingSources": [],
+    "sourcesWithCompetingTargets": [],
+    "admittedPairs": [
+      {
+        "targetId": "misis-090302-common-2026-course-5",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-3",
+        "matchedNameWords": [
+          "иностранный",
+          "язык"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "misis-090302-common-2026-course-12",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-30",
+        "matchedNameWords": [
+          "объектно",
+          "ориентированное",
+          "программирование"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "misis-090302-common-2026-course-13",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-10",
+        "matchedNameWords": [
+          "физика"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "misis-090302-common-2026-course-4",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-6",
+        "matchedNameWords": [
+          "физическая",
+          "культура",
+          "и",
+          "спорт"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "misis-090302-common-2026-course-15",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-24",
+        "matchedNameWords": [
+          "философия"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      },
+      {
+        "targetId": "misis-090302-common-2026-course-17",
+        "sourceId": "bmstu-iu7-bachelor-2021-course-33",
+        "matchedNameWords": [
+          "базы",
+          "данных"
+        ],
+        "nameSimilarity": 1,
+        "matchedNormalizedTopics": [],
+        "targetTopicCountInPeriod": 0,
+        "topicCoverageAsComputed": 0,
+        "isolatedCategory": "review_required"
+      }
+    ],
+    "selectedRows": [
+      {
+        "row": {
+          "target": {
+            "id": "misis-090302-common-2026-course-8",
+            "name": "Компьютерная и инженерная графика",
+            "semester": 2,
+            "hours": 108
+          },
+          "match": null,
+          "category": "not_found",
+          "explanations": [
+            "Среди отмеченных дисциплин подходящая пара не найдена."
+          ],
+          "warnings": []
+        },
+        "target": {
+          "id": "misis-090302-common-2026-course-8",
+          "name": "Компьютерная и инженерная графика",
+          "limit": 3,
+          "hoursInPeriod": 108,
+          "catalogHours": 108,
+          "catalogSemesterLoads": [
+            {
+              "semester": 2,
+              "hours": 108
+            }
+          ],
+          "courseSemesters": [
+            2
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-2",
+              "name": "Инженерная графика",
+              "limit": 7,
+              "hoursInPeriod": 180,
+              "catalogHours": 180,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 180
+                }
+              ],
+              "courseSemesters": [
+                1
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-2",
+              "matchedNameWords": [
+                "инженерная",
+                "графика"
+              ],
+              "nameSimilarity": 0.5,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-31",
+              "name": "Компьютерная графика",
+              "limit": 7,
+              "hoursInPeriod": 216,
+              "catalogHours": 216,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 4,
+                  "hours": 144
+                },
+                {
+                  "semester": 5,
+                  "hours": 72
+                }
+              ],
+              "courseSemesters": [
+                4,
+                5
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-31",
+              "matchedNameWords": [
+                "компьютерная",
+                "графика"
+              ],
+              "nameSimilarity": 0.5,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "misis-090302-common-2026-course-14",
+            "name": "Основы дискретной математики",
+            "semester": 2,
+            "hours": 144
+          },
+          "match": null,
+          "category": "not_found",
+          "explanations": [
+            "Среди отмеченных дисциплин подходящая пара не найдена."
+          ],
+          "warnings": []
+        },
+        "target": {
+          "id": "misis-090302-common-2026-course-14",
+          "name": "Основы дискретной математики",
+          "limit": 3,
+          "hoursInPeriod": 144,
+          "catalogHours": 144,
+          "catalogSemesterLoads": [
+            {
+              "semester": 2,
+              "hours": 144
+            }
+          ],
+          "courseSemesters": [
+            2
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-11",
+              "name": "Дискретная математика",
+              "limit": 7,
+              "hoursInPeriod": 144,
+              "catalogHours": 144,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 3,
+                  "hours": 144
+                }
+              ],
+              "courseSemesters": [
+                3
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-11",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "misis-090302-common-2026-course-11",
+            "name": "Программирование и алгоритмизация",
+            "semester": 1,
+            "hours": 180
+          },
+          "match": null,
+          "category": "not_found",
+          "explanations": [
+            "Среди отмеченных дисциплин подходящая пара не найдена."
+          ],
+          "warnings": []
+        },
+        "target": {
+          "id": "misis-090302-common-2026-course-11",
+          "name": "Программирование и алгоритмизация",
+          "limit": 3,
+          "hoursInPeriod": 180,
+          "catalogHours": 180,
+          "catalogSemesterLoads": [
+            {
+              "semester": 1,
+              "hours": 180
+            }
+          ],
+          "courseSemesters": [
+            1
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-5",
+              "name": "Программирование",
+              "limit": 7,
+              "hoursInPeriod": 792,
+              "catalogHours": 792,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 360
+                },
+                {
+                  "semester": 2,
+                  "hours": 216
+                },
+                {
+                  "semester": 3,
+                  "hours": 216
+                }
+              ],
+              "courseSemesters": [
+                1,
+                2,
+                3
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-5",
+              "matchedNameWords": [
+                "программирование"
+              ],
+              "nameSimilarity": 0.3333333333333333,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-32",
+              "name": "Вычислительные алгоритмы",
+              "limit": 7,
+              "hoursInPeriod": 108,
+              "catalogHours": 108,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 4,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                4
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-32",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-34",
+              "name": "Анализ алгоритмов",
+              "limit": 7,
+              "hoursInPeriod": 108,
+              "catalogHours": 108,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 5,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                5
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-34",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "misis-090302-common-2026-course-7",
+            "name": "Математика",
+            "semester": 1,
+            "hours": null
+          },
+          "match": null,
+          "category": "not_found",
+          "explanations": [
+            "Среди отмеченных дисциплин подходящая пара не найдена."
+          ],
+          "warnings": []
+        },
+        "target": {
+          "id": "misis-090302-common-2026-course-7",
+          "name": "Математика",
+          "limit": 3,
+          "hoursInPeriod": null,
+          "catalogHours": 900,
+          "catalogSemesterLoads": [
+            {
+              "semester": 1,
+              "hours": null
+            },
+            {
+              "semester": 2,
+              "hours": null
+            },
+            {
+              "semester": 3,
+              "hours": null
+            },
+            {
+              "semester": 4,
+              "hours": null
+            }
+          ],
+          "courseSemesters": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-1",
+              "name": "Аналитическая геометрия",
+              "limit": 7,
+              "hoursInPeriod": 144,
+              "catalogHours": 144,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 144
+                }
+              ],
+              "courseSemesters": [
+                1
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-1",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-4",
+              "name": "Математический анализ",
+              "limit": 7,
+              "hoursInPeriod": 180,
+              "catalogHours": 180,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 1,
+                  "hours": 180
+                }
+              ],
+              "courseSemesters": [
+                1
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-4",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-7",
+              "name": "Интегралы и дифференциальные уравнения",
+              "limit": 7,
+              "hoursInPeriod": 180,
+              "catalogHours": 180,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 2,
+                  "hours": 180
+                }
+              ],
+              "courseSemesters": [
+                2
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-7",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          },
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-9",
+              "name": "Линейная алгебра и функции нескольких переменных",
+              "limit": 7,
+              "hoursInPeriod": 144,
+              "catalogHours": 144,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 2,
+                  "hours": 144
+                }
+              ],
+              "courseSemesters": [
+                2
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-9",
+              "matchedNameWords": [],
+              "nameSimilarity": 0,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "not_found"
+            }
+          }
+        ]
+      },
+      {
+        "row": {
+          "target": {
+            "id": "misis-090302-common-2026-course-15",
+            "name": "Философия",
+            "semester": 3,
+            "hours": 108
+          },
+          "match": {
+            "id": "bmstu-iu7-bachelor-2021-course-24",
+            "name": "Философия",
+            "hours": 108,
+            "kind": "catalog"
+          },
+          "category": "review_required",
+          "explanations": [
+            "Названия совпадают.",
+            "Объём пройденной дисциплины покрывает требуемые часы."
+          ],
+          "warnings": [
+            "Для обеих дисциплин темы не указаны."
+          ]
+        },
+        "target": {
+          "id": "misis-090302-common-2026-course-15",
+          "name": "Философия",
+          "limit": 3,
+          "hoursInPeriod": 108,
+          "catalogHours": 108,
+          "catalogSemesterLoads": [
+            {
+              "semester": 3,
+              "hours": 108
+            }
+          ],
+          "courseSemesters": [
+            3
+          ],
+          "catalogTopics": [],
+          "topicsCompared": [],
+          "catalogTopicsScope": "unknown",
+          "topicsExcludedForPartialPeriod": false
+        },
+        "inspectedSources": [
+          {
+            "course": {
+              "id": "bmstu-iu7-bachelor-2021-course-24",
+              "name": "Философия",
+              "limit": 7,
+              "hoursInPeriod": 108,
+              "catalogHours": 108,
+              "catalogSemesterLoads": [
+                {
+                  "semester": 7,
+                  "hours": 108
+                }
+              ],
+              "courseSemesters": [
+                7
+              ],
+              "catalogTopics": [],
+              "topicsCompared": [],
+              "catalogTopicsScope": "unknown",
+              "topicsExcludedForPartialPeriod": false
+            },
+            "pair": {
+              "sourceId": "bmstu-iu7-bachelor-2021-course-24",
+              "matchedNameWords": [
+                "философия"
+              ],
+              "nameSimilarity": 1,
+              "matchedNormalizedTopics": [],
+              "targetTopicCountInPeriod": 0,
+              "topicCoverageAsComputed": 0,
+              "isolatedCategory": "review_required"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

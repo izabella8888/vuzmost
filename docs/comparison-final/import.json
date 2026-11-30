@@ -1,0 +1,375 @@
+{
+  "catalogHashes": {
+    "original": "78512f8c02095635c6ddc71c40f62ea075296d27d20b519f0bae47c191dbfc19",
+    "updated": "308a0d33e150ae064335c8404baff7f5f6adec9908182628e3c5a5db064c41b9"
+  },
+  "rowCounts": {
+    "original": {
+      "universities": 20,
+      "programs": 71,
+      "courses": 2523,
+      "course_semester_loads": 2499
+    },
+    "firstImport": {
+      "universities": 20,
+      "programs": 71,
+      "courses": 2523,
+      "course_semester_loads": 2499
+    },
+    "secondImport": {
+      "universities": 20,
+      "programs": 71,
+      "courses": 2523,
+      "course_semester_loads": 2499
+    }
+  },
+  "duplicates": 0,
+  "foreignKeyViolations": 0,
+  "sqliteIntegrity": "ok",
+  "allIdsAndRelationsPreservedFromArchive": true,
+  "allCatalogFieldsMatchInput": true,
+  "allSqlRowsEqualAfterBothImports": true,
+  "changedCourseIds": [
+    "mai-090301-computing-software-full-time-2023-b1-08",
+    "mai-090301-computing-software-full-time-2023-b1-11",
+    "mai-090301-computing-software-full-time-2023-b1-40",
+    "mai-090304-software-systems-full-time-2023-b1-06",
+    "mai-090304-software-systems-full-time-2023-b1-41",
+    "mai-250301-maintenance-full-time-2025-b1-20",
+    "mai-250301-maintenance-full-time-2025-b1-24"
+  ],
+  "verifiedTopicPeriods": [
+    {
+      "id": "mai-090304-software-systems-full-time-2023-b1-09",
+      "wholeCourseTopics": [
+        "Higher Education",
+        "Environment Protection",
+        "Electricity",
+        "Television",
+        "The Computer Race",
+        "Made in Space",
+        "Transport for Tomorrow",
+        "A New Era for Aircraft",
+        "Descending to new Ocean Depth",
+        "Laser",
+        "Superconductivity",
+        "The International Space Station"
+      ],
+      "throughSemester": [
+        {
+          "semester": 1,
+          "hours": 54,
+          "topics": [
+            "Higher Education",
+            "Environment Protection"
+          ]
+        },
+        {
+          "semester": 2,
+          "hours": 108,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television"
+          ]
+        },
+        {
+          "semester": 3,
+          "hours": 216,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television",
+            "The Computer Race",
+            "Made in Space",
+            "Transport for Tomorrow",
+            "A New Era for Aircraft"
+          ]
+        },
+        {
+          "semester": 4,
+          "hours": 324,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television",
+            "The Computer Race",
+            "Made in Space",
+            "Transport for Tomorrow",
+            "A New Era for Aircraft",
+            "Descending to new Ocean Depth",
+            "Laser",
+            "Superconductivity",
+            "The International Space Station"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mai-090301-computing-software-full-time-2023-b1-11",
+      "wholeCourseTopics": [
+        "Higher Education",
+        "Environment Protection",
+        "Electricity",
+        "Television",
+        "The Computer Race",
+        "Made in Space",
+        "Transport for Tomorrow",
+        "A New Era for Aircraft",
+        "Descending to new Ocean Depth",
+        "Laser",
+        "Superconductivity",
+        "The International Space Station"
+      ],
+      "throughSemester": [
+        {
+          "semester": 1,
+          "hours": 54,
+          "topics": [
+            "Higher Education",
+            "Environment Protection"
+          ]
+        },
+        {
+          "semester": 2,
+          "hours": 108,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television"
+          ]
+        },
+        {
+          "semester": 3,
+          "hours": 216,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television",
+            "The Computer Race",
+            "Made in Space",
+            "Transport for Tomorrow",
+            "A New Era for Aircraft"
+          ]
+        },
+        {
+          "semester": 4,
+          "hours": 324,
+          "topics": [
+            "Higher Education",
+            "Environment Protection",
+            "Electricity",
+            "Television",
+            "The Computer Race",
+            "Made in Space",
+            "Transport for Tomorrow",
+            "A New Era for Aircraft",
+            "Descending to new Ocean Depth",
+            "Laser",
+            "Superconductivity",
+            "The International Space Station"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mai-090304-software-systems-full-time-2023-b1-18",
+      "wholeCourseTopics": [
+        "Понятие информации. Количество и качество информации",
+        "Представление информации в офисных программах",
+        "Алгоритмизация и программирование",
+        "Файлы и файловые системы",
+        "Структуры и библиотеки в языке Си",
+        "Принципы ООП"
+      ],
+      "throughSemester": [
+        {
+          "semester": 2,
+          "hours": 108,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы"
+          ]
+        },
+        {
+          "semester": 3,
+          "hours": 216,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы",
+            "Структуры и библиотеки в языке Си"
+          ]
+        },
+        {
+          "semester": 4,
+          "hours": 324,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы",
+            "Структуры и библиотеки в языке Си",
+            "Принципы ООП"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mai-090301-computing-software-full-time-2023-b1-21",
+      "wholeCourseTopics": [
+        "Понятие информации. Количество и качество информации",
+        "Представление информации в офисных программах",
+        "Алгоритмизация и программирование",
+        "Файлы и файловые системы",
+        "Структуры и библиотеки в языке Си",
+        "Принципы ООП"
+      ],
+      "throughSemester": [
+        {
+          "semester": 2,
+          "hours": 108,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы"
+          ]
+        },
+        {
+          "semester": 3,
+          "hours": 216,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы",
+            "Структуры и библиотеки в языке Си"
+          ]
+        },
+        {
+          "semester": 4,
+          "hours": 324,
+          "topics": [
+            "Понятие информации. Количество и качество информации",
+            "Представление информации в офисных программах",
+            "Алгоритмизация и программирование",
+            "Файлы и файловые системы",
+            "Структуры и библиотеки в языке Си",
+            "Принципы ООП"
+          ]
+        }
+      ]
+    }
+  ],
+  "historicalReportFixture": {
+    "originalRequest": {
+      "sourceProgramId": "mai-090304-software-systems-full-time-2023",
+      "targetProgramId": "mai-090301-computing-software-full-time-2023",
+      "sourceSemester": 2,
+      "targetSemester": 2,
+      "mode": "local",
+      "completedCourses": [
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-01"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-02"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-03"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-06"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-09"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-10"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-11"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-16"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-17"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-28"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-29"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-30"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-53"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-07"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-13"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-14"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-18"
+        },
+        {
+          "kind": "catalog",
+          "courseId": "mai-090304-software-systems-full-time-2023-b1-41"
+        }
+      ]
+    },
+    "outcomeAfterBothImports": "available and unchanged",
+    "resultSummary": {
+      "total": 19,
+      "possible_match": 12,
+      "review_required": 6,
+      "not_found": 1
+    },
+    "ownerHistoryContainsEntry": true,
+    "separateAccountsDatabaseSha256Unchanged": true
+  },
+  "legacyApi": {
+    "GET /api/health": 200,
+    "GET /api/universities": 200,
+    "GET /api/programs?universityId=mai": 200,
+    "GET /api/programs/[id]": 200,
+    "GET /api/programs (invalid query)": 400,
+    "GET /api/programs/[id] (unknown program)": 404,
+    "POST /api/comparisons (legacy request without sourceSemester)": 200,
+    "POST /api/comparisons (invalid semester)": 400
+  }
+}

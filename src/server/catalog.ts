@@ -6,6 +6,7 @@ import {
   universitiesResponseSchema,
 } from "@/contracts/schemas";
 import { catalogDatabasePath } from "./database-path";
+import { moscowRankedUniversityIds, otherMoscowUniversityIds } from "./moscow-catalog";
 
 const errors = {
   400: { code: "BAD_REQUEST", message: "Некорректные параметры запроса." },
@@ -61,6 +62,18 @@ export function readUniversities(database: Database.Database) {
   return universitiesResponseSchema.parse({ items });
 }
 
+export function readSelectableUniversities(database: Database.Database) {
+  const official = database.prepare("SELECT DISTINCT university_id AS id FROM programs WHERE data_kind = 'official'").all() as { id: string }[];
+  // Демонстрационная база создаётся отдельно для тестов и запуска без официального каталога.
+  if (!official.length) return readUniversities(database);
+  const officialIds = new Set(official.map(({ id }) => id));
+  const byId = new Map(readUniversities(database).items.map((university) => [university.id, university]));
+  return universitiesResponseSchema.parse({
+    items: [...moscowRankedUniversityIds, ...otherMoscowUniversityIds]
+      .flatMap((id) => officialIds.has(id) ? byId.get(id) ?? [] : []),
+  });
+}
+
 export function readPrograms(database: Database.Database, universityId: string) {
   const items = database.prepare(`
     SELECT ${programColumns} FROM programs WHERE university_id = ? ORDER BY id
@@ -76,20 +89,23 @@ type CourseRow = {
   hours: number | null;
   topics: string;
   outcomes: string;
+  loads: string | null;
 };
 
 export function readProgram(database: Database.Database, id: string) {
   const program = database.prepare(`SELECT ${programColumns} FROM programs WHERE id = ?`).get(id);
   if (!program) return null;
 
+  const hasLoads = database.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'course_semester_loads'").get();
   const rows = database.prepare<[string], CourseRow>(`
-    SELECT id, program_id AS programId, name, semester, hours, topics, outcomes
-    FROM courses WHERE program_id = ? ORDER BY semester, id
+    SELECT id, program_id AS programId, name, semester, hours, topics, outcomes, ${hasLoads ? "loads" : "NULL"} AS loads
+    FROM courses ${hasLoads ? "LEFT JOIN course_semester_loads ON course_id = id" : ""} WHERE program_id = ? ORDER BY semester, id
   `).all(id);
-  const courses = rows.map(({ topics, outcomes, ...course }) => ({
+  const courses = rows.map(({ topics, outcomes, loads, ...course }) => ({
     ...course,
     topics: JSON.parse(topics),
     outcomes: JSON.parse(outcomes),
+    ...(loads ? { semesterLoads: JSON.parse(loads) } : {}),
   }));
   return programDetailsResponseSchema.parse({ program, courses });
 }

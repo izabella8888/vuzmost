@@ -31,6 +31,7 @@ export const courseSchema = z.object({
   hours: hoursSchema,
   topics: z.array(textSchema),
   outcomes: z.array(textSchema),
+  semesterLoads: z.array(z.object({ semester: z.number().int().min(1).max(12), hours: hoursSchema }).strict()).min(1).optional(),
 }).strict();
 
 export const curriculumSchema = z.object({
@@ -46,6 +47,17 @@ export const curriculumSchema = z.object({
     if (ids.has(course.id)) ctx.addIssue({ code: "custom", path: ["courses", index, "id"], message: "Идентификатор дисциплины повторяется." });
     ids.add(course.id);
     if (course.programId !== program.id) ctx.addIssue({ code: "custom", path: ["courses", index, "programId"], message: "Дисциплина относится к другой программе." });
+    if (course.semesterLoads) {
+      const periods = course.semesterLoads.map(({ semester }) => semester);
+      const knownSubtotal = course.semesterLoads.reduce((sum, load) => sum + (load.hours ?? 0), 0);
+      const incomplete = course.semesterLoads.some(({ hours }) => hours === null);
+      const validHours = incomplete
+        ? course.hours === null || course.hours > knownSubtotal
+        : course.hours === knownSubtotal;
+      if (periods[0] !== course.semester || periods.some((semester, i) => semester > program.maxSemester || (i > 0 && semester <= periods[i - 1])) || !validHours) {
+        ctx.addIssue({ code: "custom", path: ["courses", index, "semesterLoads"], message: "Некорректная разбивка нагрузки по семестрам." });
+      }
+    }
     if (course.semester > program.maxSemester) ctx.addIssue({ code: "custom", path: ["courses", index, "semester"], message: "Семестр превышает длительность программы." });
   });
 });
@@ -84,6 +96,7 @@ const completedCourseSchema = z.discriminatedUnion("kind", [
 export const comparisonRequestSchema = z.object({
   sourceProgramId: idSchema,
   targetProgramId: idSchema,
+  sourceSemester: z.number().int().min(1).max(12).optional(),
   targetSemester: z.number().int().min(1).max(12),
   mode: z.enum(["local", "hybrid"]),
   completedCourses: z.array(completedCourseSchema),
@@ -103,6 +116,8 @@ export const assistantContextMaxLength = 64_000;
 export const comparisonResponseSchema = z.object({
   mode: z.enum(["local", "hybrid", "local_fallback"]),
   assistantContext: z.string().max(assistantContextMaxLength).optional(),
+  savedId: z.uuid().optional(),
+  saveFailed: z.literal(true).optional(),
   rows: z.array(z.object({
     target: courseSchema.pick({ id: true, name: true, semester: true, hours: true }),
     match: courseSchema.pick({ id: true, name: true, hours: true }).extend({ kind: completedCourseKindSchema }).nullable(),

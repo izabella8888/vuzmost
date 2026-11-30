@@ -8,6 +8,7 @@ import { GET as getProgram } from "../../src/app/api/programs/[id]/route";
 import { GET as getPrograms } from "../../src/app/api/programs/route";
 import { GET as getUniversities } from "../../src/app/api/universities/route";
 import { programDetailsResponseSchema } from "../../src/contracts/schemas";
+import official from "../../data/official-catalog.json";
 import plans from "../../data/demo-catalog.json";
 import { seedCatalog } from "../../scripts/seed-catalog";
 
@@ -63,6 +64,32 @@ describe("Подготовка и чтение каталога", () => {
         body.courses.map((course) => [course.semester, course.id].join(":")).sort(),
       );
     }
+  });
+
+  it("сортирует московский каталог по рейтингу и сохраняет доступ к старым планам", async () => {
+    seedCatalog(databasePath, plans, official);
+    const response = await getUniversities(request("/api/universities")).json();
+    const ids = response.items.map((item: { id: string }) => item.id);
+    expect(ids.slice(0, 8)).toEqual(["msu", "bmstu", "mephi", "hse", "mgimo", "financial-university", "rudn", "misis"]);
+    expect(ids.slice(8, 10)).toEqual(["mai", "miit"]);
+    for (const hidden of ["sfi", "idnk", "gasu", "tusur", "tsu", "mipt", "uni-a"]) expect(ids).not.toContain(hidden);
+    const archived = official.find(({ program }) => program.universityId === "sfi")!.program.id;
+    expect((await getProgram(request(`/api/programs/${archived}`), { params: Promise.resolve({ id: archived }) })).status).toBe(200);
+  });
+
+  it("сохраняет пять планов МАИ и часы из обеих сверок", async () => {
+    seedCatalog(databasePath, plans, official);
+    const list = await getPrograms(request("/api/programs?universityId=mai")).json();
+    expect(list.items).toHaveLength(5);
+    const id = "mai-250301-maintenance-full-time-2025";
+    const response = await getProgram(request(`/api/programs/${id}`), { params: Promise.resolve({ id }) });
+    const { courses } = programDetailsResponseSchema.parse(await response.json());
+    expect(courses.find(({ name }) => name === "Математический анализ")).toMatchObject({
+      semesterLoads: [{ semester: 1, hours: 144 }, { semester: 2, hours: 144 }],
+    });
+    expect(courses.find(({ name }) => name === "Общая физика")).toMatchObject({
+      semesterLoads: [{ semester: 1, hours: 144 }, { semester: 2, hours: 144 }],
+    });
   });
 
   it("отклоняет некорректную связь и откатывает изменения при ошибке SQLite", () => {

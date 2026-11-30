@@ -1,0 +1,25 @@
+.header { border-bottom: 1px solid var(--border); background: var(--surface-input); }
+.inner { max-width: 1200px; margin: auto; min-height: 88px; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 23px; font-weight: 750; letter-spacing: -.06em; white-space: nowrap; }
+.logo { position: relative; font-size: 19px; letter-spacing: -.09em; background: var(--accent); color: var(--accent-ink); border-radius: 12px 12px 3px 12px; width: 40px; height: 40px; display: grid; place-content: center; }
+.logo > span { position: absolute; top: -8px; right: -5px; font-size: 17px; color: var(--accent); text-shadow: 0 0 3px var(--background); }
+.brandDot { color: var(--accent); margin-left: -9px; }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); padding: 8px 0; position: relative; white-space: nowrap; }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
+.nav a[aria-current]::after { content: ""; position: absolute; height: 3px; width: 16px; background: var(--accent); bottom: 1px; left: calc(50% - 8px); border-radius: 3px; }
+.start { text-decoration: none; border: 1px solid var(--border); border-radius: 10px; padding: 9px 17px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.start:hover { background: var(--surface-raised); }
+.skip { position: fixed; z-index: 10; left: 16px; top: -80px; padding: 12px; background: var(--surface); }
+.skip:focus { top: 12px; }
+@media (max-width: 900px) {
+  .inner { flex-wrap: wrap; gap: 8px 14px; padding: 14px 22px; }
+  .brand { font-size: 21px; }
+  .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 14px; }
+  .nav a { font-size: 12px; }
+}
+
+.statusDot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; background: #eab46d; }
+.signedIn .statusDot { background: var(--accent); }
+.guest { background: var(--warning-surface); color: var(--warning-ink); }
+.guest:hover { background: #4a382c; color: var(--warning-ink); }

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./signed-in";
 import { curriculumExample } from "../../src/contracts/examples";
 
 const a = curriculumExample;
@@ -25,23 +26,22 @@ async function mockCatalog(page: Page) {
 
 test("два выбора независимы; смена вуза убирает старые дисциплины", async ({ page }) => {
   await mockCatalog(page);
-  await page.goto("/");
+  await page.goto("/compare");
   const source = page.getByRole("region", { name: "Откуда переводитесь" });
   const target = page.getByRole("region", { name: "Куда хотите перевестись" });
   await source.getByLabel("Университет", { exact: true }).selectOption("uni-a");
   await source.getByLabel("Образовательная программа").selectOption("program-a");
-  await expect(source.getByText("Математический анализ", { exact: true })).toBeVisible();
+  await expect(source.getByRole("link", { name: /Дисциплины/ })).toBeVisible();
   await expect(target.getByLabel("Университет", { exact: true })).toHaveValue("");
 
   await target.getByLabel("Университет", { exact: true }).selectOption("uni-b");
   await target.getByLabel("Образовательная программа").selectOption("program-b");
-  await expect(target.getByText("Основы программирования", { exact: true })).toBeVisible();
-  await expect(target.getByText("Семестр 1 · Часы не указаны", { exact: true })).toBeVisible();
+  await expect(target.getByRole("link", { name: /Дисциплины/ })).toHaveAttribute("href", "/programs/program-b");
   await expect(source.getByLabel("Образовательная программа")).toHaveValue("program-a");
 
   await source.getByLabel("Университет", { exact: true }).selectOption("uni-b");
   await expect(source.getByLabel("Образовательная программа")).toHaveValue("");
-  await expect(source.getByText("Математический анализ", { exact: true })).toHaveCount(0);
+  await expect(source.getByRole("link", { name: /Дисциплины/ })).toHaveCount(0);
   await expect(target.getByLabel("Образовательная программа")).toHaveValue("program-b");
   await expect(target.getByText("Демонстрационный учебный план.", { exact: false })).toBeVisible();
 });
@@ -52,7 +52,7 @@ test("недоступный API не создаёт вымышленные да
     if (unavailable) await route.fulfill({ status: 503, json: { error: { code: "DATABASE_UNAVAILABLE", message: "База данных недоступна." } } });
     else await route.fulfill({ json: { items: [a.university] } });
   });
-  await page.goto("/");
+  await page.goto("/compare");
   const catalog = page.getByRole("region", { name: "Выберите программы для перевода" });
   await expect(catalog.getByRole("alert")).toContainText("База данных недоступна.");
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeDisabled();
@@ -64,7 +64,7 @@ test("недоступный API не создаёт вымышленные да
 
 test("пустой каталог показан явно", async ({ page }) => {
   await page.route("**/api/universities", (route) => route.fulfill({ json: { items: [] } }));
-  await page.goto("/");
+  await page.goto("/compare");
   await expect(page.getByText("В каталоге пока нет университетов.", { exact: false })).toBeVisible();
   await expect(page.getByLabel("Университет", { exact: true }).first()).toBeDisabled();
 });
@@ -77,11 +77,11 @@ test("ошибка загрузки программ допускает повт
     if (requests === 1) await route.fulfill({ status: 500, json: { error: { code: "INTERNAL_ERROR", message: "Не удалось обработать запрос." } } });
     else await route.fulfill({ json: { items: [a.program] } });
   });
-  await page.goto("/");
+  await page.goto("/compare");
   const source = page.getByRole("region", { name: "Откуда переводитесь" });
   await source.getByLabel("Университет", { exact: true }).selectOption("uni-a");
   await expect(source.getByRole("alert")).toBeVisible();
   await source.getByRole("button", { name: "Повторить загрузку программ" }).click();
   await source.getByLabel("Образовательная программа").selectOption("program-a");
-  await expect(source.getByText("Математический анализ", { exact: true })).toBeVisible();
+  await expect(source.getByRole("link", { name: /Дисциплины/ })).toBeVisible();
 });

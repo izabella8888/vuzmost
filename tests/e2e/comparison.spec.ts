@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./signed-in";
 import plans from "../../data/demo-catalog.json";
 import type { ComparisonRequest, ComparisonResponse } from "../../src/contracts/schemas";
 
@@ -9,12 +10,13 @@ async function selectPlans(page: Page) {
     const plan = plans.find((plan) => route.request().url().endsWith(plan.program.id))!;
     return route.fulfill({ json: { program: plan.program, courses: plan.courses } });
   });
-  await page.goto("/");
+  await page.goto("/compare");
   await page.locator("#source-university").selectOption("uni-a");
   await page.locator("#source-program").selectOption("program-a");
   await page.locator("#target-university").selectOption("uni-b");
   await page.locator("#target-program").selectOption("program-b");
-  await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toBeEnabled();
+  await page.getByRole("button", { name: "Выбрать период" }).click();
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
 }
 
 const response: ComparisonResponse = {
@@ -29,13 +31,13 @@ test("режим с ИИ отправляется явно, локальный �
     return route.fulfill({ json: { ...response, mode: "local_fallback" } });
   });
   await selectPlans(page);
-  const mode = page.getByLabel("Режим сравнения");
-  await expect(mode).toHaveValue("local");
-  await mode.selectOption("hybrid");
-  await expect(page.getByText(/отправляются в GigaChat/)).toBeVisible();
   await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByRole("button", { name: "К расчёту" }).click();
+  await expect(page.getByRole("radio", { name: /^Локально/ })).toBeChecked();
+  await page.getByRole("radio", { name: /^С ИИ/ }).check();
+  await expect(page.getByText(/отправляются в GigaChat/)).toBeVisible();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
-  await expect(page.getByText(/Показан результат локального сравнения/)).toBeVisible();
+  await expect(page.getByText(/Показано локальное сравнение/)).toBeVisible();
   expect(requestedMode).toBe("hybrid");
 });
 
@@ -44,19 +46,30 @@ test("предметы уходят по контракту; результат 
   await page.route("**/api/comparisons", (route) => { sent = route.request().postDataJSON(); return route.fulfill({ json: response }); });
   await selectPlans(page);
   await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByText("Добавить предмет вручную", { exact: true }).click();
   await page.getByLabel("Название дисциплины", { exact: true }).fill("Введение в программирование");
   await page.getByRole("button", { name: "Добавить дисциплину", exact: true }).click();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
   expect(sent).toMatchObject({ sourceProgramId: "program-a", targetProgramId: "program-b", targetSemester: 1, mode: "local", completedCourses: [{ kind: "catalog", courseId: "a-math" }, { kind: "manual", name: "Введение в программирование", hours: null, topics: [] }] });
-  await page.getByLabel("Сравнить план по семестр включительно").selectOption("2");
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
+  await page.getByRole("button", { name: "Период", exact: true }).click();
+  await page.getByRole("group", { name: "По какой семестр смотреть новый план?" }).getByRole("radio", { name: "2", exact: true }).check();
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Период", exact: true }).click();
+  await page.getByRole("button", { name: "К выбору программ" }).click();
   await page.locator("#target-university").selectOption("");
-  await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toBeDisabled();
-  await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
-  await expect(page.getByRole("list", { name: "Добавленные вручную предметы" })).toContainText("Введение в программирование");
+  await expect(page.getByRole("button", { name: "Выбрать период" })).toBeDisabled();
   await page.locator("#target-university").selectOption("uni-b");
   await page.locator("#target-program").selectOption("program-b");
+  await page.getByRole("button", { name: "Выбрать период" }).click();
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
+  await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
+  await expect(page.getByRole("list", { name: "Добавленные вручную предметы" })).toContainText("Введение в программирование");
+  await page.getByRole("button", { name: "Период", exact: true }).click();
+  await page.getByRole("button", { name: "К выбору программ" }).click();
   await page.locator("#source-university").selectOption("");
   await expect(page.getByRole("button", { name: "Сравнить дисциплины" })).toHaveCount(0);
   await expect(page.locator("#target-program")).toHaveValue("program-b");
@@ -71,12 +84,15 @@ test("ошибка допускает повтор без потери пред�
   });
   await selectPlans(page);
   await page.getByRole("checkbox", { name: /Математический анализ/ }).check();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
-  const form = page.getByRole("region", { name: "Что вы уже изучили?", exact: true });
+  const form = page.getByRole("region", { name: "Как искать совпадения?", exact: true });
   await expect(form.getByRole("alert")).toContainText("База данных недоступна.");
+  await page.getByRole("button", { name: "Дисциплины", exact: true }).click();
   await expect(page.getByRole("checkbox", { name: /Математический анализ/ })).toBeChecked();
   fail = false;
   await page.getByRole("checkbox", { name: /Математический анализ/ }).uncheck();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
   expect(sent?.completedCourses).toEqual([]);
@@ -97,10 +113,13 @@ test("отменённый ответ не возвращает старую т�
   const checkbox = page.getByRole("checkbox", { name: /Математический анализ/ });
   const button = page.getByRole("button", { name: "Сравнить дисциплины" });
   await checkbox.check();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await button.click();
   await expect.poll(() => Boolean(release)).toBe(true);
+  await page.getByRole("button", { name: "Дисциплины", exact: true }).click();
   await checkbox.uncheck();
   await checkbox.check();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await expect(button).toBeEnabled();
   release!();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
@@ -121,11 +140,14 @@ test("явная отмена сохраняет предметы и позво�
   await selectPlans(page);
   const checkbox = page.getByRole("checkbox", { name: /Математический анализ/ });
   await checkbox.check();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();
   await expect.poll(() => Boolean(release)).toBe(true);
   await page.getByRole("button", { name: "Отменить сравнение" }).click();
   await expect(page.getByText("Сравнение отменено.", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Дисциплины", exact: true }).click();
   await expect(checkbox).toBeChecked();
+  await page.getByRole("button", { name: "К расчёту" }).click();
   release!();
   await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toHaveCount(0);
   await page.getByRole("button", { name: "Сравнить дисциплины" }).click();

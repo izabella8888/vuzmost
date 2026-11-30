@@ -1,0 +1,497 @@
+{
+  "version": {
+    "snapshot": "VuzMost-unified-2026-11-30.zip",
+    "archiveSha256": "936f04df693363741f26125b27ae5596ba16624b9327122a4d0bcf13afe68c5c",
+    "catalogSha256": "78512f8c02095635c6ddc71c40f62ea075296d27d20b519f0bae47c191dbfc19",
+    "comparisonSha256": "5e082bd7826f66d8f513ec47e3d2d336386828a0bffb1324339eb2911180fb28",
+    "periodSha256": "99af46cc2e9f97cc181bea238a043733be1b2f163fddacbffcb072c7a938b1fe",
+    "appVersion": "0.1.0"
+  },
+  "endpoint": "POST /api/comparisons",
+  "selection": "all catalog courses through sourceSemester, ordered as returned by SQLite",
+  "request": {
+    "sourceProgramId": "bmstu-iu7-bachelor-2021",
+    "targetProgramId": "misis-090302-common-2026",
+    "sourceSemester": 7,
+    "targetSemester": 3,
+    "mode": "local",
+    "completedCourses": [
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-1"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-2"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-26"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-3"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-4"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-5"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-6"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-10"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-27"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-7"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-8"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-9"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-11"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-12"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-13"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-28"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-14"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-15"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-16"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-17"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-29"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-30"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-31"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-32"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-18"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-19"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-33"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-34"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-20"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-21"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-22"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-35"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-36"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-37"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-23"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-24"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-25"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-38"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-39"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-40"
+      },
+      {
+        "kind": "catalog",
+        "courseId": "bmstu-iu7-bachelor-2021-course-41"
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "result": {
+    "mode": "local",
+    "rows": [
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-1",
+          "name": "Введение в специальность",
+          "semester": 1,
+          "hours": 108
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-10",
+          "name": "Вычислительные машины, сети и системы",
+          "semester": 1,
+          "hours": 144
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-11",
+          "name": "Программирование и алгоритмизация",
+          "semester": 1,
+          "hours": 180
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-2",
+          "name": "История России",
+          "semester": 1,
+          "hours": 144
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-24",
+          "name": "Элективные курсы по физической культуре и спорту",
+          "semester": 1,
+          "hours": null
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-5",
+          "name": "Иностранный язык",
+          "semester": 1,
+          "hours": null
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-3",
+          "name": "Иностранный язык",
+          "hours": 432,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны.",
+          "Для одной или обеих дисциплин часы не указаны."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-6",
+          "name": "Основы российской государственности",
+          "semester": 1,
+          "hours": 72
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-7",
+          "name": "Математика",
+          "semester": 1,
+          "hours": null
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-12",
+          "name": "Объектно-ориентированное программирование",
+          "semester": 2,
+          "hours": 144
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-30",
+          "name": "Объектно-ориентированное программирование",
+          "hours": 144,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают.",
+          "Объём пройденной дисциплины покрывает требуемые часы."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-13",
+          "name": "Физика",
+          "semester": 2,
+          "hours": 360
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-10",
+          "name": "Физика",
+          "hours": 324,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны.",
+          "В пройденной дисциплине меньше часов. Разница в академических часах: 36."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-14",
+          "name": "Основы дискретной математики",
+          "semester": 2,
+          "hours": 144
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-3",
+          "name": "Персональная эффективность",
+          "semester": 2,
+          "hours": 108
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-4",
+          "name": "Физическая культура и спорт",
+          "semester": 2,
+          "hours": 72
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-6",
+          "name": "Физическая культура и спорт",
+          "hours": 72,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают.",
+          "Объём пройденной дисциплины покрывает требуемые часы."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-8",
+          "name": "Компьютерная и инженерная графика",
+          "semester": 2,
+          "hours": 108
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-15",
+          "name": "Философия",
+          "semester": 3,
+          "hours": 108
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-24",
+          "name": "Философия",
+          "hours": 108,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают.",
+          "Объём пройденной дисциплины покрывает требуемые часы."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-17",
+          "name": "Базы данных",
+          "semester": 3,
+          "hours": 144
+        },
+        "match": {
+          "id": "bmstu-iu7-bachelor-2021-course-33",
+          "name": "Базы данных",
+          "hours": 288,
+          "kind": "catalog"
+        },
+        "category": "review_required",
+        "explanations": [
+          "Названия совпадают.",
+          "Объём пройденной дисциплины покрывает требуемые часы."
+        ],
+        "warnings": [
+          "Для обеих дисциплин темы не указаны."
+        ]
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-18",
+          "name": "Комбинаторика и теория графов",
+          "semester": 3,
+          "hours": 108
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      },
+      {
+        "target": {
+          "id": "misis-090302-common-2026-course-19",
+          "name": "Технологии программирования",
+          "semester": 3,
+          "hours": 108
+        },
+        "match": null,
+        "category": "not_found",
+        "explanations": [
+          "Среди отмеченных дисциплин подходящая пара не найдена."
+        ],
+        "warnings": []
+      }
+    ],
+    "summary": {
+      "total": 18,
+      "possible_match": 0,
+      "review_required": 6,
+      "not_found": 12
+    }
+  }
+}

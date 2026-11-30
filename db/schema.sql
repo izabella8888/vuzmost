@@ -29,3 +29,8 @@ CREATE TABLE IF NOT EXISTS courses (
 
 CREATE INDEX IF NOT EXISTS programs_by_university ON programs(university_id, id);
 CREATE INDEX IF NOT EXISTS courses_by_program ON courses(program_id, semester, id);
+
+CREATE TABLE IF NOT EXISTS course_semester_loads (
+  course_id TEXT PRIMARY KEY REFERENCES courses(id),
+  loads TEXT NOT NULL CHECK (json_valid(loads) AND json_type(loads) = 'array')
+) STRICT;

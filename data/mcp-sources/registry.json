@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "miet-software-engineering-2026",
+      "university": "НИУ МИЭТ",
+      "program": "09.03.04 · Программная инженерия искусственного интеллекта · очная · 2026",
+      "url": "https://old.miet.ru/sveden/education/programs/programmnaya-ingheneriya-iskusstvennogo-intellekta-09.03.04.html",
+      "status": "candidate",
+      "note": "Страница и PDF открывались при подготовке подборки. Дисциплины ещё не импортированы; соответствие каждой РПД плану требует сверки."
+    },
+    {
+      "id": "mivlgu-software-engineering-2026",
+      "university": "Муромский институт (филиал) ВлГУ",
+      "program": "09.03.04 · Методы и средства разработки программного обеспечения · очная · 2026",
+      "url": "https://www.mivlgu.ru/sveden/education/obrprog?id=32",
+      "status": "candidate",
+      "note": "На странице обнаружены ссылки на документы. Содержимое учебного плана ещё не проверено и не импортировано."
+    }
+  ]
+}
