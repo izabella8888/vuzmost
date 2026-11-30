@@ -126,6 +126,23 @@
 .overviewHeader h3 { margin: 0; font-size: 1rem; }
 .overviewHeader p { margin: 0; color: var(--muted); font-size: .875rem; }
 .overviewHeader strong { color: var(--text); }
+.overviewLayout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(12px, 3vw, 24px); }
+.overviewRing {
+  display: grid;
+  width: clamp(110px, 20vw, 148px);
+  aspect-ratio: 1;
+  padding: 11px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--chart-missing) 0 var(--missing-end),
+    var(--chart-review) var(--missing-end) var(--review-end),
+    var(--chart-match) var(--review-end) 100%
+  );
+}
+.overviewRing > div { display: grid; place-content: center; border-radius: 50%; background: var(--surface-raised); text-align: center; }
+.overviewRing strong { font-size: clamp(1.25rem, 4vw, 1.8rem); line-height: 1.1; }
+.overviewRing span { color: var(--muted); font-size: .75rem; }
+@media (forced-colors: active) { .overviewRing { border: 2px solid; } }
 .overviewLegend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
 .overviewLegend > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 3px; padding: 8px; border-top: 3px solid var(--metric-color); background: var(--surface); border-radius: 6px; }
 .overviewLegend dt { font-size: .75rem; line-height: 1.2; }
@@ -153,6 +170,8 @@
 @media (max-width: 620px) {
   .reportRoute, .reportNext:has(> section + section) { grid-template-columns: 1fr; }
   .reportRoute { gap: 6px; }
+  .overviewLayout { grid-template-columns: minmax(0, 1fr); }
+  .overviewRing { justify-self: center; }
 }
 @media print {
   .reportNext, .transferQuestions { display: none; }
