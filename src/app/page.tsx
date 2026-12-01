@@ -19,7 +19,7 @@ export default function HomePage() {
         <div><span className={styles.eyebrow}>Новая глава студенческой жизни</span>
           <h1>Другой вуз<br />Новый маршрут<br /><span>Больше возможностей</span></h1>
           <p className={styles.lead}>Сравните учебные планы и узнайте, какие предметы могут зачесть и что стоит уточнить.</p>
-          <div className={styles.buttons}><Link className="button-primary" href="/compare">Построить мой маршрут ↗</Link><Link className={styles.textLink} href="/about">Как это работает →</Link></div>
+          <div className={styles.buttons}><Link className="button-primary" href="/compare">Построить мой маршрут ↗</Link><Link className="button-secondary" href="/about">Как это работает →</Link></div>
           <p className={styles.heroNote}>Для сравнения войдите или создайте аккаунт.</p>
         </div>
         <div className={styles.artwork} aria-label="Маршрут перевода">

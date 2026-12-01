@@ -57,6 +57,10 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
               </div>
             ))}
           </dl>
+          {hasResults && <div className={styles.overviewBar} aria-hidden="true">
+            {segments.filter(({ share }) => share > 0).map(({ key, color, share }) =>
+              <span key={key} className={color} style={{ flexGrow: share }} />)}
+          </div>}
           {hasResults && !noCompleted && <p className={styles.overviewCaption}>
             {summary.not_found} из {summary.total} дисциплин принимающего плана за выбранный период без пары.
             По дисциплинам на уточнении решение пока открыто.

@@ -46,7 +46,7 @@ export default async function SavedComparisonsPage() {
   if (!user) redirect("/login");
   const comparisons = listComparisons(user.id);
   return <AccountFrame><section className={styles.card}>
-    <Link className={styles.historyBack} href="/account">← Личный кабинет</Link>
+    <Link className="button-secondary" href="/account">← Личный кабинет</Link>
     <h1>Мои сравнения</h1>
     {comparisons.length === 0
       ? <p>Здесь появятся ваши отчёты после первого сравнения.</p>

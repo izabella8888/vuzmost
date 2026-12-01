@@ -46,7 +46,7 @@ export default function SourcesPage() {
                     {programs.map((program) => <li key={program.id}>
                       <strong>{program.name}</strong>
                       <p>{program.code} · Набор {program.curriculumYear}</p>
-                      <a href={program.sourceUrl ?? undefined} target="_blank" rel="noreferrer"
+                      <a className="button-secondary" href={program.sourceUrl ?? undefined} target="_blank" rel="noreferrer"
                         aria-label={`Источник плана: ${program.name}, набор ${program.curriculumYear}`}>Источник плана ↗</a>
                     </li>)}
                   </ul>

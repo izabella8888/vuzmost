@@ -126,7 +126,7 @@ export default function ProgramSelector({ id, title, description, universities, 
           <p className={styles.meta}>{levels[details.data.program.level]} · План {details.data.program.curriculumYear} года</p>
           {details.data.program.dataKind === "demo" && <p className={styles.demo}>Демонстрационный учебный план. Не является официальным документом вуза.</p>}
           {details.data.program.dataKind === "official" && <p className={styles.meta}>Официальный план · семестры 1–{details.data.program.maxSemester}</p>}
-          <Link href={`/programs/${details.data.program.id}`} target="_blank" rel="noopener">Дисциплины ({details.data.courses.length}) ↗</Link>
+          <Link className="button-secondary" href={`/programs/${details.data.program.id}`} target="_blank" rel="noopener">Дисциплины ({details.data.courses.length}) ↗</Link>
         </>}
       </div>}
     </section>

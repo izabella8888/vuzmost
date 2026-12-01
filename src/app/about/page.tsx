@@ -32,7 +32,7 @@ export default function AboutPage() {
         <h2 id="limits-title">Что важно знать</h2>
         <p>Решение о перезачёте принимает принимающий вуз. ИИ помогает сопоставить содержание, а отчёт даёт предварительную оценку.</p>
         <p>Демонстрационные планы отмечены в каталоге. Ссылки на документы загруженных программ собраны в разделе «Источники».</p>
-        <p><Link className={styles.aboutDemoLink} href="/account/mcp">Демонстрация MCP →</Link> · после входа в аккаунт</p>
+        <p><Link className="button-secondary" href="/account/mcp">Демонстрация MCP →</Link> · после входа в аккаунт</p>
       </section>
     </main>
   );

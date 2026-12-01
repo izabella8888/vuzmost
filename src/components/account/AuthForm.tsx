@@ -88,8 +88,8 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
         <button className={styles.button} disabled={busy}>{busy ? "Подождите…" : registering ? "Создать аккаунт" : "Войти"}</button>
         {busy && <span role="status" className={styles.hint}>{registering ? "Создаём аккаунт…" : "Проверяем данные…"}</span>}
       </form>
-      {!registering && <p className={styles.switch}><Link href={withTargetUniversity("/forgot-password", targetUniversity)}>Забыли пароль?</Link></p>}
-      <p className={styles.switch}>{registering ? "Уже есть аккаунт? " : "Пока нет аккаунта? "}<Link href={withTargetUniversity(registering ? "/login" : "/register", targetUniversity)}>{registering ? "Войти" : "Зарегистрироваться"}</Link></p>
+      {!registering && <p className={styles.switch}><Link className="button-secondary" href={withTargetUniversity("/forgot-password", targetUniversity)}>Забыли пароль?</Link></p>}
+      <p className={styles.switch}>{registering ? "Уже есть аккаунт? " : "Пока нет аккаунта? "}<Link className="button-secondary" href={withTargetUniversity(registering ? "/login" : "/register", targetUniversity)}>{registering ? "Войти" : "Зарегистрироваться"}</Link></p>
     </section>
   </div>;
 }

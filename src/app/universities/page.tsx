@@ -26,7 +26,7 @@ export default function UniversitiesPage() {
   return (
     <main id="main-content" className={styles.page}>
       <div className={styles.hero}>
-        <Link href="/" className={styles.back}>← На главную</Link>
+        <Link href="/" className="button-secondary">← На главную</Link>
         <h1>Вузы Москвы поближе</h1>
         <p>У каждого вуза своя история. Откройте карточку, чтобы узнать больше о вузе и перейти к сравнению его программ.</p>
       </div>
@@ -42,10 +42,10 @@ export default function UniversitiesPage() {
                   <summary>Узнать больше</summary>
                   <div className={styles.reveal}>
                     <p>{fact.detail}</p>
-                    <a href={fact.source} target="_blank" rel="noopener noreferrer">Источник вуза ↗</a>
+                    <a className="button-secondary" href={fact.source} target="_blank" rel="noopener noreferrer">Источник вуза ↗</a>
                   </div>
                 </details>
-                <Link className={styles.compare} href={withTargetUniversity("/compare", id)}
+                <Link className={`button-secondary ${styles.compare}`} href={withTargetUniversity("/compare", id)}
                   aria-label={`Сравнить программы: ${fact.name}`}>
                   Сравнить программы →
                 </Link>
