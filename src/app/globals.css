@@ -27,6 +27,7 @@ body { margin: 0; background: var(--background); color: var(--text); font-family
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 button, input, select, textarea { font: inherit; }
+code, kbd, pre, samp { font-family: inherit; }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 ::selection { background: var(--surface-selected); }
 .button-primary { display: inline-flex; justify-content: center; align-items: center; gap: 20px; min-height: 50px; padding: 13px 22px; color: var(--accent-ink); background: var(--accent); text-decoration: none; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background .15s, transform .15s; }

@@ -38,7 +38,6 @@
   color: var(--text);
 }
 .compareHeading h1 {
-  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.85rem, 4.5vw, 3rem);
   font-weight: 500;
   line-height: 1.1;
