@@ -21,12 +21,12 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
     return { semester, entries };
   });
   return <main id="main-content" className={styles.page}>
-    <Link href="/compare">← К сравнению</Link>
+    <Link className="button-secondary" href="/compare">← К сравнению</Link>
     <h1>{program.name}</h1>
     <p>{program.code} · {program.curriculumYear} · {program.dataKind === "demo"
       ? "Демонстрационный план"
       : `Фрагмент официального плана: обязательные дисциплины, семестры 1–${program.maxSemester}`}</p>
-    {program.sourceUrl && <a href={program.sourceUrl} target="_blank" rel="noopener">Оригинал учебного плана ↗</a>}
+    {program.sourceUrl && <a className="button-secondary" href={program.sourceUrl} target="_blank" rel="noopener">Оригинал учебного плана ↗</a>}
     <h2>Дисциплины</h2>
     {periods.map(({ semester, entries }) => <details key={semester} open={semester === 1} className={styles.semesterPlan}>
       <summary>{semester}-й семестр · {entries.length} предметов</summary>

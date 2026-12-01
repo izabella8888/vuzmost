@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Program, ProgramDetails, University } from "@/contracts/schemas";
 import { catalogApi } from "@/lib/api-client";
+import InterfaceIcon from "./InterfaceIcon";
 import styles from "./ProgramSelector.module.css";
 
 type LoadState<T> =
@@ -93,7 +94,7 @@ export default function ProgramSelector({ id, title, description, universities, 
 
   return (
     <section className={styles.card} aria-labelledby={`${id}-title`} data-side={id}>
-      <span className={styles.illustration} aria-hidden="true">{id === "source" ? "🏛️" : "🎓"}</span>
+      <span className={styles.illustration} aria-hidden="true"><InterfaceIcon name={id === "source" ? "university" : "graduation"} /></span>
       <span className={styles.step}>{id === "source" ? "01 · Сейчас" : "02 · После перевода"}</span>
       <h3 id={`${id}-title`}>{title}</h3>
       <p className={styles.description}>{description}</p>
@@ -125,7 +126,7 @@ export default function ProgramSelector({ id, title, description, universities, 
           <p className={styles.meta}>{levels[details.data.program.level]} · План {details.data.program.curriculumYear} года</p>
           {details.data.program.dataKind === "demo" && <p className={styles.demo}>Демонстрационный учебный план. Не является официальным документом вуза.</p>}
           {details.data.program.dataKind === "official" && <p className={styles.meta}>Официальный план · семестры 1–{details.data.program.maxSemester}</p>}
-          <Link href={`/programs/${details.data.program.id}`} target="_blank" rel="noopener">Дисциплины ({details.data.courses.length}) ↗</Link>
+          <Link className="button-secondary" href={`/programs/${details.data.program.id}`} target="_blank" rel="noopener">Дисциплины ({details.data.courses.length}) ↗</Link>
         </>}
       </div>}
     </section>

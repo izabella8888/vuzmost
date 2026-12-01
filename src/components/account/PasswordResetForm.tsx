@@ -90,11 +90,11 @@ export default function PasswordResetForm({ targetUniversity }: { targetUniversi
         </>}
         {error && <p role="alert" className={styles.error}>{error}</p>}
         <button className={styles.button} disabled={busy}>{busy ? "Подождите…" : { email: "Отправить код", code: "Проверить код", password: "Сохранить пароль" }[step]}</button>
-        {(step === "code" || step === "password") && <button type="button" className={styles.resetLink} disabled={busy} onClick={() => {
+        {(step === "code" || step === "password") && <button type="button" className={`button-secondary ${styles.resetLink}`} disabled={busy} onClick={() => {
           setError(""); setResetToken(""); setStep("email");
         }}>Запросить новый код</button>}
       </form>}
-      <p className={styles.switch}><Link href={withTargetUniversity("/login", targetUniversity)}>{step === "done" ? "Войти с новым паролем" : "Вернуться ко входу"}</Link></p>
+      <p className={styles.switch}><Link className="button-secondary" href={withTargetUniversity("/login", targetUniversity)}>{step === "done" ? "Войти с новым паролем" : "Вернуться ко входу"}</Link></p>
     </section>
   </div>;
 }

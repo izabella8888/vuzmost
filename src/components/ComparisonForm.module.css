@@ -119,7 +119,7 @@
 .reportRoute dt { display: flex; flex-wrap: wrap; gap: 4px 8px; font-weight: 700; font-size: .8rem; }
 .reportRoute dt span { color: var(--muted); font-weight: 400; }
 .reportRoute dd { margin: 4px 0 0; font-size: .875rem; line-height: 1.35; }
-.planLink { display: block; width: fit-content; margin-top: 6px; color: var(--accent); }
+.reportRoute .planLink { display: flex; width: fit-content; margin-top: 8px; }
 
 .overview { margin: 12px 0 16px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); }
 .overviewHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
@@ -198,7 +198,7 @@
 .periodCard p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .semesterChoices { display: flex; flex-wrap: wrap; gap: 7px; }
 .semesterChoices label { position: relative; cursor: pointer; }
-.semesterChoices input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.semesterChoices input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .semesterChoices span { display: grid; place-items: center; min-width: 44px; height: 44px; padding-inline: 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 700; }
 .semesterChoices input:checked + span { background: var(--accent); color: var(--accent-ink); }
 .semesterChoices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -241,4 +241,22 @@
 @media (prefers-reduced-motion: no-preference) {
   .report { animation: wizardEnter .25s ease-out both; }
   .tablePanel[data-expanded="true"], .rowDetails[open] > ul { animation: wizardEnter .2s ease-out both; }
+}
+
+.overviewBar { display: flex; gap: 2px; height: 7px; margin-top: 10px; overflow: hidden; border-radius: 999px; }
+.overviewBar span { flex-basis: 0; background: var(--metric-color); }
+.actionList .workload { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; max-width: 300px; margin-block: 6px; }
+.workload > span:last-child { text-align: end; }
+.workload strong { color: var(--text); font-variant-numeric: tabular-nums; }
+@media screen and (max-width: 620px) {
+  .reportActions { gap: 8px; }
+  .reportActions > :is(a, button) { flex: 1 1 auto; }
+  .overviewRing { width: 108px; }
+  .overviewLegend { grid-template-columns: minmax(0, 1fr); }
+  .overviewLegend > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; border-top: 0; border-inline-start: 3px solid var(--metric-color); }
+  .overviewLegend dd { flex: none; flex-wrap: nowrap; font-size: 1.15rem; }
+  .actionList li { margin-bottom: 6px; padding: 9px 10px; border: 0; border-radius: 8px; background: var(--surface-raised); }
+}
+@media print {
+  .report .planLink { min-height: 0; padding: 0; border: 0; }
 }

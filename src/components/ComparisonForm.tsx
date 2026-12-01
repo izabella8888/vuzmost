@@ -16,7 +16,7 @@ type ResultState = { signature: string } & (
 
 type Step = "period" | "courses" | "mode";
 const steps: { id: Step; label: string; title: string; hint: string }[] = [
-  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Например, укажи 2 слева и 3 справа, если закончила два семестра и хочешь начать третий в новом вузе." },
+  { id: "period", label: "Период", title: "За какой период сравниваем?", hint: "Например, укажите 2 слева и 3 справа, если закончили два семестра и хотите начать третий в новом вузе." },
   { id: "courses", label: "Дисциплины", title: "Что вы уже изучили?", hint: "Отметьте сданные предметы. ВузМост будет искать соответствия именно среди них." },
   { id: "mode", label: "Расчёт", title: "Как искать совпадения?", hint: "В отчёте будет предварительный список предметов к досдаче и вопросов для учебного отдела." },
 ];
@@ -143,15 +143,16 @@ export default function ComparisonForm({ source, target, sourceUniversity, targe
       <p>{steps[activeStep].hint}</p>
     </div>
     {step === "period" && <div className={styles.periodGrid}>
-      <SemesterPicker name="source-period" title="Сколько семестров ты уже закончила?" hint="Укажи, сколько семестров ты закончила в текущем вузе. Дальше отметишь пройденные предметы."
+      <SemesterPicker name="source-period" title="Сколько семестров вы уже закончили?" hint="Укажите число завершённых семестров в текущем вузе. Затем отметьте пройденные предметы."
         max={source.program.maxSemester} value={sourceSemester} onChange={(value) => {
           invalidate();
           setSourceSemester(value);
           setFilter("");
           setShowAll(false);
         }} />
-      {target && <SemesterPicker name="target-period" title="С какого семестра хочешь начать в новом вузе?"
-        hint={targetSemester === 0 ? "Перед первым семестром в новой программе ещё нет предметов для сравнения."
+      {target && <SemesterPicker name="target-period" title="С какого семестра вы хотите начать в новом вузе?"
+        hint={targetSemester === target.program.maxSemester ? `В сравнение войдёт весь план принимающей программы · ${targetSemester} семестров.`
+          : targetSemester === 0 ? "Перед первым семестром в новой программе ещё нет предметов для сравнения."
           : targetSemester === 1 ? "Проверим предметы за первый семестр новой программы."
             : `Проверим предметы новой программы за семестры 1–${targetSemester}.`}
         max={target.program.maxSemester + 1} value={targetSemester + 1} lastLabel="Весь план"

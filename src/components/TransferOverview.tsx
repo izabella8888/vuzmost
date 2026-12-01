@@ -1,7 +1,6 @@
 import type { ComparisonResponse } from "@/contracts/schemas";
+import { comparisonPercentage } from "@/lib/comparison-percentages";
 import styles from "./ComparisonForm.module.css";
-
-const percentage = new Intl.NumberFormat("ru-RU", { style: "percent", maximumFractionDigits: 1 });
 
 const parts = [
   { key: "not_found", label: "Без пары", color: styles.overviewMissing },
@@ -20,7 +19,7 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
     const precedingCount = parts.slice(0, index).reduce((sum, { key }) => sum + summary[key], 0);
     return { ...part, share, offset: hasResults ? precedingCount / summary.total * 100 : 0 };
   });
-  const missingPercentage = percentage.format(segments[0].share);
+  const missingPercentage = comparisonPercentage.format(segments[0].share);
 
   return (
     <section className={styles.overview} aria-labelledby="transfer-overview">
@@ -53,11 +52,15 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
                 <dt>{label}</dt>
                 <dd>
                   <strong>{summary[key]}</strong>
-                  {hasResults && <>{" "}<span>({percentage.format(share)})</span></>}
+                  {hasResults && <>{" "}<span>({comparisonPercentage.format(share)})</span></>}
                 </dd>
               </div>
             ))}
           </dl>
+          {hasResults && <div className={styles.overviewBar} aria-hidden="true">
+            {segments.filter(({ share }) => share > 0).map(({ key, color, share }) =>
+              <span key={key} className={color} style={{ flexGrow: share }} />)}
+          </div>}
           {hasResults && !noCompleted && <p className={styles.overviewCaption}>
             {summary.not_found} из {summary.total} дисциплин принимающего плана за выбранный период без пары.
             По дисциплинам на уточнении решение пока открыто.

@@ -58,7 +58,7 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
   return <div className={styles.columns}>
     <section className={styles.intro}>
       <span className={styles.eyebrow}>Ваш следующий шаг</span>
-      <h1>{registering ? "Знакомьтесь с ВузМостом." : "С возвращением в ВузМост."}</h1>
+      <h1>{registering ? "Знакомьтесь с ВузМостом" : "С возвращением в ВузМост"}</h1>
       <p>Сопоставляйте учебные планы и разбирайтесь в различиях перед переводом в другой университет.</p>
       <p className={styles.note}>Войдите или создайте аккаунт, чтобы открыть каталог и сравнение программ.</p>
     </section>
@@ -88,8 +88,8 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
         <button className={styles.button} disabled={busy}>{busy ? "Подождите…" : registering ? "Создать аккаунт" : "Войти"}</button>
         {busy && <span role="status" className={styles.hint}>{registering ? "Создаём аккаунт…" : "Проверяем данные…"}</span>}
       </form>
-      {!registering && <p className={styles.switch}><Link href={withTargetUniversity("/forgot-password", targetUniversity)}>Забыли пароль?</Link></p>}
-      <p className={styles.switch}>{registering ? "Уже есть аккаунт? " : "Пока нет аккаунта? "}<Link href={withTargetUniversity(registering ? "/login" : "/register", targetUniversity)}>{registering ? "Войти" : "Зарегистрироваться"}</Link></p>
+      {!registering && <p className={styles.switch}><Link className="button-secondary" href={withTargetUniversity("/forgot-password", targetUniversity)}>Забыли пароль?</Link></p>}
+      <p className={styles.switch}>{registering ? "Уже есть аккаунт? " : "Пока нет аккаунта? "}<Link className="button-secondary" href={withTargetUniversity(registering ? "/login" : "/register", targetUniversity)}>{registering ? "Войти" : "Зарегистрироваться"}</Link></p>
     </section>
   </div>;
 }

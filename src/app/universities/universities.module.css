@@ -1,6 +1,5 @@
 .page { max-width: 1200px; margin: auto; padding: 44px 40px 64px; }
 .hero { max-width: 650px; margin-bottom: 32px; }
-.back { color: var(--accent); font-size: .875rem; font-weight: 650; }
 .hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); letter-spacing: -.05em; line-height: 1.06; margin: 18px 0 12px; }
 .hero p { color: var(--muted); margin: 0; line-height: 1.6; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px 24px; }
@@ -13,9 +12,8 @@
 .details summary::marker { color: var(--accent); }
 .reveal { color: var(--muted); font-size: .85rem; line-height: 1.55; }
 .reveal p { margin: 8px 0; }
-.reveal a, .compare { color: var(--accent); }
 .details[open] .reveal { animation: reveal 180ms ease-out both; }
-.compare { display: inline-block; margin-top: 10px; font-size: .85rem; font-weight: 650; }
+.compare { margin-top: 10px; }
 @keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 950px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
@@ -23,3 +21,19 @@
   .grid { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .details[open] .reveal { animation: none; } }
+
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 550px; }
+.search label { flex-basis: 100%; font-weight: 650; }
+.search input { flex: 1 1 220px; min-width: 0; }
+.search input, .search button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--control-border); border-radius: 9px; background: var(--surface-input); color: var(--text); }
+.search button { cursor: pointer; transition: background-color .15s; }
+.search button:hover, .details summary:hover { background: var(--surface-raised); }
+.search button:active { background: var(--surface-selected); }
+.searchStatus { color: var(--muted); font-size: .875rem; margin: 8px 0 16px; }
+.searchStatus:empty { margin: 0 0 16px; }
+.body { overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .page { padding: 24px 16px 40px; }
+  .hero { margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.2rem); }
+}

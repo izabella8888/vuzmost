@@ -20,12 +20,6 @@ const signed = (value: number) => value > 0 ? `+${value}` : String(value);
 type Row = ComparisonResponse["rows"][number];
 const previewLimit = 3;
 
-function knownWorkload({ match, target }: Row) {
-  if (!match || match.hours === null || target.hours === null) return "";
-  if (match.hours > target.hours) return `Пройдено ${match.hours} акад. ч., по плану ${target.hours}.`;
-  return `${match.hours} из ${target.hours} акад. ч.`;
-}
-
 function reviewAction({ target, match, warnings }: Row) {
   if (!match) return "Подходящий пройденный предмет уже учтён в другой строке. Уточните, какую дисциплину им можно закрыть.";
   if (target.hours === null || match.hours === null) {
@@ -61,7 +55,7 @@ function ReportRoute({ source, target, sourceUrl, targetUrl, sourceSemester, sem
     {plans.map(({ label, name, end, url }) => <div key={label}>
       <dt>{label}<span>{end === undefined ? "Период не указан" : end === 1 ? "1-й семестр" : `семестры 1–${end}`}</span></dt>
       <dd>{name}
-        {url && /^https?:\/\//i.test(url) && <a className={styles.planLink} href={url} target="_blank" rel="noreferrer"
+        {url && /^https?:\/\//i.test(url) && <a className={`button-secondary ${styles.planLink}`} href={url} target="_blank" rel="noreferrer"
           aria-label={`Учебный план: ${name}`}>Учебный план ↗</a>}
       </dd>
     </div>)}
@@ -71,12 +65,16 @@ function ReportRoute({ source, target, sourceUrl, targetUrl, sourceSemester, sem
 function ActionList({ rows, extraLabel }: { rows: Row[]; extraLabel: string }) {
   function list(items: Row[]) {
     return <ul className={styles.actionList}>{items.map((row) => {
-      const workload = knownWorkload(row);
+      const completedHours = row.match?.hours ?? null;
       return <li key={row.target.id}>
         <strong>{row.target.name}</strong>
         {row.category !== "not_found" ? <>
           {row.match && row.match.name !== row.target.name && <small>Пройдено · {row.match.name}</small>}
-          {workload && <p>{workload}</p>}
+          {completedHours !== null && row.target.hours !== null && <p className={styles.workload}>
+            <span><small>Пройдено</small><strong>{completedHours} акад. ч.</strong></span>
+            <span aria-hidden="true">→</span>
+            <span><small>В новом вузе</small><strong>{row.target.hours} акад. ч.</strong></span>
+          </p>}
           {row.category === "review_required" && <p>{reviewAction(row)}</p>}
         </> : <span>{row.target.semester}-й семестр</span>}
       </li>;
@@ -108,7 +106,7 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
   const noCompleted = context.completedCount === 0;
   return <section className={`${styles.section} ${styles.report}`} aria-labelledby="results-title">
     <div className={styles.reportActions}>
-      {onBack ? <button type="button" className={styles.secondary} onClick={onBack}>← К дисциплинам</button> : <Link href="/account/comparisons">← Мои сравнения</Link>}
+      {onBack ? <button type="button" className={styles.secondary} onClick={onBack}>← К дисциплинам</button> : <Link className="button-secondary" href="/account/comparisons">← Мои сравнения</Link>}
       <button type="button" className={styles.primary} onClick={() => window.print()}>Сохранить в PDF</button>
     </div>
     <h2 id="results-title" tabIndex={-1} ref={headingRef}>Результаты сравнения</h2>
@@ -132,7 +130,7 @@ export default function ComparisonResults({ result, headingRef, context, onBack 
       </section>}
     </div>
     {result.rows.length > 0 && <p className={styles.hint}>Решение о перезачёте и досдаче принимает вуз.</p>}
-    {result.savedId && <p className={styles.reportActions}><Link href={`/account/comparisons/${result.savedId}`}>Отчёт сохранён в «Моих сравнениях»</Link></p>}
+    {result.savedId && <p className={styles.reportActions}><Link className="button-secondary" href={`/account/comparisons/${result.savedId}`}>Отчёт сохранён в «Моих сравнениях»</Link></p>}
     {result.saveFailed && <p role="alert">Не удалось сохранить отчёт в кабинете. Его можно сохранить в PDF.</p>}
     {context.partial && <p className={styles.hint}>В расчёт вошли только загруженные обязательные дисциплины.</p>}
     {context.requestedMode === "hybrid" && result.mode === "local" &&
