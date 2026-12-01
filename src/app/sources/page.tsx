@@ -1,14 +1,18 @@
 import sourceStyles from "@/components/SourceRegistry.module.css";
 import { readOfficialPrograms, readUniversities, withCatalog } from "@/server/catalog";
+import { moscowUniversityIds } from "@/server/moscow-catalog";
 import styles from "../interior.module.css";
 
 export const metadata = { title: "Источники учебных планов — ВузМост" };
 export const dynamic = "force-dynamic";
 
+const moscowIds = new Set<string>(moscowUniversityIds);
+
 export default function SourcesPage() {
   const catalog = withCatalog((database) => ({
-    universities: readUniversities(database).items,
-    programs: readOfficialPrograms(database).items.filter(({ sourceUrl }) => sourceUrl && /^https?:\/\//i.test(sourceUrl)),
+    universities: readUniversities(database).items.filter(({ id }) => moscowIds.has(id)),
+    programs: readOfficialPrograms(database).items.filter(({ universityId, sourceUrl }) =>
+      moscowIds.has(universityId) && sourceUrl && /^https?:\/\//i.test(sourceUrl)),
   }));
   const groups = catalog instanceof Response ? [] : catalog.universities.map((university) => ({
     university,
@@ -20,10 +24,10 @@ export default function SourcesPage() {
     <section className={sourceStyles.section} aria-labelledby="source-title">
       <header className={styles.pageHeading}>
         <h1 id="source-title">Источники учебных планов</h1>
-        <p>Документы и страницы вузов, на которых основан каталог ВузМоста. Раскройте вуз, чтобы увидеть его программы и ссылки.</p>
+        <p>Документы и страницы московских вузов, на которых основан каталог ВузМоста. Раскройте вуз, чтобы увидеть его программы и ссылки.</p>
       </header>
       {catalog instanceof Response ? <p role="alert">Каталог источников временно недоступен. Обновите страницу позже.</p>
-        : groups.length === 0 ? <p>Официальные учебные планы пока не загружены.</p>
+        : groups.length === 0 ? <p>Официальные учебные планы московских вузов пока не загружены.</p>
           : <>
             <p className={sourceStyles.count}>Вузов: <strong>{groups.length}</strong> · Учебных планов: <strong>{catalog.programs.length}</strong></p>
             <ul className={sourceStyles.list} aria-label="Вузы с учебными планами">
