@@ -34,6 +34,8 @@ test("весь сценарий через SQLite: ручной ввод, отч
   const chart = report.getByRole("region", { name: "Итоги по дисциплинам" });
   const diagram = chart.getByRole("img", { name: /Диаграмма результатов: 33,3\s*% дисциплин без пары/ });
   await expect(diagram).toContainText("вероятные досдачи");
+  await expect(diagram.locator("svg")).toHaveAttribute("width", "120");
+  await expect(diagram.locator("svg")).toHaveAttribute("height", "120");
   await expect(chart).toContainText("1 из 3 дисциплин принимающего плана");
   await expect(printTable).toBeHidden();
   await expect(tableToggle).toHaveAttribute("aria-expanded", "false");
@@ -56,7 +58,7 @@ test("весь сценарий через SQLite: ручной ввод, отч
   for (const category of ["Без пары", "Нужно уточнить", "Кандидаты на перезачёт"]) {
     const legendRow = chart.locator("dl > div").filter({ hasText: category });
     await expect(legendRow.locator("dd strong")).toHaveText("1");
-    await expect(legendRow.locator("dd span")).toHaveText(/33,3\s*%/);
+    await expect(legendRow.locator("dd")).toHaveText(/1 \(33,3\s*%\)/);
   }
   const debt = report.getByRole("region", { name: /придётся досдать/ });
   await expect(debt).toContainText("Дискретные структуры");

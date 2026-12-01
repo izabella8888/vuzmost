@@ -32,7 +32,7 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
         {hasResults && (
           <div className={styles.overviewRing} role="img"
             aria-label={`Диаграмма результатов: ${missingPercentage} дисциплин без пары`}>
-            <svg viewBox="0 0 120 120" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
               {segments.filter(({ share }) => share > 0).map(({ key, color, share, offset }) => (
                 <circle key={key} className={color} cx="60" cy="60" r="52" pathLength="100"
                   fill="none" strokeWidth="12" stroke="var(--metric-color)"
@@ -41,7 +41,7 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
               ))}
             </svg>
             <div aria-hidden="true">
-              <strong>{missingPercentage}</strong>
+              <strong>{missingPercentage}</strong>{" "}
               <span>{noCompleted ? "без пары" : "вероятные досдачи"}</span>
             </div>
           </div>
@@ -51,7 +51,10 @@ export default function TransferOverview({ summary, pairedCount, noCompleted }: 
             {segments.map(({ key, label, color, share }) => (
               <div key={key} className={color}>
                 <dt>{label}</dt>
-                <dd><strong>{summary[key]}</strong>{hasResults && <span>{percentage.format(share)}</span>}</dd>
+                <dd>
+                  <strong>{summary[key]}</strong>
+                  {hasResults && <>{" "}<span>({percentage.format(share)})</span></>}
+                </dd>
               </div>
             ))}
           </dl>
