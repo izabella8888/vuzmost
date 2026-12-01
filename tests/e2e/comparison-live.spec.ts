@@ -90,7 +90,7 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Дискретные структуры/ }) })).toContainText("Без пары");
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await page.getByRole("button", { name: "Период", exact: true }).click();
-  await page.getByRole("group", { name: "С какого семестра хочешь начать в новом вузе?" }).getByRole("radio", { name: "3", exact: true }).check();
+  await page.getByRole("group", { name: "С какого семестра вы хотите начать в новом вузе?" }).getByRole("radio", { name: "3", exact: true }).check();
   await expect(page.getByText("Проверим предметы новой программы за семестры 1–2.")).toBeVisible();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
   await expect(report).toHaveCount(0);
@@ -124,7 +124,7 @@ test("парные плашки сохраняют одинаковые разм
   await page.locator("#source-program").selectOption("program-a");
   await expect(page.getByText("Демонстрационный учебный план. Не является официальным документом вуза.")).toBeVisible();
 
-  const widths = [1200, 761, 760, 621, 620, 390, 320];
+  const widths = [320, 375, 390, 430, 620, 621, 760, 761, 768, 1440];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     await expectEqualCards(page.locator("section[data-side]"), 2);
@@ -182,4 +182,23 @@ test("режим с ИИ без ключа показывает результа
   await expect(report).toContainText("Показано локальное сравнение.");
   await page.getByText("Все соответствия и расчёт часов", { exact: true }).click();
   await expect(report.getByRole("row")).toHaveCount(4);
+});
+
+test("весь принимающий план выбирается на узком экране", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await selectPrograms(page);
+  await page.getByRole("button", { name: "Период", exact: true }).click();
+  const target = page.locator("fieldset:has(input[name='target-period'])");
+  const wholePlan = target.getByRole("radio", { name: "Весь план", exact: true });
+  await target.getByText("Весь план", { exact: true }).click();
+  await expect(wholePlan).toBeChecked();
+  await expect(target.getByText("В сравнение войдёт весь план принимающей программы · 8 семестров.")).toBeVisible();
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
+  await page.getByRole("button", { name: "Отметить все за этот период" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "отмечено" })).toContainText("отмечено 3 из 3");
+  await page.getByRole("button", { name: "К расчёту" }).click();
+  const request = page.waitForRequest((req) => req.method() === "POST" && req.url().endsWith("/api/comparisons"));
+  await page.getByRole("button", { name: "Сравнить дисциплины", exact: true }).click();
+  expect((await request).postDataJSON()).toMatchObject({ sourceSemester: 1, targetSemester: 8 });
+  await expect(page.getByRole("heading", { name: "Результаты сравнения" })).toBeVisible();
 });

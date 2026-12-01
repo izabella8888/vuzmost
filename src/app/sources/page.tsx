@@ -8,6 +8,14 @@ export const dynamic = "force-dynamic";
 
 const moscowIds = new Set<string>(moscowUniversityIds);
 
+const plural = new Intl.PluralRules("ru");
+
+function planCount(count: number) {
+  const form = plural.select(count);
+  const noun = form === "one" ? "учебный план" : form === "few" ? "учебных плана" : "учебных планов";
+  return `${count} ${noun}`;
+}
+
 export default function SourcesPage() {
   const catalog = withCatalog((database) => ({
     universities: readUniversities(database).items.filter(({ id }) => moscowIds.has(id)),
@@ -26,14 +34,14 @@ export default function SourcesPage() {
         <h1 id="source-title">Источники учебных планов</h1>
         <p>Документы и страницы московских вузов, на которых основан каталог ВузМоста. Раскройте вуз, чтобы увидеть его программы и ссылки.</p>
       </header>
-      {catalog instanceof Response ? <p role="alert">Каталог источников временно недоступен. Обновите страницу позже.</p>
-        : groups.length === 0 ? <p>Официальные учебные планы московских вузов пока не загружены.</p>
+      {catalog instanceof Response ? <p className={sourceStyles.error} role="alert">Каталог источников временно недоступен. Обновите страницу позже.</p>
+        : groups.length === 0 ? <p className={sourceStyles.empty}>Официальные учебные планы московских вузов пока не загружены.</p>
           : <>
             <p className={sourceStyles.count}>Вузов: <strong>{groups.length}</strong> · Учебных планов: <strong>{catalog.programs.length}</strong></p>
             <ul className={sourceStyles.list} aria-label="Вузы с учебными планами">
               {groups.map(({ university, programs }) => <li key={university.id}>
                 <details className={sourceStyles.university}>
-                  <summary>{university.name} <span>Планов: {programs.length}</span></summary>
+                  <summary>{university.name}<span>{planCount(programs.length)}</span></summary>
                   <ul className={sourceStyles.programs}>
                     {programs.map((program) => <li key={program.id}>
                       <strong>{program.name}</strong>

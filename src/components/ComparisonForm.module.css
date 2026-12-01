@@ -198,7 +198,7 @@
 .periodCard p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .semesterChoices { display: flex; flex-wrap: wrap; gap: 7px; }
 .semesterChoices label { position: relative; cursor: pointer; }
-.semesterChoices input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.semesterChoices input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .semesterChoices span { display: grid; place-items: center; min-width: 44px; height: 44px; padding-inline: 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 700; }
 .semesterChoices input:checked + span { background: var(--accent); color: var(--accent-ink); }
 .semesterChoices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }

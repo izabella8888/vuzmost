@@ -18,11 +18,20 @@ export function saveComparison(userId: string, payload: ComparisonRequest, repor
   return id;
 }
 
-export function listComparisons(userId: string): Entry[] {
-  return withAccountDatabase((database) => database.prepare(`
-    SELECT id, created_at AS createdAt, source_label AS source, target_label AS target
+const summarySchema = comparisonResponseSchema.shape.summary;
+
+export function listComparisons(userId: string) {
+  const entries = withAccountDatabase((database) => database.prepare(`
+    SELECT id, created_at AS createdAt, source_label AS source, target_label AS target,
+      CASE WHEN json_valid(report) THEN
+        CASE WHEN json_type(report, '$.summary') = 'object' THEN json_extract(report, '$.summary') END
+      END AS summary
     FROM comparisons WHERE user_id = ? ORDER BY created_at DESC, id LIMIT 50
-  `).all(userId) as Entry[]);
+  `).all(userId) as (Entry & { summary: string | null })[]);
+  return entries.map(({ summary, ...entry }) => {
+    const parsed = summarySchema.safeParse(summary && JSON.parse(summary));
+    return { ...entry, summary: parsed.success ? parsed.data : null };
+  });
 }
 
 export function readComparison(userId: string, id: string) {

@@ -8,7 +8,7 @@ export default function AboutPage() {
     <main id="main-content" className={styles.page}>
       <div className={styles.pageHeading}>
         <span className={styles.eyebrow}>О проекте UniVerse</span>
-        <h1>Перевод — это шаг вперёд.<br /><span>А не в неизвестность.</span></h1>
+        <h1>Перевод — это шаг вперёд<br /><span>А не в неизвестность</span></h1>
         <p>ВузМост помогает разобраться в различиях учебных программ перед переводом.</p>
         <Link className="button-primary" href="/compare">Попробовать сравнение →</Link>
       </div>

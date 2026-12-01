@@ -13,7 +13,12 @@ test("регистрация, обновление, выход, защита к�
   await page.getByRole("link", { name: "Построить мой маршрут ↗" }).click();
   await expect(page).toHaveURL(/\/login$/);
 
-  for (const path of ["/compare", "/sources", "/account"]) {
+  const sources = await page.goto("/sources");
+  expect(sources?.status()).toBe(200);
+  await expect(page).toHaveURL(/\/sources$/);
+  await expect(page.getByRole("heading", { name: "Источники учебных планов" })).toBeVisible();
+
+  for (const path of ["/compare", "/account"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login$/);
   }

@@ -58,7 +58,7 @@ export default function AuthForm({ mode, targetUniversity }: { mode: "login" | "
   return <div className={styles.columns}>
     <section className={styles.intro}>
       <span className={styles.eyebrow}>Ваш следующий шаг</span>
-      <h1>{registering ? "Знакомьтесь с ВузМостом." : "С возвращением в ВузМост."}</h1>
+      <h1>{registering ? "Знакомьтесь с ВузМостом" : "С возвращением в ВузМост"}</h1>
       <p>Сопоставляйте учебные планы и разбирайтесь в различиях перед переводом в другой университет.</p>
       <p className={styles.note}>Войдите или создайте аккаунт, чтобы открыть каталог и сравнение программ.</p>
     </section>

@@ -2,7 +2,6 @@
 .inner { max-width: 1200px; margin: auto; min-height: 88px; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 23px; font-weight: 750; letter-spacing: -.06em; white-space: nowrap; }
 .logo { display: block; flex: none; }
-.brandDot { color: var(--accent); margin-left: -9px; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); padding: 8px 0; position: relative; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current] { color: var(--text); }
@@ -11,14 +10,28 @@
 .start:hover { background: var(--surface-raised); }
 .skip { position: fixed; z-index: 10; left: 16px; top: -80px; padding: 12px; background: var(--surface); }
 .skip:focus { top: 12px; }
-@media (max-width: 900px) {
-  .inner { flex-wrap: wrap; gap: 8px 14px; padding: 14px 22px; }
-  .brand { font-size: 21px; }
-  .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 14px; }
-  .nav a { font-size: 12px; }
-}
-
 .statusDot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; background: #eab46d; }
 .signedIn .statusDot { background: var(--accent); }
 .guest { background: var(--warning-surface); color: var(--warning-ink); }
 .guest:hover { background: #4a382c; color: var(--warning-ink); }
+
+.menu, .shortStatus { display: none; }
+.nav a, .start, .menu { transition: color .15s, background-color .15s, border-color .15s; }
+.start:active, .menu:active, .nav a:active { background: var(--surface-selected); }
+
+@media (max-width: 900px) {
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; min-height: 64px; gap: 8px; padding: 10px 16px; }
+  .brand { justify-self: start; font-size: 19px; gap: 7px; }
+  .logo { width: 32px; height: 32px; }
+  .start { grid-column: 2; grid-row: 1; padding: 8px; font-size: .75rem; min-height: 44px; display: inline-flex; align-items: center; }
+  .statusDot { margin-right: 5px; }
+  .fullStatus { display: none; }
+  .shortStatus { display: inline; }
+  .menu { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--accent); cursor: pointer; font-size: 1.25rem; }
+  .menu:hover { background: var(--surface-raised); }
+  .nav { grid-column: 1 / -1; display: none; padding-top: 6px; border-top: 1px solid var(--border); }
+  .nav[data-open="true"] { display: grid; gap: 4px; }
+  .nav a { min-height: 44px; padding: 10px 12px; border-radius: 8px; font-size: .875rem; }
+  .nav a[aria-current], .nav a:hover { background: var(--surface-raised); }
+  .nav a[aria-current]::after { display: none; }
+}

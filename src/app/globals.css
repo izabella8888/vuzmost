@@ -63,3 +63,11 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     --chart-match: #7458c9;
   }
 }
+
+:where(summary, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.button-primary:active { transform: translateY(1px); }
+.back-to-top { position: fixed; z-index: 4; inset-inline-end: 16px; inset-block-end: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--control-border); border-radius: 12px; color: var(--accent); background: var(--surface); font-size: 1.3rem; transition: background-color .15s; }
+.back-to-top[hidden] { display: none; }
+.back-to-top:hover { background: var(--surface-raised); }
+.back-to-top:active { background: var(--surface-selected); }
+@media print { .back-to-top { display: none; } }
