@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./signed-in";
 
 async function selectPrograms(page: Page) {
@@ -9,6 +9,15 @@ async function selectPrograms(page: Page) {
   await page.locator("#target-program").selectOption("program-b");
   await page.getByRole("button", { name: "Выбрать период" }).click();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
+}
+
+async function expectEqualCards(cards: Locator, count: number) {
+  await expect(cards).toHaveCount(count);
+  await expect.poll(() => cards.evaluateAll((elements) => {
+    const sizes = elements.map((element) => element.getBoundingClientRect());
+    return sizes.every(({ width, height }) =>
+      width > 0 && height > 0 && Math.abs(width - sizes[0].width) < 1 && Math.abs(height - sizes[0].height) < 1);
+  })).toBe(true);
 }
 
 // Без page.route: настоящий Next.js API читает изолированную SQLite из webServer.
@@ -107,6 +116,41 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await page.locator("#source-university").selectOption("");
   await expect(report).toHaveCount(0);
   await expect(page.locator("#target-program")).toHaveValue("program-b");
+});
+
+test("парные плашки сохраняют одинаковые размеры при сужении экрана", async ({ page }) => {
+  await page.goto("/compare");
+  await page.locator("#source-university").selectOption("uni-a");
+  await page.locator("#source-program").selectOption("program-a");
+  await expect(page.getByText("Демонстрационный учебный план. Не является официальным документом вуза.")).toBeVisible();
+
+  const widths = [1200, 761, 760, 621, 620, 390, 320];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    await expectEqualCards(page.locator("section[data-side]"), 2);
+  }
+
+  await page.locator("#target-university").selectOption("uni-b");
+  await page.locator("#target-program").selectOption("program-b");
+  await page.getByRole("button", { name: "Выбрать период" }).click();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    await expectEqualCards(page.locator("fieldset:has(input[name='source-period']), fieldset:has(input[name='target-period'])"), 2);
+    await expectEqualCards(page.getByRole("navigation", { name: "Шаги заполнения" }).getByRole("button"), 3);
+  }
+
+  await page.getByRole("button", { name: "К дисциплинам" }).click();
+  await page.getByRole("button", { name: "К расчёту" }).click();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    await expectEqualCards(page.locator("label:has(input[name='comparison-mode'])"), 2);
+  }
+  await page.getByRole("button", { name: "Сравнить дисциплины", exact: true }).click();
+  const legend = page.getByRole("region", { name: "Итоги по дисциплинам" }).locator("dl > div");
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    await expectEqualCards(legend, 3);
+  }
 });
 
 test("узкий экран: форма помещается, таблица прокручивается внутри отчёта", async ({ page }) => {
