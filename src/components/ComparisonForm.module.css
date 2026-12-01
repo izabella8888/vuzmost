@@ -257,6 +257,28 @@
   .overviewLegend dd { flex: none; flex-wrap: nowrap; font-size: 1.15rem; }
   .actionList li { margin-bottom: 6px; padding: 9px 10px; border: 0; border-radius: 8px; background: var(--surface-raised); }
 }
+@media screen and (min-width: 621px) {
+  .overview { padding: clamp(14px, 2.5vw, 22px); }
+  .overviewLayout { grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); }
+  .overviewLegend { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .overviewLegend > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-top: 0;
+    border-inline-start: 3px solid var(--metric-color);
+  }
+  .overviewLegend dt { font-size: .875rem; }
+  .overviewLegend dd { flex: none; flex-wrap: nowrap; font-size: 1.15rem; }
+  .reportNext:has(> section + section) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-items: start;
+  }
+  .reportNext > section { min-width: 0; }
+  .actionList li { margin-bottom: 6px; padding: 9px 10px; border: 0; border-radius: 8px; background: var(--surface-raised); }
+}
 @media print {
   .report .planLink { min-height: 0; padding: 0; border: 0; }
 }
