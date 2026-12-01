@@ -8,6 +8,7 @@ import { GET as getProgram } from "../../src/app/api/programs/[id]/route";
 import { GET as getPrograms } from "../../src/app/api/programs/route";
 import { GET as getUniversities } from "../../src/app/api/universities/route";
 import { programDetailsResponseSchema } from "../../src/contracts/schemas";
+import { readOfficialPrograms, withCatalog } from "../../src/server/catalog";
 import official from "../../data/official-catalog.json";
 import plans from "../../data/demo-catalog.json";
 import { seedCatalog } from "../../scripts/seed-catalog";
@@ -75,6 +76,17 @@ describe("Подготовка и чтение каталога", () => {
     for (const hidden of ["sfi", "idnk", "gasu", "tusur", "tsu", "mipt", "uni-a"]) expect(ids).not.toContain(hidden);
     const archived = official.find(({ program }) => program.universityId === "sfi")!.program.id;
     expect((await getProgram(request(`/api/programs/${archived}`), { params: Promise.resolve({ id: archived }) })).status).toBe(200);
+  });
+
+  it("подбирает источники из официальных импортированных программ всех вузов", () => {
+    seedCatalog(databasePath, plans);
+    expect(withCatalog(readOfficialPrograms)).toEqual({ items: [] });
+    seedCatalog(databasePath, plans, official);
+    const sources = withCatalog(readOfficialPrograms);
+    expect(sources).not.toBeInstanceOf(Response);
+    if (sources instanceof Response) return;
+    expect(new Map(sources.items.map((program) => [program.id, program.sourceUrl])))
+      .toEqual(new Map(official.map(({ program }) => [program.id, program.sourceUrl])));
   });
 
   it("сохраняет пять планов МАИ и часы из обеих сверок", async () => {

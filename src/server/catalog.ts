@@ -81,6 +81,15 @@ export function readPrograms(database: Database.Database, universityId: string) 
   return programsResponseSchema.parse({ items });
 }
 
+export function readOfficialPrograms(database: Database.Database) {
+  const items = database.prepare(`
+    SELECT ${programColumns} FROM programs
+    WHERE data_kind = 'official' AND EXISTS (SELECT 1 FROM courses WHERE program_id = programs.id)
+    ORDER BY code, curriculum_year DESC, id
+  `).all();
+  return programsResponseSchema.parse({ items });
+}
+
 type CourseRow = {
   id: string;
   programId: string;
