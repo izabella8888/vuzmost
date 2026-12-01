@@ -27,9 +27,8 @@ export default function SourceMcpCheck() {
       if (!controller.signal.aborted) setBusy(false);
     }
   }
-  return <details className={styles.mcp}>
-    <summary>Проверка стороннего MCP</summary>
-    <p>Проверка читает отдельный тестовый файл. Список учебных планов выше загружается из каталога ВузМоста.</p>
+  return <section className={styles.mcp} aria-label="Проверка стороннего MCP">
+    <p>По кнопке ВузМост просит сторонний сервер прочитать тестовый файл и показывает результат вызова.</p>
     <button type="button" onClick={load} disabled={busy}>{busy ? "Проверяем…" : result ? "Повторить проверку MCP" : "Проверить MCP"}</button>
     {busy && <p role="status">Читаем тестовый файл через MCP…</p>}
     {error && <p role="alert">{error}</p>}
@@ -37,5 +36,5 @@ export default function SourceMcpCheck() {
       <p>Сторонний MCP: <code>{result.package}@{result.version}</code></p>
       <p>Транспорт: {result.transport}. Выполнен <code>tools/call → {result.tool}</code>, файл: <code>{result.file}</code>.</p>
     </div>}
-  </details>;
+  </section>;
 }

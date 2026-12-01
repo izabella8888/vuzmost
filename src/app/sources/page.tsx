@@ -1,4 +1,3 @@
-import SourceMcpCheck from "@/components/SourceMcpCheck";
 import sourceStyles from "@/components/SourceRegistry.module.css";
 import { readOfficialPrograms, readUniversities, withCatalog } from "@/server/catalog";
 import styles from "../interior.module.css";
@@ -43,7 +42,6 @@ export default function SourcesPage() {
               </li>)}
             </ul>
           </>}
-      <SourceMcpCheck />
     </section>
   </main>;
 }
