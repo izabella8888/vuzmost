@@ -77,7 +77,10 @@ test("весь сценарий через SQLite: ручной ввод, отч
   await expect(review).toContainText("Нет данных о часах в пройденной дисциплине");
   const candidates = report.getByRole("region", { name: /Кандидаты на перезачёт/ });
   await expect(candidates).toContainText("Математический анализ");
-  await expect(candidates).toContainText("144 из 144");
+  const completedHours = candidates.getByText("Пройдено", { exact: true }).locator("..");
+  const targetHours = candidates.getByText("В новом вузе", { exact: true }).locator("..");
+  await expect(completedHours).toContainText("144 акад. ч.");
+  await expect(targetHours).toContainText("144 акад. ч.");
   await page.getByText("Все соответствия и расчёт часов", { exact: true }).click();
   await expect(report.getByRole("row")).toHaveCount(4);
   const math = report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Математический анализ/ }) });
@@ -190,7 +193,7 @@ test("весь принимающий план выбирается на узк�
   await page.getByRole("button", { name: "Период", exact: true }).click();
   const target = page.locator("fieldset:has(input[name='target-period'])");
   const wholePlan = target.getByRole("radio", { name: "Весь план", exact: true });
-  await target.getByText("Весь план", { exact: true }).click();
+  await wholePlan.click();
   await expect(wholePlan).toBeChecked();
   await expect(target.getByText("В сравнение войдёт весь план принимающей программы · 8 семестров.")).toBeVisible();
   await page.getByRole("button", { name: "К дисциплинам" }).click();
