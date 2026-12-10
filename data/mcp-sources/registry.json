@@ -1,20 +1,256 @@
 {
   "items": [
     {
-      "id": "miet-software-engineering-2026",
-      "university": "НИУ МИЭТ",
-      "program": "09.03.04 · Программная инженерия искусственного интеллекта · очная · 2026",
-      "url": "https://old.miet.ru/sveden/education/programs/programmnaya-ingheneriya-iskusstvennogo-intellekta-09.03.04.html",
-      "status": "candidate",
-      "note": "Страница и PDF открывались при подготовке подборки. Дисциплины ещё не импортированы; соответствие каждой РПД плану требует сверки."
+      "id": "msu-030502-physics-2025",
+      "university": "МГУ имени М. В. Ломоносова (Москва)",
+      "program": "03.05.02 · Фундаментальная и прикладная физика · 2025",
+      "url": "https://www.phys.msu.ru/rabochie-plany.php"
     },
     {
-      "id": "mivlgu-software-engineering-2026",
-      "university": "Муромский институт (филиал) ВлГУ",
-      "program": "09.03.04 · Методы и средства разработки программного обеспечения · очная · 2026",
-      "url": "https://www.mivlgu.ru/sveden/education/obrprog?id=32",
-      "status": "candidate",
-      "note": "На странице обнаружены ссылки на документы. Содержимое учебного плана ещё не проверено и не импортировано."
+      "id": "msu-030502-theoretical-physics-2026",
+      "university": "МГУ имени М. В. Ломоносова (Москва)",
+      "program": "03.05.02 · Фундаментальная и прикладная физика — Теоретическая и математическая физика · 2026",
+      "url": "https://www.phys.msu.ru/studentam/rabochie-plany/2026/%D0%A4%D0%A3%D0%9D%D0%94%D0%90%D0%9C%D0%95%D0%9D%D0%A2%D0%90%D0%9B%D0%AC%D0%9D%D0%90%D0%AF%20%D0%98%20%D0%9F%D0%A0%D0%98%D0%9A%D0%9B%D0%90%D0%94%D0%9D%D0%90%D0%AF%20%D0%A4%D0%98%D0%97%D0%98%D0%9A%D0%90_%D0%A2%D0%95%D0%9E%D0%A0%D0%95%D0%A2%D0%98%D0%9A%D0%98_1%20%D0%9A%D0%A3%D0%A0%D0%A1.pdf"
+    },
+    {
+      "id": "msu-030501-astronomy-2026",
+      "university": "МГУ имени М. В. Ломоносова (Москва)",
+      "program": "03.05.01 · Астрономия · 2026",
+      "url": "https://www.phys.msu.ru/studentam/rabochie-plany/2026/%D0%90%D0%A1%D0%A2%D0%A0%D0%9E%D0%9D%D0%9E%D0%9C%D0%98%D0%AF_1%20%D0%9A%D0%A3%D0%A0%D0%A1.pdf"
+    },
+    {
+      "id": "msu-030501-astronomy-2025",
+      "university": "МГУ имени М. В. Ломоносова (Москва)",
+      "program": "03.05.01 · Астрономия · 2025",
+      "url": "https://www.phys.msu.ru/studentam/rabochie-plany/%D0%90%D0%A1%D0%A2%D0%A0%D0%9E%D0%9D%D0%9E%D0%9C%D0%98%D0%AF-2025%D0%B3.%D0%BF.-1%20%D0%BA.pdf"
+    },
+    {
+      "id": "nib-7307-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "38.03.02 · Менеджмент — Спортивный менеджмент и антидопинговое администрирование · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7307"
+    },
+    {
+      "id": "nib-7305-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "38.03.02 · Менеджмент — Управление бизнесом · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7305"
+    },
+    {
+      "id": "nib-7337-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "38.03.01 · Экономика — Бухгалтерский учёт, анализ и аудит · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7337"
+    },
+    {
+      "id": "nib-7303-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "38.03.01 · Экономика — Финансы и кредит · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7303"
+    },
+    {
+      "id": "nib-7304-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "38.03.01 · Экономика — Экономика предприятий и организаций · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7304"
+    },
+    {
+      "id": "nib-7306-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "40.03.01 · Юриспруденция — Гражданско-правовой профиль · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7306"
+    },
+    {
+      "id": "nib-7340-2026",
+      "university": "Национальный институт бизнеса (Москва)",
+      "program": "40.03.01 · Юриспруденция — Уголовно-правовой профиль · 2026",
+      "url": "https://eios.nibmoscow.ru/Plans/Plan.aspx?id=7340"
+    },
+    {
+      "id": "mephi-090404-chemoinformatics-2024",
+      "university": "НИЯУ МИФИ (Москва)",
+      "program": "09.04.04 · Программная инженерия — Хемоинформатика и вычислительная биохимия · 2024",
+      "url": "https://prog.mephi.ru/upload/%D0%A5%D0%B5%D0%BC%D0%BE%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_2379.pdf"
+    },
+    {
+      "id": "bmstu-iu7-bachelor-2021",
+      "university": "МГТУ имени Н. Э. Баумана (Москва)",
+      "program": "09.03.04 · Программная инженерия — ИУ7 · 2021",
+      "url": "https://iu7.bmstu.ru/study-plans/"
+    },
+    {
+      "id": "bmstu-iu7-master-2021",
+      "university": "МГТУ имени Н. Э. Баумана (Москва)",
+      "program": "09.04.04 · Программная инженерия — ИУ7 · 2021",
+      "url": "https://iu7.bmstu.ru/study-plans/"
+    },
+    {
+      "id": "misis-090302-common-2026",
+      "university": "НИТУ МИСИС (Москва)",
+      "program": "09.03.02 · Информационные системы и технологии — общий блок четырёхлетних треков · 2026",
+      "url": "https://misis.ru/files/-/86f287d25dfe9bfe97c8e28aec64efa0/09.03.02-ist-26.pdf"
+    },
+    {
+      "id": "miit-130402-power-supply-2025",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "13.04.02 · Электроэнергетика и электротехника — Электроснабжение · 2025",
+      "url": "https://rut-miit.ru/content/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D0%B0%D0%BD.pdf?id_vf=3460591"
+    },
+    {
+      "id": "miit-plan-4346814",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "09.03.03 · Прикладная информатика. Прикладная информатика в информационной сфере · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4346814"
+    },
+    {
+      "id": "miit-plan-4345301",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "09.03.01 · Информатика и вычислительная техника. Вычислительные системы и сети · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4345301"
+    },
+    {
+      "id": "miit-plan-4344279",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "09.03.01 · Информатика и вычислительная техника. Технологии разработки программного обеспечения · 2025",
+      "url": "https://rut-miit.ru/content/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D0%B0%D0%BD.pdf?id_vf=3460607"
+    },
+    {
+      "id": "miit-plan-4344684",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "08.04.01 · Строительство. Ценообразование в строительстве · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4344684"
+    },
+    {
+      "id": "miit-plan-4346304",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "15.03.06 · Мехатроника и робототехника. Автоматизация и роботизация технологических процессов · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4346304"
+    },
+    {
+      "id": "miit-plan-4346787",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "38.03.01 · Экономика. Финансы и кредит · 2026",
+      "url": "https://rut-miit.ru/content/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BB%D0%B0%D0%BD.pdf?id_vf=3426259"
+    },
+    {
+      "id": "miit-plan-4344588",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "27.03.04 · Управление в технических системах. Системы, методы и средства цифровизации и управления · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4344588"
+    },
+    {
+      "id": "miit-plan-4346270",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "23.03.01 · Технология транспортных процессов. Цифровой транспорт и логистика · 2026",
+      "url": "https://rut-miit.ru/edu/curriculum/4346270"
+    },
+    {
+      "id": "miit-plan-4347460",
+      "university": "РУТ (МИИТ), Москва",
+      "program": "01.03.02 · Прикладная математика и информатика. Математическое моделирование и системный анализ · 2026",
+      "url": "https://www.rut-miit.ru/edu/curriculum/4347460"
+    },
+    {
+      "id": "mgutm-plan-13634",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "05.03.06 · Экология и природопользование · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13634"
+    },
+    {
+      "id": "mgutm-plan-13691",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "06.03.01 · Биология · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13691"
+    },
+    {
+      "id": "mgutm-plan-13409",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.03.01 · Информатика и вычислительная техника · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13409"
+    },
+    {
+      "id": "mgutm-plan-13410",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.03.03 · Прикладная информатика · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13410"
+    },
+    {
+      "id": "mgutm-plan-13802",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.03.04 · Программная инженерия · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13802"
+    },
+    {
+      "id": "mgutm-plan-13755",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.04.02 · Информационные системы и технологии · 2025",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13755"
+    },
+    {
+      "id": "mgutm-plan-13759",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.04.03 · Прикладная информатика · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13759"
+    },
+    {
+      "id": "mgutm-plan-13804",
+      "university": "МГУТУ имени К. Г. Разумовского (Москва)",
+      "program": "09.04.04 · Программная инженерия · 2026",
+      "url": "https://dec.mgutm.ru/Plans/Plan.aspx?id=13804"
+    },
+    {
+      "id": "mgimo-420302-journalism-2025",
+      "university": "МГИМО МИД России (Москва)",
+      "program": "42.03.02 · Журналистика — Международная журналистика · 2025",
+      "url": "https://mgimo.ru/sveden/files/006045.pdf"
+    },
+    {
+      "id": "rudn-430303-hotel-2026",
+      "university": "РУДН имени Патриса Лумумбы (Москва)",
+      "program": "43.03.03 · Гостиничное дело — Международный гостиничный бизнес · 2026",
+      "url": "https://www.rudn.ru/sveden/files/aia/Ucheb_plan_XGDbd02r_2026.pdf"
+    },
+    {
+      "id": "fa-380301-energy-2026",
+      "university": "Финансовый университет при Правительстве РФ (Москва)",
+      "program": "38.03.01 · Экономика — Энергетический бизнес · 2026",
+      "url": "https://www.fa.ru/upload/constructor/d00/dwjb5yrtye8q5dpku6sadkqtshwdfv79/uch_plan_Ek_OP-EiB_EB_2026.pdf"
+    },
+    {
+      "id": "hse-090304-se-2025",
+      "university": "НИУ ВШЭ (Москва)",
+      "program": "09.03.04 · Программная инженерия · 2025",
+      "url": "https://www.hse.ru/dbs/education/sp_UnitedWorkPlan_26250_20385.pdf"
+    },
+    {
+      "id": "mai-240304-planer-full-time-2025",
+      "university": "Московский авиационный институт (МАИ)",
+      "program": "24.03.04 · Авиастроение — Проектирование конструкции агрегатов планера · 2025",
+      "url": "https://files.mai.ru/site/sveden/oop3/EP_%D0%9E_2025-26_24.03.04.%D0%9133_%D0%9C%D0%90%D0%98_101.pdf"
+    },
+    {
+      "id": "mai-250301-maintenance-full-time-2025",
+      "university": "Московский авиационный институт (МАИ)",
+      "program": "25.03.01 · Техническая эксплуатация летательных аппаратов и двигателей — Техническое обслуживание и ремонт АТ · 2025",
+      "url": "https://files.mai.ru/site/sveden/oop3/EP_%D0%9E_2025-26_25.03.01.%D0%915_%D0%9C%D0%90%D0%98_101.pdf"
+    },
+    {
+      "id": "mai-090304-software-systems-full-time-2023",
+      "university": "Московский авиационный институт (МАИ)",
+      "program": "09.03.04 · Программная инженерия — Программно-информационные системы · 2023",
+      "url": "https://files.mai.ru/site/sveden/oop3/EP_%D0%9E_2023-24_09.03.04.%D0%911_%D0%9C%D0%90%D0%98_304.pdf"
+    },
+    {
+      "id": "mai-090301-computing-software-full-time-2023",
+      "university": "Московский авиационный институт (МАИ)",
+      "program": "09.03.01 · Информатика и вычислительная техника — Программное обеспечение средств вычислительной техники и автоматизированных систем · 2023",
+      "url": "https://files.mai.ru/site/sveden/oop3/EP_%D0%9E_2023-24_09.03.01.%D0%915_%D0%9C%D0%90%D0%98_304.pdf"
+    },
+    {
+      "id": "mai-270303-aircraft-control-systems-full-time-2023",
+      "university": "Московский авиационный институт (МАИ)",
+      "program": "27.03.03 · Системный анализ и управление — Информационно-управляющие системы летательных аппаратов · 2023",
+      "url": "https://files.mai.ru/site/sveden/oop3/EP_%D0%9E_2023-24_27.03.03.%D0%917_%D0%9C%D0%90%D0%98_704.pdf"
     }
   ]
 }
